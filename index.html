@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--seo:start-->
+    <title>Doughnut economics, explained for everyone</title>
+    <meta name="description" content="An economy where no one falls into the hole and no one breaks through the planet’s ceiling. Explained for every age, with sources and honest objections." />
+    <!--seo:end-->
+    <meta name="theme-color" content="#f3f8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1a2a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply saved theme / simplified mode before first paint (no flash).
+      (function () {
+        try {
+          var t = localStorage.getItem('doughnut.theme') || 'system';
+          var host = document.documentElement.getAttribute('data-theme');
+          var sys = host ? host === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = t === 'dark' || (t === 'system' && sys);
+          var root = document.documentElement;
+          if (dark) root.classList.add('dark');
+          if (localStorage.getItem('doughnut.simple') === '1') root.classList.add('simple', 'reduce-motion');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--noscript:start-->
+    <noscript>
+      <main style="max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; font: 18px/1.6 Georgia, serif; color: #0f2740">
+        <h1 style="font-family: system-ui, sans-serif">Економіка пончика / Doughnut Economics / Экономика пончика</h1>
+        <p>
+          Економіка, у якій ніхто не падає в діру й ніхто не пробиває стелю планети: внутрішнє кільце — 12 базових потреб
+          кожної людини, зовнішнє — 9 планетарних меж, між ними — безпечний і справедливий простір.
+        </p>
+        <p>
+          An economy where no one falls into the hole and no one breaks through the planet’s ceiling: the inner ring is 12
+          basic human needs, the outer ring is 9 planetary boundaries, and between them lies a safe and just space.
+        </p>
+        <p>
+          Экономика, в которой никто не падает в дыру и никто не пробивает потолок планеты: внутреннее кольцо — 12 базовых
+          потребностей, внешнее — 9 планетарных границ, между ними — безопасное и справедливое пространство.
+        </p>
+        <p>
+          <a href="https://doughnuteconomics.org/">Doughnut Economics Action Lab</a> ·
+          <a href="https://unctad.org/publication/counting-what-counts-compass-progress-people-and-planet">UN Beyond GDP</a>
+        </p>
+      </main>
+    </noscript>
+    <!--noscript:end-->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
