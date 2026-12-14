@@ -29,6 +29,10 @@ export const CONTENT: Record<Lang, Content> = { uk, en, zh, hi, es, ar, fr, bn, 
 export async function renderApp(location: string, lang: Lang): Promise<string> {
   const { prelude } = await prerenderToNodeStream(
     <App initialLang={lang} initialContent={CONTENT[lang]} location={location} />,
+    // React otherwise "outlines" any Suspense boundary over ~12.8 kB: the page body is
+    // emitted as a hidden <div id="S:0"> after the footer and moved into <main> by an
+    // inline script, so crawlers that don't run JS see only the "Loading…" fallback.
+    { progressiveChunkSize: Infinity },
   );
   const chunks: Buffer[] = [];
   for await (const chunk of prelude) chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);

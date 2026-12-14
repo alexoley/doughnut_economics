@@ -95,6 +95,10 @@ function fillTemplate({ lang, head, appHtml, pageKey }) {
     .replace(/\s*<!--noscript:start-->[\s\S]*?<!--noscript:end-->/, '')
     .replace('<div id="root"></div>', `<div id="root" data-lang="${lang}">${appHtml}</div>`);
   if (!html.includes(`data-lang="${lang}"`)) throw new Error('Template is missing <div id="root"></div>');
+  // The page text must sit inside <main> as plain HTML, not in a hidden Suspense segment.
+  if (/<div hidden id="S:|<!--\$\?-->/.test(appHtml)) {
+    throw new Error(`Prerendered ${lang}/${pageKey} has an outlined Suspense boundary: its text is hidden from crawlers`);
+  }
   return html;
 }
 
