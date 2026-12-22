@@ -12,6 +12,8 @@ export const ROUTES: RouteDef[] = [
   { key: 'what', slug: 'what-is-doughnut' },
   { key: 'why', slug: 'why-it-matters' },
   { key: 'forYou', slug: 'for-you' },
+  { key: 'sandbox', slug: 'sandbox' },
+  { key: 'count', slug: 'how-to-count' },
   { key: 'proof', slug: 'proof' },
   { key: 'skeptic', slug: 'skeptic' },
   { key: 'act', slug: 'act' },

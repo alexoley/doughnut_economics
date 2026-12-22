@@ -1,0 +1,25 @@
+import type { TrimTexts } from './types';
+
+export const trimEn: TrimTexts = {
+  goal: 'Goal: bring the heavy ship into the doughnut-shaped harbour by moving only the small trim tab.',
+  how: 'Hold ← or →, or the buttons below; on a touch screen, slide a finger sideways across the sea. The tab moves the other way, the water swings the big rudder, and the rudder slowly turns the ship. There is no timer and no way to lose: the sea wraps around at the edges.',
+  seaLabel: 'Sea with the ship and the harbour. Hold the left or right arrow key to move the trim tab.',
+  left: 'Turn left',
+  right: 'Turn right',
+  hintLeft: 'tab goes right',
+  hintRight: 'tab goes left',
+  stillNote: 'Motion is paused: each press moves the ship one second ahead.',
+  reset: 'Start again',
+  tab: { straight: 'Trim tab straight', left: 'Trim tab {deg}° to the left', right: 'Trim tab {deg}° to the right' },
+  rudder: { straight: 'rudder straight', left: 'rudder {deg}° to the left', right: 'rudder {deg}° to the right' },
+  ship: { straight: 'ship holding its course', left: 'ship turning left', right: 'ship turning right' },
+  harbour: { ahead: 'harbour straight ahead, {dist}', left: 'harbour {deg}° to the left, {dist}', right: 'harbour {deg}° to the right, {dist}' },
+  dist: { far: 'far away', near: 'getting closer', close: 'very close' },
+  arrived: 'In the harbour. A small push on the tab, held steadily, turned a heavy ship.',
+  nextTitle: 'Your trim tab',
+  nextLead: 'Small moves that can turn something bigger, for the group chosen below:',
+  allActions: 'All actions for this group',
+  legend: { tab: 'Trim tab', rudder: 'Rudder', harbour: 'Harbour' },
+  wait: 'Sail on',
+  waitHint: 'tab straight',
+};

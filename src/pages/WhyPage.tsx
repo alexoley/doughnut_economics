@@ -1,4 +1,6 @@
 import { NextPageLink } from '../components/molecules/NextPageLink';
+import { FindSpot } from '../components/molecules/FindSpot';
+import { SkepticAsks } from '../components/molecules/SkepticAsks';
 import { PageHeader } from '../components/molecules/PageHeader';
 import { Section } from '../components/molecules/Section';
 import { SourcesToggle } from '../components/molecules/SourcesToggle';
@@ -6,8 +8,8 @@ import { StatCounter } from '../components/molecules/StatCounter';
 import { Badge } from '../components/atoms/Badge';
 import { CeilingGame } from '../components/organisms/CeilingGame';
 import { InequalityBars } from '../components/organisms/InequalityBars';
-import { NeedsExplorer } from '../components/organisms/NeedsExplorer';
-import { CEILING_EMOJI, CEILING_ORDER } from '../data/doughnut';
+import { CeilingExplorer } from '../components/organisms/CeilingExplorer';
+import { HoleExplorer } from '../components/organisms/HoleExplorer';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useI18n } from '../i18n/I18nProvider';
 
@@ -18,10 +20,10 @@ export default function WhyPage() {
 
   return (
     <>
-      <PageHeader title={w.title} lead={w.lead} summary={w.summary} />
+      <PageHeader title={w.title} lead={w.lead} summary={w.summary} view="why" />
 
       <Section id="hole" title={w.holeTitle} lead={w.holeLead}>
-        <NeedsExplorer />
+        <HoleExplorer />
         <p className="prose-width mt-10 flex flex-wrap items-baseline gap-2 text-[1.05rem]">
           <Badge kind="official" />
           <span>{w.holeStat}</span>
@@ -32,23 +34,9 @@ export default function WhyPage() {
       </Section>
 
       <Section id="ceiling" title={w.ceilingTitle} lead={w.ceilingLead} tone="panel">
-        <CeilingGame />
-        <div className="kid-panel mt-12 rounded-[2rem] p-6 sm:p-8">
-          <h3 className="text-[1.6rem] font-extrabold">{w.kidsTitle}</h3>
-          <p className="mt-1 text-[1.05rem]">{w.kidsLead}</p>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CEILING_ORDER.map((id) => (
-              <li key={id} className="flex gap-3 rounded-2xl bg-white/60 p-4 dark:bg-black/20">
-                <span aria-hidden="true" className="text-[2rem] leading-none">
-                  {CEILING_EMOJI[id]}
-                </span>
-                <span>
-                  <span className="block text-[1.05rem] font-bold">{t.doughnut.ceilings[id].name}</span>
-                  <span className="mt-1 block text-[1rem] leading-snug">{t.doughnut.ceilings[id].kid}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+        <CeilingExplorer />
+        <div className="mt-14">
+          <CeilingGame />
         </div>
       </Section>
 
@@ -73,6 +61,8 @@ export default function WhyPage() {
         </div>
       </Section>
 
+      <FindSpot id="montreal1987" />
+      <SkepticAsks ids={['data']} />
       <NextPageLink current="why" />
     </>
   );

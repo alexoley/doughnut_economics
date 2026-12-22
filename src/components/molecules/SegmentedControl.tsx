@@ -23,7 +23,7 @@ export function SegmentedControl<T extends string>({
           type="button"
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`min-h-10 rounded-full px-4 text-[0.9rem] font-semibold transition-colors ${
+          className={`min-h-11 rounded-full px-4 text-[0.9rem] font-semibold transition-colors ${
             value === o.value ? 'bg-surface text-ink ring-1 ring-line' : 'text-ink-2 hover:text-ink'
           }`}
         >

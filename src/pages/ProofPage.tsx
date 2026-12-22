@@ -1,22 +1,35 @@
+import { lazy, Suspense } from 'react';
 import { Badge } from '../components/atoms/Badge';
 import { NextPageLink } from '../components/molecules/NextPageLink';
+import { FindSpot } from '../components/molecules/FindSpot';
+import { SkepticAsks } from '../components/molecules/SkepticAsks';
 import { PageHeader } from '../components/molecules/PageHeader';
 import { Section } from '../components/molecules/Section';
 import { SourcesToggle } from '../components/molecules/SourcesToggle';
 import { StatCounter } from '../components/molecules/StatCounter';
-import { DealMap } from '../components/organisms/DealMap';
+import { useExtra } from '../components/molecules/Extra';
+import { DataYears } from '../components/organisms/DataYears';
+
 import { Timeline } from '../components/organisms/Timeline';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useI18n } from '../i18n/I18nProvider';
 
+/**
+ * The globe carries the world's land outlines and d3-geo (about 30 KB gzip): it is
+ * a separate chunk, so the first screen does not wait for it. The prerendered
+ * HTML still contains the whole globe and list.
+ */
+const DealMap = lazy(() => import('../components/organisms/DealMap').then((m) => ({ default: m.DealMap })));
+
 export default function ProofPage() {
   usePageMeta('proof');
   const { t } = useI18n();
+  const { x, xLang } = useExtra();
   const p = t.proof;
 
   return (
     <>
-      <PageHeader title={p.title} lead={p.lead} summary={p.summary} />
+      <PageHeader title={p.title} lead={p.lead} summary={p.summary} view="proof" />
 
       <Section id="numbers" title={p.countersTitle}>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -28,8 +41,17 @@ export default function ProofPage() {
         <p className="prose-width mt-10 rounded-2xl bg-sandpanel p-6 text-[0.98rem]">{p.countNote}</p>
       </Section>
 
+      <Section id="years" title={x.years.title} titleLang={xLang} tone="sand">
+        <DataYears />
+        <div className="mt-6">
+          <SourcesToggle ids={['fanningRaworth2025']} />
+        </div>
+      </Section>
+
       <Section id="map" title={p.mapTitle} lead={p.mapLead} tone="panel">
-        <DealMap />
+        <Suspense fallback={<div className="min-h-[40rem]" />}>
+          <DealMap />
+        </Suspense>
         <div className="mt-8">
           <SourcesToggle ids={['dealOverview2025', 'dealCaseStudies', 'dealCitiesGuide', 'besharaDeal2025']} />
         </div>
@@ -112,6 +134,8 @@ export default function ProofPage() {
         </div>
       </Section>
 
+      <FindSpot id="amsterdam2020" />
+      <SkepticAsks ids={['evidence', 'western']} />
       <NextPageLink current="proof" />
     </>
   );

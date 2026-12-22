@@ -11,7 +11,7 @@ const VARIANTS: Record<Variant, string> = {
 
 /** Classes for a button look, also used on links that act as calls to action. */
 export function buttonClass(variant: Variant = 'secondary', extra = ''): string {
-  return `ui-text inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-semibold no-underline transition-colors disabled:opacity-50 ${VARIANTS[variant]} ${extra}`;
+  return `ui-text inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-semibold no-underline transition-colors disabled:opacity-50 aria-disabled:opacity-50 ${VARIANTS[variant]} ${extra}`;
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

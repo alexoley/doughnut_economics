@@ -1,4 +1,4 @@
-import { MotionConfig } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import { lazy, useState, type ComponentType, type ReactNode } from 'react';
 import { BrowserRouter, HashRouter, MemoryRouter, Outlet, Route, Routes, StaticRouter, useParams } from 'react-router';
 import { Layout } from './components/organisms/Layout';
@@ -30,18 +30,41 @@ const PAGES = {
   what: lazyPage(() => import('./pages/WhatIsPage')),
   why: lazyPage(() => import('./pages/WhyPage')),
   forYou: lazyPage(() => import('./pages/ForYouPage')),
+  sandbox: lazyPage(() => import('./pages/SandboxPage')),
+  count: lazyPage(() => import('./pages/CountPage')),
   proof: lazyPage(() => import('./pages/ProofPage')),
   skeptic: lazyPage(() => import('./pages/SkepticPage')),
   act: lazyPage(() => import('./pages/ActPage')),
   about: lazyPage(() => import('./pages/AboutPage')),
 };
 const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'));
-const { what: WhatIsPage, why: WhyPage, forYou: ForYouPage, proof: ProofPage, skeptic: SkepticPage, act: ActPage, about: AboutPage } = PAGES;
+const {
+  what: WhatIsPage,
+  why: WhyPage,
+  forYou: ForYouPage,
+  sandbox: SandboxPage,
+  count: CountPage,
+  proof: ProofPage,
+  skeptic: SkepticPage,
+  act: ActPage,
+  about: AboutPage,
+} = PAGES;
 
 /** Fetch the code for the page at this route (null = the 404 page). */
 export function preloadPage(key: RouteKey | null): Promise<void> {
   if (key === 'home') return Promise.resolve();
   return key === null ? NotFoundPage.preload() : PAGES[key].preload();
+}
+
+/** After the first page is ready, fetch the other pages quietly so moving between them is instant. */
+export function preloadAllPagesWhenIdle(): void {
+  if (typeof window === 'undefined') return;
+  const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+  const run = () => {
+    for (const key of Object.keys(PAGES) as Array<keyof typeof PAGES>) void PAGES[key].preload().catch(() => undefined);
+  };
+  if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 6000 });
+  else window.setTimeout(run, 3000);
 }
 
 /**
@@ -52,9 +75,16 @@ export function preloadPage(key: RouteKey | null): Promise<void> {
  */
 export const ROUTER_MODE = import.meta.env.VITE_ROUTER ?? (import.meta.env.VITE_HASH_ROUTER === 'true' ? 'hash' : 'browser');
 
+/** Motion's animation code is a separate chunk: the first screen only needs the lightweight `m` components. */
+const loadMotionFeatures = () => import('./lib/motionFeatures').then((m) => m.default);
+
 function MotionPrefs({ children }: { children: ReactNode }) {
   const { reducedMotion } = useSettings();
-  return <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>{children}</MotionConfig>;
+  return (
+    <LazyMotion features={loadMotionFeatures} strict>
+      <MotionConfig reducedMotion={reducedMotion ? 'always' : 'user'}>{children}</MotionConfig>
+    </LazyMotion>
+  );
 }
 
 /** "/uk/…", "/ru/…": only our languages are valid prefixes ("/en/" lives at "/"). */
@@ -70,6 +100,8 @@ function pageRoutes() {
       <Route path="what-is-doughnut" element={<WhatIsPage />} />
       <Route path="why-it-matters" element={<WhyPage />} />
       <Route path="for-you" element={<ForYouPage />} />
+      <Route path="sandbox" element={<SandboxPage />} />
+      <Route path="how-to-count" element={<CountPage />} />
       <Route path="proof" element={<ProofPage />} />
       <Route path="skeptic" element={<SkepticPage />} />
       <Route path="act" element={<ActPage />} />

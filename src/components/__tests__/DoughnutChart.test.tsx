@@ -15,15 +15,16 @@ describe('DoughnutChart', () => {
   it('arrow keys move selection and update the details panel', async () => {
     const user = userEvent.setup();
     renderWithProviders(<DoughnutChart />);
-    screen.getByTestId('segment-water').focus();
+    // The 2025 order of the social foundation starts with food, then health.
+    screen.getByTestId('segment-food').focus();
     await user.keyboard('{ArrowRight}');
-    expect(screen.getByTestId('segment-food')).toHaveFocus();
-    expect(screen.getByTestId('segment-food')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByTestId('doughnut-details')).toHaveTextContent('Food');
+    expect(screen.getByTestId('segment-health')).toHaveFocus();
+    expect(screen.getByTestId('segment-health')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByTestId('doughnut-details')).toHaveTextContent('Health');
     await user.keyboard('{End}');
     expect(screen.getByTestId('doughnut-details')).toHaveTextContent('Ozone layer');
     await user.keyboard('{ArrowRight}');
-    expect(screen.getByTestId('segment-water')).toHaveFocus();
+    expect(screen.getByTestId('segment-food')).toHaveFocus();
   });
 
   it('“show the state of the world” adds the 2025 status to accessible names', async () => {

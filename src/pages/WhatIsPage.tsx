@@ -1,9 +1,12 @@
 import { NextPageLink } from '../components/molecules/NextPageLink';
+import { FindSpot } from '../components/molecules/FindSpot';
+import { SkepticAsks } from '../components/molecules/SkepticAsks';
 import { PageHeader } from '../components/molecules/PageHeader';
 import { Section } from '../components/molecules/Section';
 import { SourcesToggle } from '../components/molecules/SourcesToggle';
+import { BuildDoughnut } from '../components/organisms/BuildDoughnut';
 import { DoughnutChart } from '../components/organisms/DoughnutChart';
-import { InputOutputExplainer } from '../components/organisms/InputOutputExplainer';
+import { useExtra } from '../components/molecules/Extra';
 import { DOUGHNUT_SOURCES } from '../data/doughnut';
 import type { SourceId } from '../data/sources';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -19,20 +22,25 @@ const IDEA_SOURCES: Record<string, SourceId> = {
 export default function WhatIsPage() {
   usePageMeta('what');
   const { t } = useI18n();
+  const { x, xLang } = useExtra();
   const w = t.what;
 
   return (
     <>
-      <PageHeader title={w.title} lead={w.lead} summary={w.summary} />
+      <PageHeader title={w.title} lead={w.lead} summary={w.summary} view="what" />
 
-      <Section id="chart" title={w.chartTitle} lead={w.chartText}>
+      <Section id="build" title={x.build.title} titleLang={xLang}>
+        <BuildDoughnut />
+      </Section>
+
+      <Section id="chart" title={w.chartTitle} lead={w.chartText} tone="panel">
         <DoughnutChart />
         <div className="mt-8">
           <SourcesToggle ids={[...DOUGHNUT_SOURCES, 'raworthBook']} />
         </div>
       </Section>
 
-      <Section id="rings" title={w.ringsTitle} tone="panel">
+      <Section id="rings" title={w.ringsTitle}>
         <div className="grid gap-8 md:grid-cols-3">
           {(
             [
@@ -67,10 +75,8 @@ export default function WhatIsPage() {
         </div>
       </Section>
 
-      <Section id="io" title={w.io.title} lead={w.io.lead} tone="sand">
-        <InputOutputExplainer />
-      </Section>
-
+      <FindSpot id="oxfam2012" />
+      <SkepticAsks ids={['utopia']} />
       <NextPageLink current="what" />
     </>
   );

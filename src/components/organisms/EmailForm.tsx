@@ -1,7 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { useI18n } from '../../i18n/I18nProvider';
 import { Button } from '../atoms/Button';
-import { LottieBadge } from '../molecules/LottieBadge';
+import { DoneBadge } from '../molecules/DoneBadge';
 
 /** Newsletter stub. No backend: the address is validated and then discarded. */
 export function EmailForm() {
@@ -49,7 +49,7 @@ export function EmailForm() {
         )}
         {status === 'done' && (
           <p className="flex items-center gap-3 text-[0.92rem]">
-            <LottieBadge size={44} />
+            <DoneBadge size={44} />
             {f.emailThanks}
           </p>
         )}

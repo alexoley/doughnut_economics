@@ -326,3 +326,248 @@ html.reduce-motion *::after {
     outline: 1px solid CanvasText;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* The world (2D layer). Colours follow the theme; the 3D layer reads   */
+/* the same palette from its own shaders.                               */
+/* ------------------------------------------------------------------ */
+:root {
+  --w-hole-0: #0f2740;
+  --w-hole-1: #24496d;
+  --w-land-0: #b9dca2;
+  --w-land-1: #8fcf9e;
+  --w-land-2: #69b98b;
+  --w-sand: #ecd29a;
+  --w-erosion: #1b3550;
+  --w-ember: #f08a3c;
+  --w-glaze: #2c7f93;
+  --w-shell-0: rgb(170 220 245 / 0.18);
+  --w-shell-1: rgb(120 190 232 / 0.55);
+  --w-shell-2: rgb(120 190 232 / 0);
+  --w-over: #c2335f;
+  --w-crack: #e0245e;
+  --w-house: #fbf6ea;
+  --w-ridge: #c9694a;
+  --w-window: #2d5b86;
+  --w-house-dark: #98a3aa;
+  --w-tree: #3f9a6b;
+  --w-tree-hi: #7cc58f;
+  --w-shadow: rgb(15 39 64 / 0.16);
+  --w-water: #5fb0dc;
+  --w-rail: #8a7a63;
+  --w-car: #d94f3d;
+  --w-cloud: #ffffff;
+  --w-ground: rgb(15 39 64 / 0.09);
+  --w-star: transparent;
+  --w-sel: #0f8a66;
+}
+.dark {
+  --w-hole-0: #02060c;
+  --w-hole-1: #0d2038;
+  --w-land-0: #47765c;
+  --w-land-1: #33604c;
+  --w-land-2: #264e3e;
+  --w-sand: #a98d55;
+  --w-erosion: #03070d;
+  --w-ember: #ff9a4a;
+  --w-glaze: #4aa3c2;
+  --w-shell-0: rgb(80 140 230 / 0.14);
+  --w-shell-1: rgb(110 170 255 / 0.42);
+  --w-shell-2: rgb(110 170 255 / 0);
+  --w-over: #ff5c8a;
+  --w-crack: #ff7aa2;
+  --w-house: #c9c2b0;
+  --w-ridge: #8f5a43;
+  --w-window: #ffc864;
+  --w-house-dark: #4a5359;
+  --w-tree: #2c6e50;
+  --w-tree-hi: #4f9a73;
+  --w-shadow: rgb(0 0 0 / 0.3);
+  --w-water: #2f6f9e;
+  --w-rail: #6d6253;
+  --w-car: #e0624f;
+  --w-cloud: rgb(220 230 255 / 0.7);
+  --w-ground: transparent;
+  --w-star: #cfe3ff;
+  --w-sel: #74d7b4;
+}
+.w2d-cam {
+  transform-origin: 50% 50%;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.w2d-s-hole-0 { stop-color: var(--w-hole-0); }
+.w2d-s-hole-1 { stop-color: var(--w-hole-1); }
+.w2d-s-land-0 { stop-color: var(--w-land-0); }
+.w2d-s-land-1 { stop-color: var(--w-land-1); }
+.w2d-s-land-2 { stop-color: var(--w-land-2); }
+.w2d-s-shell-0 { stop-color: var(--w-shell-0); }
+.w2d-s-shell-1 { stop-color: var(--w-shell-1); }
+.w2d-s-shell-2 { stop-color: var(--w-shell-2); }
+.w2d-ground { fill: var(--w-ground); }
+.w2d-stars circle { fill: var(--w-star); }
+.w2d-glaze { fill: none; stroke: var(--w-glaze); stroke-width: 0.05; }
+.w2d-sand { fill: var(--w-sand); stroke: color-mix(in oklab, var(--w-sand) 70%, #000); stroke-width: 0.012; }
+.w2d-erosion { fill: var(--w-erosion); }
+.w2d-ember { fill: var(--w-ember); }
+.w2d-over { fill: var(--w-over); opacity: 0.85; }
+.w2d-crack { fill: none; stroke: var(--w-crack); stroke-width: 0.03; stroke-linejoin: round; }
+.w2d-sel { fill: none; stroke: var(--w-sel); stroke-width: 0.06; stroke-linejoin: round; }
+.w2d-missing { opacity: 0.12; }
+.w2d-water { fill: var(--w-water); }
+.w2d-rail { fill: none; stroke: var(--w-rail); stroke-width: 0.018; stroke-dasharray: 0.05 0.03; }
+.w2d-house { fill: var(--w-house); stroke: color-mix(in oklab, var(--w-house) 70%, #000); stroke-width: 0.06; }
+.w2d-house-dark { fill: var(--w-house-dark); }
+.w2d-ridge { stroke: var(--w-ridge); stroke-width: 0.35; }
+.w2d-window { fill: var(--w-window); }
+.w2d-tree { fill: var(--w-tree); }
+.w2d-tree-hi { fill: var(--w-tree-hi); }
+.w2d-shadow { fill: var(--w-shadow); }
+.w2d-mill { fill: #f4f1ea; }
+.w2d-blade { stroke: #f4f1ea; stroke-width: 0.02; stroke-linecap: round; }
+.w2d-car { fill: var(--w-car); }
+.w2d-cloud ellipse { fill: var(--w-cloud); opacity: 0.9; }
+.w2d-hole-glow { fill: var(--w-ember); opacity: 0.08; }
+.w2d-hit path { fill: transparent; cursor: pointer; }
+.w2d-hit path:hover { fill: color-mix(in oklab, var(--w-sel) 14%, transparent); }
+/*
+ * Ambient motion in steps, not every frame: SVG content cannot be composited, so each
+ * change repaints the whole world picture. ~15 fps blades, ~5 fps train, ~2 fps clouds
+ * keep the world alive at a fraction of the paint cost (level 1 is for slower devices).
+ */
+.w2d-blades { transform-box: fill-box; transform-origin: center; animation: w2d-spin 6s steps(90) infinite; }
+.w2d-train { transform-box: view-box; transform-origin: 50% 50%; animation: w2d-spin 90s steps(450) infinite; }
+.w2d-cloud { animation: w2d-drift 14s steps(28) infinite alternate; }
+.w2d-cloud-1 { animation-duration: 18s; }
+.w2d-cloud-2 { animation-duration: 16s; animation-delay: -5s; }
+.w2d-cloud-3 { animation-duration: 21s; animation-delay: -9s; }
+.w2d[data-still] :is(.w2d-blades, .w2d-train, .w2d-cloud) {
+  animation-play-state: paused !important;
+}
+@keyframes w2d-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes w2d-drift {
+  from { transform: translate(-0.12px, 0); }
+  to { transform: translate(0.12px, 0.04px); }
+}
+
+/* The 3D canvas cross-fades in over the 2D world; it never takes the cursor away. */
+.world-canvas {
+  cursor: default;
+}
+
+/*
+ * Text sitting over the world gets a solid underlay: full contrast, and no world
+ * lines showing through the letters. No backdrop blur (it would be recomputed on
+ * every frame of an animated world).
+ */
+.over-world {
+  background: var(--c-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+/*
+ * Pause: stop every looping animation on the page. They are listed by class on purpose:
+ * `html.paused *` would make the browser recompute the style of every element (thousands)
+ * each time Pause is pressed. A new looping animation must be added to this list.
+ * One-off effects (under a second) finish on their own; the 3D world and the games
+ * read the pause from the store.
+ */
+html.paused :is(.w2d-blades, .w2d-train, .w2d-cloud, .hole-pulse, .drift, .smoke, .pass-on-glow, .sixty-bar) {
+  animation-play-state: paused !important;
+}
+
+/* Text size choices (simplified mode keeps its own larger size). */
+html.text-l {
+  font-size: 125%;
+}
+html.text-xl {
+  font-size: 140.625%;
+}
+
+/* View transitions: a short fade for page text; none when motion is reduced. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+html.reduce-motion::view-transition-group(*),
+html.reduce-motion::view-transition-old(*),
+html.reduce-motion::view-transition-new(*) {
+  animation: none !important;
+}
+
+/* Done badge: the ring closes, then the tick draws. */
+.done-badge .done-ring {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  animation: done-ring 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+.done-badge .done-tick {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: done-ring 0.4s 0.55s ease-out forwards;
+}
+@keyframes done-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Focus moved to a page heading by script shows no ring for mouse users; keyboard users still see it. */
+h1[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Build the Doughnut: a new piece settles into place. (Reduced motion and pause stop it via the rules above.) */
+@keyframes piece-pop {
+  from {
+    transform: scale(0.82);
+    opacity: 0.15;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.build-piece.is-on {
+  animation: piece-pop 0.38s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+
+/* Time-binding: a soft light travels along the visitor's thread towards the future. No flashing. */
+@keyframes pass-on-travel {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.pass-on-glow {
+  stroke-dasharray: 10 90;
+  opacity: 0.55;
+  animation: pass-on-travel 7s linear infinite;
+}
+
+/* A find opens with a small, soft lift (no flashing). */
+@keyframes find-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.find-card:not([hidden]) {
+  animation: find-open 0.28s ease-out;
+}

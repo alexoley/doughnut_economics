@@ -1,3 +1,4 @@
+import type { Extra } from './extra/types';
 import type { SourceId } from '../data/sources';
 
 /**
@@ -13,20 +14,24 @@ import type { SourceId } from '../data/sources';
 export type Lang = 'uk' | 'en' | 'zh' | 'hi' | 'es' | 'ar' | 'fr' | 'bn' | 'pt' | 'ru' | 'id';
 export const LANGS: Lang[] = ['uk', 'en', 'zh', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'ru', 'id'];
 
-/** Kate Raworth's 12 dimensions of the social foundation (2017 / 2025). */
+/**
+ * The 12 dimensions of the social foundation in the 2025 Doughnut
+ * (Fanning & Raworth, Nature 646, Table 1). The 2017 list had "gender equality",
+ * "social equity" and "networks"; 2025 has "equality", "social cohesion" and "connectivity".
+ */
 export type NeedId =
   | 'food'
   | 'health'
   | 'education'
   | 'incomeWork'
-  | 'peaceJustice'
-  | 'politicalVoice'
-  | 'socialEquity'
-  | 'genderEquality'
-  | 'housing'
-  | 'networks'
+  | 'water'
   | 'energy'
-  | 'water';
+  | 'connectivity'
+  | 'housing'
+  | 'equality'
+  | 'socialCohesion'
+  | 'politicalVoice'
+  | 'peaceJustice';
 
 /** The nine planetary boundaries that form the ecological ceiling. */
 export type CeilingId =
@@ -42,7 +47,10 @@ export type CeilingId =
 
 export type AudienceId = 'poor' | 'middle' | 'rich' | 'child' | 'teen' | 'adult' | 'senior';
 
-export type RouteKey = 'home' | 'what' | 'why' | 'forYou' | 'proof' | 'skeptic' | 'act' | 'about';
+export type RouteKey = 'home' | 'what' | 'why' | 'forYou' | 'sandbox' | 'count' | 'proof' | 'skeptic' | 'act' | 'about';
+
+/** Graphics levels the visitor can choose; "auto" picks one and lowers it if frames drop. */
+export type GraphicsChoice = 'auto' | 'light' | 'standard' | 'max';
 
 export type CityId =
   | 'amsterdam'
@@ -62,6 +70,7 @@ export type CityId =
   | 'mexicoCity'
   | 'ipoh'
   | 'thimphu'
+  | 'maniyur'
   | 'yerevan';
 
 export type CityRole = 'pioneer' | 'diagnostic' | 'compass' | 'visioning' | 'impact';
@@ -137,6 +146,34 @@ export interface Content {
     chartView: string;
     footnote: string;
   };
+  /** Version 2 texts: full in uk, en, ru; the other languages show English (see extraLang). */
+  extra: Extra;
+  /** Language the `extra` texts are written in. */
+  extraLang: Lang;
+  /** Short interface strings for site-wide controls (pause, graphics, sound…). Translated into every language. */
+  chrome: {
+    pause: string;
+    play: string;
+    graphics: string;
+    graphicsOptions: Record<GraphicsChoice, string>;
+    graphicsHint: string;
+    /** "{level}" is replaced with the level actually shown. */
+    graphicsActive: string;
+    graphicsFallback: string;
+    motion: string;
+    motionOptions: { system: string; reduce: string };
+    textSize: string;
+    textSizeOptions: { m: string; l: string; xl: string };
+    sound: string;
+    soundHint: string;
+    volume: string;
+    /** Shown above sections that fall back to English in languages without a full translation. */
+    translationNote: string;
+    /** Read aloud: while reading, and when the device has no voice for the page language. */
+    pauseReading: string;
+    resumeReading: string;
+    noVoice: string;
+  };
   doughnut: {
     title: string;
     desc: string;
@@ -173,6 +210,7 @@ export interface Content {
       steps: TitledText[];
       finish: string;
       close: string;
+      skip: string;
       pause: string;
       play: string;
       prev: string;
@@ -196,32 +234,6 @@ export interface Content {
     ideasTitle: string;
     ideasLead: string;
     ideas: Array<TitledText & { id: 'sufficiency' | 'leontief' | 'fuller' | 'korzybski'; who: string; inDoughnut: string }>;
-    io: {
-      title: string;
-      lead: string;
-      levelsLabel: string;
-      levelSimple: string;
-      levelPolicy: string;
-      chainTitle: string;
-      chain: TitledText[];
-      chainExample: string;
-      model: {
-        intro: string;
-        sectors: [string, string, string];
-        demandTitle: string;
-        demandLabels: [string, string, string];
-        cleanShare: string;
-        matrixTitle: string;
-        matrixCaption: string;
-        outputTitle: string;
-        intermediate: string;
-        emissionsTitle: string;
-        emissionsUnit: string;
-        resultSentence: string;
-        howToRead: string;
-        realWorld: string;
-      };
-    };
   };
   why: {
     title: string;
@@ -229,9 +241,6 @@ export interface Content {
     summary: string[];
     holeTitle: string;
     holeLead: string;
-    holePrompt: string;
-    lackLabel: string;
-    haveLabel: string;
     holeStat: string;
     ceilingTitle: string;
     ceilingLead: string;
@@ -249,8 +258,6 @@ export interface Content {
       msgOver: string;
       sceneLabel: string;
     };
-    kidsTitle: string;
-    kidsLead: string;
     dataTitle: string;
     dataLead: string;
     stats: {
@@ -295,9 +302,6 @@ export interface Content {
     countNote: string;
     mapTitle: string;
     mapLead: string;
-    mapLabel: string;
-    mapWorld: string;
-    mapEurope: string;
     mapListLabel: string;
     mapPrompt: string;
     roles: Record<CityRole, string>;
@@ -319,31 +323,7 @@ export interface Content {
   };
   skeptic: {
     title: string;
-    lead: string;
     summary: string[];
-    intro: string[];
-    labels: {
-      objection: string;
-      shortAnswer: string;
-      fullAnswer: string;
-      contested: string;
-      expand: string;
-      collapse: string;
-      counter: string;
-      index: string;
-    };
-    items: Objection[];
-    form: {
-      title: string;
-      lead: string;
-      label: string;
-      placeholder: string;
-      submit: string;
-      privacy: string;
-      thanks: string;
-      empty: string;
-      saved: string;
-    };
   };
   act: {
     title: string;
@@ -351,7 +331,6 @@ export interface Content {
     summary: string[];
     trimTitle: string;
     trimText: string[];
-    trimDemo: { button: string; reset: string; caption: string; steps: [string, string, string]; label: string };
     actionsTitle: string;
     actionsLead: string;
     actions: Record<AudienceId, string[]>;

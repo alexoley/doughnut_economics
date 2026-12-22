@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { BANNED } from '../../scripts/banned-words.mjs';
 import { SOURCES } from '../data/sources';
 import { CONTENT } from '../test/render';
 import en from './en';
+import { FACTS, INDICATOR_SOURCE } from './facts';
 import ru from './ru';
 import { LANGS } from './types';
 import uk from './uk';
@@ -40,25 +42,39 @@ describe('content', () => {
     expect(Object.keys(en.doughnut.ceilings)).toHaveLength(9);
   });
 
-  it.each(LANGS.map((l) => [l, CONTENT[l]] as const))('%s: skeptic section has at least 7 objections, each with disputed points and real sources', (_, c) => {
-    expect(c.skeptic.items.length).toBeGreaterThanOrEqual(7);
-    for (const item of c.skeptic.items) {
-      expect(item.contested.length).toBeGreaterThan(0);
+  it.each(LANGS.map((l) => [l, CONTENT[l]] as const))('%s: ten objections, each with every part of the card and real sources', (_, c) => {
+    const items = c.extra.skeptic.items;
+    expect(items).toHaveLength(10);
+    expect(new Set(items.map((i) => i.id)).size).toBe(10);
+    for (const item of items) {
+      expect(item.objection.length).toBeGreaterThan(40);
+      expect(item.shortAnswer.length).toBeGreaterThan(40);
       expect(item.answer.length).toBeGreaterThan(0);
+      expect(item.skepticRight.length).toBeGreaterThan(0);
+      expect(item.contested.length).toBeGreaterThan(0);
       expect(item.sources.length).toBeGreaterThan(0);
       item.sources.forEach((s) => expect(SOURCES[s]).toBeDefined());
     }
+    // Same cards in the same order in every language, so deep links work everywhere.
+    expect(items.map((i) => i.id)).toEqual(en.extra.skeptic.items.map((i) => i.id));
+  });
+
+  it('full v2 texts exist for Ukrainian, English and Russian; the rest fall back to English', () => {
+    expect(uk.extraLang).toBe('uk');
+    expect(ru.extraLang).toBe('ru');
+    expect(en.extraLang).toBe('en');
+    for (const l of LANGS.filter((x) => !['uk', 'en', 'ru'].includes(x))) expect(CONTENT[l].extraLang).toBe('en');
   });
 
   it('avoids the dismissive words the brief bans', () => {
     const banned: Array<[string, RegExp, string[]]> = [
-      ['ru', /(?<!\p{L})(просто|легко|всего лишь)(?!\p{L})/iu, allStrings(ru)],
-      ['uk', /(?<!\p{L})(просто|легко|всього лише)(?!\p{L})/iu, allStrings(uk)],
-      ['en', /\b(simply|easily|easy|just)\b(?! space)/i, allStrings(en)],
-      ['es', /(?<!\p{L})(simplemente|fácil|fácilmente|tan solo)(?!\p{L})/iu, allStrings(CONTENT.es)],
-      ['fr', /(?<!\p{L})(simplement|facile|facilement|tout simplement)(?!\p{L})/iu, allStrings(CONTENT.fr)],
-      ['pt', /(?<!\p{L})(simplesmente|fácil|facilmente|nada mais que)(?!\p{L})/iu, allStrings(CONTENT.pt)],
-      ['id', /(?<!\p{L})(sekadar|mudah|hanya saja|cuma)(?!\p{L})/iu, allStrings(CONTENT.id)],
+      ['ru', BANNED.ru, allStrings(ru)],
+      ['uk', BANNED.uk, allStrings(uk)],
+      ['en', BANNED.en, allStrings(en)],
+      ['es', BANNED.es, allStrings(CONTENT.es)],
+      ['fr', BANNED.fr, allStrings(CONTENT.fr)],
+      ['pt', BANNED.pt, allStrings(CONTENT.pt)],
+      ['id', BANNED.id, allStrings(CONTENT.id)],
     ];
     for (const [lang, re, strings] of banned) {
       const hits = strings.filter((s) => re.test(s));
@@ -71,5 +87,13 @@ describe('content', () => {
       if (s.url) expect(s.url).toMatch(/^https:\/\//);
       else expect(s.title.length).toBeGreaterThan(5);
     }
+  });
+
+  it('every fact names a source from the registry and the day it was checked', () => {
+    for (const [id, fact] of Object.entries(FACTS)) {
+      expect(SOURCES[fact.source], id).toBeDefined();
+      expect(fact.checked, id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    expect(SOURCES[INDICATOR_SOURCE]).toBeDefined();
   });
 });

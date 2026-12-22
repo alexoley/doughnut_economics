@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { STORAGE_KEYS, readStorage, writeStorage } from '../lib/storage';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
+export type MotionChoice = 'system' | 'reduce';
+export type TextSize = 'm' | 'l' | 'xl';
 
 interface SettingsValue {
   theme: ThemeChoice;
@@ -9,7 +11,11 @@ interface SettingsValue {
   setTheme: (t: ThemeChoice) => void;
   simplified: boolean;
   setSimplified: (on: boolean) => void;
-  /** True when the OS asks for less motion OR simplified mode is on. */
+  motion: MotionChoice;
+  setMotion: (m: MotionChoice) => void;
+  textSize: TextSize;
+  setTextSize: (t: TextSize) => void;
+  /** True when the OS asks for less motion, the reader chose "less motion", or simplified mode is on. */
   reducedMotion: boolean;
 }
 
@@ -64,20 +70,29 @@ function useHostTheme(): 'dark' | 'light' | null {
   return host;
 }
 
+function readTextSize(): TextSize {
+  const v = readStorage(STORAGE_KEYS.textSize);
+  return v === 'l' || v === 'xl' ? v : 'm';
+}
+
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeChoice>('system');
   const [simplified, setSimplifiedState] = useState(false);
+  const [motion, setMotionState] = useState<MotionChoice>('system');
+  const [textSize, setTextSizeState] = useState<TextSize>('m');
   const [loaded, setLoaded] = useState(false);
   const systemDark = useMediaQuery('(prefers-color-scheme: dark)');
   const systemReduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const hostTheme = useHostTheme();
 
   const resolvedTheme = theme === 'system' ? (hostTheme ?? (systemDark ? 'dark' : 'light')) : theme;
-  const reducedMotion = systemReduced || simplified;
+  const reducedMotion = systemReduced || simplified || motion === 'reduce';
 
   useBrowserLayoutEffect(() => {
     setThemeState(readTheme());
     setSimplifiedState(readStorage(STORAGE_KEYS.simple) === '1');
+    setMotionState(readStorage(STORAGE_KEYS.motion) === 'reduce' ? 'reduce' : 'system');
+    setTextSizeState(readTextSize());
     setLoaded(true);
   }, []);
 
@@ -88,7 +103,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     root.classList.toggle('dark', resolvedTheme === 'dark');
     root.classList.toggle('simple', simplified);
     root.classList.toggle('reduce-motion', reducedMotion);
-  }, [loaded, resolvedTheme, simplified, reducedMotion]);
+    root.classList.toggle('text-l', textSize === 'l');
+    root.classList.toggle('text-xl', textSize === 'xl');
+  }, [loaded, resolvedTheme, simplified, reducedMotion, textSize]);
 
   const setTheme = useCallback((t: ThemeChoice) => {
     setThemeState(t);
@@ -100,9 +117,19 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     writeStorage(STORAGE_KEYS.simple, on ? '1' : '0');
   }, []);
 
+  const setMotion = useCallback((m: MotionChoice) => {
+    setMotionState(m);
+    writeStorage(STORAGE_KEYS.motion, m);
+  }, []);
+
+  const setTextSize = useCallback((t: TextSize) => {
+    setTextSizeState(t);
+    writeStorage(STORAGE_KEYS.textSize, t);
+  }, []);
+
   const value = useMemo(
-    () => ({ theme, resolvedTheme, setTheme, simplified, setSimplified, reducedMotion }),
-    [theme, resolvedTheme, setTheme, simplified, setSimplified, reducedMotion],
+    () => ({ theme, resolvedTheme, setTheme, simplified, setSimplified, motion, setMotion, textSize, setTextSize, reducedMotion }),
+    [theme, resolvedTheme, setTheme, simplified, setSimplified, motion, setMotion, textSize, setTextSize, reducedMotion],
   );
   return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
 }

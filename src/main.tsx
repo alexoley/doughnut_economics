@@ -24,7 +24,7 @@ import '@fontsource/noto-naskh-arabic/arabic-700.css';
 import '@fontsource/noto-sans-arabic/arabic-700.css';
 import '@fontsource/noto-sans-arabic/arabic-800.css';
 import './styles/index.css';
-import App, { ROUTER_MODE, preloadPage } from './App';
+import App, { ROUTER_MODE, preloadAllPagesWhenIdle, preloadPage } from './App';
 import type { Lang } from './content/types';
 import { DEFAULT_LANG, isLang, localizedPath, parsePath } from './data/routes';
 import { applyDocumentLanguage, detectPreferredLang, loadContent } from './i18n/I18nProvider';
@@ -66,6 +66,7 @@ async function bootstrap() {
   } else {
     createRoot(root).render(app);
   }
+  preloadAllPagesWhenIdle();
 }
 
 void bootstrap();

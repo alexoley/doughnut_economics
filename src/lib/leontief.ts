@@ -45,17 +45,3 @@ export function totalOutput(a: Matrix, y: Vector): Vector {
 export function totalEmissions(intensity: Vector, output: Vector): number {
   return intensity.reduce((sum, e, i) => sum + e * output[i], 0);
 }
-
-/** Teaching economy: farms, energy, factories. Illustrative numbers only. */
-export const TEACHING_A: Matrix = [
-  // farms  energy  factories   ← buyer (column)
-  [0.1, 0.02, 0.15], // farms supply
-  [0.15, 0.1, 0.25], // energy supply
-  [0.1, 0.1, 0.15], // factories supply
-];
-
-/** Emission intensity per unit of output. Energy depends on the clean share. */
-export function teachingIntensity(cleanShare: number): Vector {
-  const fossil = 1 - Math.min(Math.max(cleanShare, 0), 1);
-  return [0.4, 0.1 + 2.4 * fossil, 0.6];
-}

@@ -1,21 +1,21 @@
 import {
   Bird,
   Briefcase,
+  Bus,
   CloudFog,
   Droplet,
   Droplets,
+  Equal,
   FlaskConical,
   GraduationCap,
+  HandHeart,
   HeartPulse,
   House,
-  Network,
   Scale,
   Sprout,
   Thermometer,
   Trees,
   Umbrella,
-  Users,
-  VenusAndMars,
   Vote,
   Waves,
   Wheat,
@@ -25,20 +25,20 @@ import {
 import type { CeilingId, NeedId } from '../content/types';
 import type { SourceId } from './sources';
 
-/** Clockwise from the top, following Raworth's 2017 diagram grouping. */
+/** Clockwise from the top, in the order of Fanning & Raworth (2025), Table 1. */
 export const NEED_ORDER: NeedId[] = [
-  'water',
   'food',
   'health',
   'education',
   'incomeWork',
-  'peaceJustice',
-  'politicalVoice',
-  'socialEquity',
-  'genderEquality',
-  'housing',
-  'networks',
+  'water',
   'energy',
+  'connectivity',
+  'housing',
+  'equality',
+  'socialCohesion',
+  'politicalVoice',
+  'peaceJustice',
 ];
 
 export const CEILING_ORDER: CeilingId[] = [
@@ -58,14 +58,14 @@ export const NEED_ICONS: Record<NeedId, LucideIcon> = {
   health: HeartPulse,
   education: GraduationCap,
   incomeWork: Briefcase,
-  peaceJustice: Scale,
-  politicalVoice: Vote,
-  socialEquity: Users,
-  genderEquality: VenusAndMars,
-  housing: House,
-  networks: Network,
-  energy: Zap,
   water: Droplet,
+  energy: Zap,
+  connectivity: Bus,
+  housing: House,
+  equality: Equal,
+  socialCohesion: HandHeart,
+  politicalVoice: Vote,
+  peaceJustice: Scale,
 };
 
 export const CEILING_ICONS: Record<CeilingId, LucideIcon> = {
@@ -79,20 +79,6 @@ export const CEILING_ICONS: Record<CeilingId, LucideIcon> = {
   airPollution: CloudFog,
   ozone: Umbrella,
 };
-
-/** Emoji used only in the children's sections. */
-export const CEILING_EMOJI: Record<CeilingId, string> = {
-  climate: '🌡️',
-  oceanAcid: '🐚',
-  chemical: '🧴',
-  nitrogenPhosphorus: '🌊',
-  freshwater: '💧',
-  land: '🌳',
-  biodiversity: '🐝',
-  airPollution: '🌫️',
-  ozone: '☂️',
-};
-
 /**
  * Planetary Health Check 2025 (PIK / Stockholm Resilience Centre):
  * seven of nine boundaries breached; only ozone and aerosols within limits.

@@ -12,7 +12,7 @@ export interface City {
 
 /**
  * Examples named in DEAL's 2025 overview of local government practice,
- * plus Yerevan (UNDP Armenia). Not an exhaustive register.
+ * plus Yerevan (UNDP Armenia) and Maniyur (DEAL story, 2026). Not an exhaustive register.
  */
 export const CITIES: City[] = [
   { id: 'amsterdam', coords: [4.9, 52.37], roles: ['pioneer', 'visioning'], source: 'amsterdam', inEurope: true },
@@ -33,4 +33,5 @@ export const CITIES: City[] = [
   { id: 'mexicoCity', coords: [-99.13, 19.43], roles: ['diagnostic'], source: 'dealOverview2025', inEurope: false },
   { id: 'ipoh', coords: [101.08, 4.6], roles: ['compass'], source: 'dealOverview2025', inEurope: false },
   { id: 'thimphu', coords: [89.64, 27.47], roles: ['visioning'], source: 'dealOverview2025', inEurope: false },
+  { id: 'maniyur', coords: [75.63, 11.59], roles: ['compass'], source: 'maniyur', inEurope: false },
 ];

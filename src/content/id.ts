@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import { extraEn } from './extra/en';
 
 const id: Content = {
   meta: {
@@ -14,6 +15,8 @@ const id: Content = {
     what: 'Apa itu donat',
     why: 'Mengapa penting',
     forYou: 'Apa manfaatnya bagi saya',
+    sandbox: 'Simulasi',
+    count: 'Cara menghitung',
     proof: 'Sudah terjadi',
     skeptic: 'Untuk yang skeptis',
     act: 'Bertindak',
@@ -28,6 +31,8 @@ const id: Content = {
     what: 'Apa itu donat',
     why: 'Mengapa penting',
     forYou: 'Apa artinya bagi Anda',
+    sandbox: 'Simulasi: jaga keseimbangan',
+    count: 'Barang terbuat dari apa',
     proof: 'Ini sudah terjadi',
     skeptic: 'Keberatan jujur dari kaum skeptis',
     act: 'Apa yang bisa dilakukan setiap orang',
@@ -38,13 +43,15 @@ const id: Content = {
     what: 'Donat interaktif Kate Raworth: 12 kebutuhan sosial, 9 batas planet, dan ruang aman di antaranya.',
     why: 'Apa yang terjadi di dalam lubang dan di atas langit-langit: data penelitian 2025 dan permainan untuk anak-anak.',
     forYou: 'Apa yang ditawarkan Ekonomi Donat kepada tujuh kelompok, dari anak-anak hingga lansia, dari yang paling miskin hingga yang paling kaya.',
+    sandbox: 'Model permainan: gerakkan delapan tuas kebijakan, lihat siapa untung dan siapa membayar, lalu coba bawa negara atau kota ke dalam donat.',
+    count: 'Bongkar kaus, ponsel, atau sepotong roti dengan metode input-output Leontief — dengan kata-kata sederhana atau dengan rumus aslinya.',
     proof: 'Amsterdam, Kopenhagen, Glasgow, Lviv, laporan PBB Beyond GDP, dan dana hutan TFFF.',
     skeptic: 'Delapan keberatan kuat terhadap Ekonomi Donat, jawaban kami, dan hal-hal yang masih diperdebatkan.',
     act: 'Gagasan trim tab dari Buckminster Fuller dan tindakan untuk setiap usia.',
     about: 'Metode, semua sumber, lisensi, dan daftar jujur tentang kelemahan kami.',
   },
   ui: {
-    settings: 'Pengaturan aksesibilitas',
+    settings: 'Kenyamanan',
     theme: 'Tema',
     themeLight: 'Terang',
     themeDark: 'Gelap',
@@ -73,6 +80,28 @@ const id: Content = {
     listView: 'Sebagai daftar',
     chartView: 'Sebagai diagram',
     footnote: 'Sumber',
+  },
+  extra: extraEn,
+  extraLang: 'en',
+  chrome: {
+    pause: 'Jeda gerakan',
+    play: 'Lanjutkan gerakan',
+    graphics: 'Grafis',
+    graphicsOptions: { auto: 'Otomatis', light: 'Ringan (2D)', standard: 'Standar', max: 'Maksimum' },
+    graphicsHint: 'Mode otomatis memilih tingkat yang cocok untuk perangkat Anda dan menurunkannya bila gambar tersendat. “Ringan” adalah versi 2D datar dari dunia yang sama.',
+    graphicsActive: 'Sekarang: {level}',
+    graphicsFallback: '3D tidak tersedia di perangkat ini, jadi versi 2D yang ditampilkan.',
+    motion: 'Gerakan',
+    motionOptions: { system: 'Ikuti pengaturan perangkat', reduce: 'Kurangi gerakan' },
+    textSize: 'Ukuran teks',
+    textSizeOptions: { m: 'Standar', l: 'Besar', xl: 'Sangat besar' },
+    sound: 'Suara',
+    soundHint: 'Mati secara bawaan. Semua yang terdengar juga tertulis.',
+    volume: 'Volume',
+    translationNote: 'Bagian ini belum diterjemahkan. Di bawah ini teks bahasa Inggris.',
+    pauseReading: 'Jeda membacakan',
+    resumeReading: 'Lanjutkan membacakan',
+    noVoice: 'Perangkat ini tidak punya suara untuk bahasa ini, jadi halaman tidak bisa dibacakan di sini. Anda bisa menambahkan suara di pengaturan ucapan sistem Anda.',
   },
   doughnut: {
     title: 'Donat Kate Raworth',
@@ -132,17 +161,17 @@ const id: Content = {
         lack: 'Keputusan diambil tanpa Anda, tetapi Anda yang menanggung akibatnya.',
         have: 'Suara Anda didengar: Anda bisa ikut serta, berdebat, dan mengusulkan.',
       },
-      socialEquity: {
-        name: 'Kesetaraan sosial',
-        short: 'Jurang antara kaya dan miskin tidak memecah masyarakat.',
-        lack: 'Jurang yang sangat lebar menggerus kepercayaan antarwarga.',
-        have: 'Lebih banyak kepercayaan dan lebih sedikit ketegangan antartetangga.',
+      socialCohesion: {
+        name: 'Kohesi sosial',
+        short: 'Ada orang yang bisa diandalkan, dan jurang kaya-miskin tidak memecah masyarakat.',
+        lack: 'Tidak ada tempat meminta tolong saat susah; jurang kaya-miskin yang lebar mengikis kepercayaan.',
+        have: 'Bantuan saat dibutuhkan, dan lebih banyak saling percaya antartetangga.',
       },
-      genderEquality: {
-        name: 'Kesetaraan gender',
-        short: 'Kesempatan dan upah yang setara bagi perempuan dan laki-laki.',
-        lack: 'Bakat terbuang dan beban merawat orang lain hanya ditanggung sebagian orang.',
-        have: 'Setiap orang memilih pekerjaan menurut kemampuan, bukan menurut gender.',
+      equality: {
+        name: 'Kesetaraan',
+        short: 'Kesempatan yang sama, apa pun gender atau asal-usulnya.',
+        lack: 'Bakat terbuang ketika gender atau asal-usul menentukan siapa yang mendapat kesempatan.',
+        have: 'Sekolah dan pekerjaan dipilih berdasarkan kemampuan, bukan gender atau asal-usul.',
       },
       housing: {
         name: 'Tempat tinggal',
@@ -150,11 +179,11 @@ const id: Content = {
         lack: 'Sewa menghabiskan penghasilan; pindah-pindah mengganggu sekolah dan pekerjaan.',
         have: 'Rumah yang tidak membuat Anda takut diusir.',
       },
-      networks: {
-        name: 'Jejaring',
-        short: 'Komunitas, dukungan, serta akses ke informasi dan internet.',
-        lack: 'Kesepian dan keterasingan: tidak ada tempat mengadu, layanan sulit dijangkau.',
-        have: 'Ada tempat mengadu, serta akses ke pengetahuan dan layanan.',
+      connectivity: {
+        name: 'Konektivitas',
+        short: 'Transportasi umum dan akses internet.',
+        lack: 'Tanpa transportasi dan internet, pekerjaan, sekolah, dan dokter sulit dijangkau.',
+        have: 'Tempat kerja, sekolah, dan layanan bisa dicapai — naik bus, jalan kaki, atau daring.',
       },
       energy: {
         name: 'Energi',
@@ -163,7 +192,7 @@ const id: Content = {
         have: 'Cahaya, kehangatan, dan dapur yang bersih.',
       },
       water: {
-        name: 'Air',
+        name: 'Air dan sanitasi',
         short: 'Air minum bersih dan sanitasi.',
         lack: 'Penyakit karena air kotor, berjam-jam habis untuk mengambil air.',
         have: 'Air keran yang aman diminum.',
@@ -259,13 +288,10 @@ const id: Content = {
           title: 'Tujuannya adalah adonan',
           text: 'Ruang yang aman dan adil: cukup bagi semua, tidak berlebihan bagi planet. Donat tidak menentang pertumbuhan, tetapi bertanya: pertumbuhan apa, dan untuk siapa?',
         },
-        {
-          title: 'Ini sudah dicoba',
-          text: 'Amsterdam sejak 2020, Kopenhagen, Glasgow, Lviv, dan puluhan tempat lain. PBB mengusulkan 31 indikator untuk mendampingi PDB.',
-        },
       ],
       finish: 'Baca selengkapnya',
       close: 'Tutup',
+      skip: 'Lewati',
       pause: 'Jeda',
       play: 'Lanjutkan',
       prev: 'Kembali',
@@ -281,6 +307,8 @@ const id: Content = {
       what: 'Dua cincin dan 21 dimensi: diagram yang bisa dijelajahi.',
       why: 'Apa yang terjadi di lubang dan di atas langit-langit. Dengan permainan untuk anak-anak.',
       forYou: 'Manfaat bagi tujuh kelompok, dari anak-anak hingga lansia.',
+      sandbox: 'Permainan: jaga keseimbangan antara kebutuhan dan planet.',
+      count: 'Kaus, ponsel, dan roti terbuat dari apa.',
       proof: 'Kota-kota, PBB, dan dana hutan: apa yang sudah terjadi.',
       skeptic: 'Delapan keberatan kuat dan jawaban yang jujur.',
       act: 'Tindakan kecil yang mengubah arah.',
@@ -353,40 +381,6 @@ const id: Content = {
         inDoughnut: 'Donat adalah satu langkah kedewasaan umat manusia: memakai pengetahuan yang terkumpul untuk hidup sesuai kemampuan planet.',
       },
     ],
-    io: {
-      title: 'Bagaimana menghitungnya?',
-      lead: 'Di balik setiap benda ada rantai: bahan baku, energi, angkutan, emisi. Analisis input-output menghitung seluruh rantai itu. Di bawah ada dua tingkat: satu untuk percakapan, satu untuk kebijakan.',
-      levelsLabel: 'Tingkat penjelasan',
-      levelSimple: 'Diagram',
-      levelPolicy: 'Model',
-      chainTitle: 'Terbuat dari apa barang-barang',
-      chain: [
-        { title: 'Terbuat dari apa', text: 'Sepotong roti tawar: gandum, air, listrik untuk toko roti, bahan bakar untuk truk.' },
-        { title: 'Berapa sumber daya', text: 'Setiap sektor itu juga membeli: pertanian butuh pupuk dan mesin, pembangkit listrik butuh bahan bakar.' },
-        { title: 'Berapa emisi', text: 'Emisi, air, dan lahan bertambah di sepanjang rantai. Itulah “jejak” roti tersebut.' },
-        { title: 'Apa yang bisa diubah', text: 'Energi bersih, lebih sedikit limbah, rantai pasok lebih pendek: roti yang sama jadi lebih ringan bagi planet.' },
-      ],
-      chainExample: 'Disederhanakan: rantai sebenarnya lebih panjang dan melintasi banyak negara.',
-      model: {
-        intro: 'Ekonomi latihan dengan tiga sektor. Angkanya dibuat untuk ilustrasi, tetapi rumusnya nyata: sama dengan yang dipakai model-model besar.',
-        sectors: ['Pertanian', 'Energi', 'Pabrik'],
-        demandTitle: 'Apa yang dibutuhkan orang (permintaan akhir)',
-        demandLabels: ['Pangan', 'Energi rumah tangga', 'Barang'],
-        cleanShare: 'Porsi energi bersih',
-        matrixTitle: 'Matriks koefisien teknis A',
-        matrixCaption: 'Berapa banyak setiap sektor (kolom) membeli dari sektor lain (baris) per unit produksinya sendiri.',
-        outputTitle: 'Berapa yang harus diproduksi setiap sektor',
-        intermediate: 'Input yang dipasok antarsektor',
-        emissionsTitle: 'Emisi seluruh perekonomian',
-        emissionsUnit: 'satuan',
-        resultSentence:
-          'Agar orang mendapat apa yang Anda pilih, perekonomian harus memproduksi {total} satuan, {extra}% lebih banyak dari permintaannya sendiri. Selisihnya adalah apa yang dipakai sektor-sektor untuk saling memasok.',
-        howToRead:
-          'Rumus Leontief: x = (I − A)⁻¹ · y. Di sini y adalah permintaan akhir, A adalah matriks input, dan x adalah total produksi. Emisi = intensitas emisi tiap sektor × produksinya.',
-        realWorld:
-          'Model sungguhan (EXIOBASE, Eora) mencakup ratusan sektor dan hampir semua negara. Hasilnya cukup berbeda satu sama lain; hal ini kami bahas di bagian keberatan.',
-      },
-    },
   },
   why: {
     title: 'Mengapa penting',
@@ -398,9 +392,6 @@ const id: Content = {
     ],
     holeTitle: 'Lubang di tengah',
     holeLead: 'Pilih satu kebutuhan dan bandingkan apa yang terjadi saat ia tidak ada dengan apa yang berubah saat ia tersedia.',
-    holePrompt: 'Pilih salah satu dari 12 kebutuhan',
-    lackLabel: 'Saat tidak ada',
-    haveLabel: 'Saat tersedia',
     holeStat:
       'Dari 22 indikator sosial, median porsi penduduk dunia yang kekurangan kebutuhan dasar sekitar 35%, kira-kira 3 miliar orang (data 2022).',
     ceilingTitle: 'Langit-langit planet',
@@ -419,8 +410,6 @@ const id: Content = {
       msgOver: 'Asap, panas, hutan menghilang, ikan pergi. Kita sudah menembus langit-langit.',
       sceneLabel: 'Sebuah desa di tepi sungai. {state}',
     },
-    kidsTitle: 'Apa yang terjadi jika kita menembus langit-langit',
-    kidsLead: 'Sembilan batas planet, dijelaskan untuk anak-anak.',
     dataTitle: 'Apa kata data',
     dataLead: 'Angka dari penelitian yang ditelaah sejawat. Setiap angka memiliki label keandalan dan tautan.',
     stats: {
@@ -559,7 +548,7 @@ const id: Content = {
         intro: 'Korzybski menyebut manusia sebagai spesies yang “mengikat waktu”: kita mewariskan pengetahuan lintas generasi. Donat melindungi apa yang telah Anda bangun dan membutuhkan apa yang Anda ketahui.',
         benefits: [
           { title: 'Martabat', text: 'Pensiun yang cukup dan layanan kesehatan terjangkau adalah bagian dari fondasi sosial, bukan belas kasihan.' },
-          { title: 'Perawatan di dekat Anda', text: 'Jejaring dan komunitas adalah salah satu dari 12 dimensi: kesepian dianggap masalah bersama, bukan urusan pribadi.' },
+          { title: 'Perawatan di dekat Anda', text: 'Kohesi sosial adalah salah satu dari 12 dimensi: punya orang yang bisa diandalkan diukur sebagai urusan bersama, bukan urusan pribadi.' },
           { title: 'Kota untuk segala usia', text: 'Bangku, tempat teduh, transportasi, dan penyeberangan yang aman paling penting bagi lansia.' },
           { title: 'Pengalaman yang dimanfaatkan', text: 'Anda ingat cara menambal, berhemat, dan berbagi. Ekonomi perbaikan dan hemat membutuhkan hal itu.' },
         ],
@@ -587,9 +576,6 @@ const id: Content = {
       'Mengapa bukan “lebih dari 60 kota”? Angka itu sering diulang, tetapi kami tidak menemukan sumber aslinya. Kami menampilkan yang terkonfirmasi: 50 pemerintah dalam tinjauan yang ditelaah sejawat dan lebih dari 100 yang berdialog dengan DEAL.',
     mapTitle: 'Peta contoh',
     mapLead: 'Kota dan wilayah dari tinjauan DEAL dan sumber lain. Ini contoh, bukan daftar lengkap.',
-    mapLabel: 'Peta dunia yang menandai tempat-tempat yang bekerja dengan donat: {n}.',
-    mapWorld: 'Dunia',
-    mapEurope: 'Eropa',
     mapListLabel: 'Kota dan wilayah',
     mapPrompt: 'Pilih kota di daftar atau di peta.',
     roles: {
@@ -617,6 +603,7 @@ const id: Content = {
       mexicoCity: 'Kota Meksiko',
       ipoh: 'Ipoh (Malaysia)',
       thimphu: 'Thimphu (Bhutan)',
+      maniyur: 'Maniyur (India)',
       yerevan: 'Yerevan',
     },
     cityNotes: {
@@ -637,6 +624,7 @@ const id: Content = {
       mexicoCity: 'Contoh diagnosis dan pemantauan berbasis data.',
       ipoh: 'Contoh dari Malaysia: donat sebagai kompas strategis sebuah kota.',
       thimphu: 'Ibu kota Bhutan memakai donat untuk visi sektor dan proyek.',
+      maniyur: 'Pada 2026, dewan desa di Kerala ini menyusun anggaran 2026–27 dengan berpijak pada donat.',
       yerevan: 'Bersama UNDP, DEAL, dan Circle Economy, kota pertama di negara-negara CIS yang menerapkan donat pada skala kota (2022).',
     },
     timelineTitle: 'Bagaimana gagasan ini masuk ke kebijakan',
@@ -692,181 +680,11 @@ const id: Content = {
   },
   skeptic: {
     title: 'Keberatan jujur dari kaum skeptis',
-    lead: 'Delapan keberatan terkuat terhadap Ekonomi Donat, beserta jawaban kami. Kami tidak menyembunyikan apa yang masih diperdebatkan.',
     summary: [
       'Halaman ini mengumpulkan argumen kuat yang menentang donat.',
       'Masing-masing punya jawaban singkat, rincian, dan hal yang masih diperdebatkan.',
       'Di bagian bawah, Anda bisa menuliskan keberatan Anda sendiri.',
     ],
-    intro: [
-      'Gagasan yang takut dikritik tidak layak dipercaya. Karena itu setiap keberatan dirumuskan seperti yang akan diajukan pengkritik sungguhan, bukan sebagai orang-orangan sawah.',
-      'Setiap kartu memuat jawaban singkat, rincian, sumber, dan bagian terpisah tentang hal-hal yang masih diperdebatkan.',
-    ],
-    labels: {
-      objection: 'Keberatan',
-      shortAnswer: 'Jawaban singkat',
-      fullAnswer: 'Rinciannya',
-      contested: 'Yang masih diperdebatkan',
-      expand: 'Tampilkan jawaban',
-      collapse: 'Sembunyikan jawaban',
-      counter: '{n} dari {total}',
-      index: 'Semua keberatan',
-    },
-    items: [
-      {
-        id: 'utopia',
-        objection:
-          'Ini utopia. Tidak ada masyarakat yang mau melepaskan pertumbuhan secara sukarela: lapangan kerja, dana pensiun, dan anggaran bergantung padanya. Diagram yang cantik ini akan runtuh pada pemilu pertama.',
-        shortAnswer:
-          'Donat tidak melarang pertumbuhan. Donat bertanya: pertumbuhan apa, untuk siapa, dan dalam batas apa. Negara miskin membutuhkan pertumbuhan, dan hal ini dinyatakan terbuka.',
-        answer: [
-          'Raworth menyebut posisinya “agnostik terhadap pertumbuhan”: tujuannya adalah kesejahteraan manusia dalam batas planet, dan pertumbuhan PDB adalah sarana yang diperlukan di sebagian tempat dan tidak di tempat lain.',
-          'Ini sudah melampaui teori. Tinjauan yang ditelaah sejawat pada 2025 menggambarkan 50 pemerintah daerah yang bekerja dengan donat, dan DEAL telah berdialog dengan lebih dari 100 dalam empat tahun. Amsterdam, Brussel, Kopenhagen, dan Glasgow memakainya dalam keputusan nyata.',
-          'Negara berpendapatan rendah membutuhkan pertumbuhan untuk keluar dari lubang. Intinya, negara kaya, yang paling keras menekan langit-langit, mencari kesejahteraan di luar volume semata.',
-        ],
-        contested: [
-          'Bagaimana menopang pensiun, anggaran, dan lapangan kerja saat pertumbuhan lemah belum terjawab. Sebagian pengkritik menganggap “agnostisisme” terlalu lunak; sebagian lain menganggapnya terlalu berisiko.',
-          'Contoh di tingkat kota sebagian besar berupa strategi dan laporan. Hasil terukur “sebelum dan sesudah” masih sedikit.',
-        ],
-        sources: ['raworthBook', 'dealOverview2025', 'critiqueGrowth', 'critiqueSouth'],
-      },
-      {
-        id: 'western',
-        objection:
-          'Donat ditemukan di Oxford dan diterapkan di Amsterdam dan Kopenhagen. Ini kerangka Barat lainnya yang akan dipaksakan ke seluruh dunia, dengan prioritasnya sendiri, datanya sendiri, dan cara pandangnya sendiri terhadap alam.',
-        shortAnswer:
-          'Risikonya nyata, dan para peneliti sendiri membahasnya. Donat bekerja lewat adaptasi lokal, bukan satu cetakan, tetapi masih jauh dari mencerminkan sepenuhnya cara pandang non-Barat.',
-        answer: [
-          'Fondasi sosial diambil dari Tujuan Pembangunan Berkelanjutan PBB, yang disepakati semua negara, bukan dari satu aliran pemikiran.',
-          'Metode “potret kota” mengharapkan setiap tempat menentukan sendiri arti berkembang: Glasgow menulis 44 definisinya sendiri; Grenoble membuat alat penilaian proyeknya sendiri.',
-          'Ada contoh di luar Eropa Barat: Ipoh (Malaysia), Thimphu (Bhutan), Kota Meksiko, Yerevan, Lviv.',
-        ],
-        contested: [
-          'Sebuah studi tahun 2026 (Chatterton dan kawan-kawan) mencatat bahwa gagasan dekolonial masih jarang dipakai dalam potret donat yang ada.',
-          'Penulis dari Belahan Bumi Selatan mengusulkan agar donat dipandang sebagai proses dua tahap: pertumbuhan yang adil lebih dulu, lalu stabilisasi. Ini menggeser penekanan seluruh kerangka.',
-          'Donat menggambarkan ruang bagi umat manusia. Sebagian ahli ekologi berpendapat alam harus dihargai demi dirinya sendiri, bukan sebagai syarat kesejahteraan manusia.',
-        ],
-        sources: ['critiqueDecolonial', 'critiqueSouth', 'glasgow', 'dealOverview2025'],
-      },
-      {
-        id: 'data',
-        objection:
-          'Batas planet adalah ilmu yang masih diperdebatkan. Sebagian ahli ekologi menyebut batas keanekaragaman hayati “tidak masuk akal”. Bagaimana menyusun kebijakan berdasarkan angka yang bahkan tidak disepakati para ilmuwan?',
-        shortAnswer:
-          'Perdebatannya nyata. Donat adalah kerangka dengan rentang ketidakpastian, bukan alat ukur presisi. Laporan Beyond GDP PBB juga terang-terangan menyebut di mana data masih kurang.',
-        answer: [
-          'Para perumus batas planet telah menjawab kritik secara terbuka dan merevisi batas-batasnya: pada 2009, 2015, dan 2023, lalu dalam “pemeriksaan kesehatan planet” tahunan. Metode berubah, dan begitulah ilmu pengetahuan bekerja.',
-          'Batas bukanlah tebing, melainkan awal zona risiko. Seperti rambu batas kecepatan: mobil tidak langsung celaka pada 61 km/jam, tetapi risikonya naik setelah itu.',
-          'Laporan Beyond GDP PBB mengusulkan 31 indikator, sekitar separuhnya sudah dipakai dalam Tujuan Pembangunan Berkelanjutan, dan secara khusus meminta indikator yang lebih kuat di bidang yang datanya langka.',
-        ],
-        contested: [
-          'Montoya, Donohue, dan Pimm (2018) berpendapat bahwa “ruang operasi aman bagi keanekaragaman hayati” adalah gagasan kabur yang bisa merugikan upaya konservasi. Perdebatannya belum selesai.',
-          'Penilaian berbeda-beda: satu studi mencatat 6 dari 9 batas terlampaui (data hingga 2022), studi lain 7 dari 9 (2025).',
-          'Menurunkan batas global ke skala kota atau negara membutuhkan asumsi yang juga diperdebatkan.',
-        ],
-        sources: ['critiquePbBiodiversity', 'pbResponse', 'biermannKim2020', 'phc2025', 'hlegUnctadNews'],
-      },
-      {
-        id: 'greenwash',
-        objection:
-          'Ini “pertumbuhan hijau” dengan nama baru. Sebuah kota menggambar donat di presentasi, lalu memperluas bandaranya. Diagram yang cantik menguntungkan mereka yang tidak ingin mengubah apa pun.',
-        shortAnswer:
-          'Risiko “donut-washing” itu nyata. Karena itu yang penting bukan diagram, melainkan perubahan yang bisa diperiksa: dalam anggaran, pengadaan, pajak, dan laporan publik yang rutin.',
-        answer: [
-          'Tanda penerapan yang sungguh-sungguh: keputusan mengubah anggaran (di Kopenhagen, laporan menjadi bahan usulan dalam negosiasi anggaran), proyek dinilai terhadap kedua cincin (Grenoble), dan ada laporan rutin berbasis data, bukan presentasi sekali jalan.',
-          'Laporan 2025 Kopenhagen mengidentifikasi 37 bidang yang memerlukan solusi, 18 di antaranya terkait batas planet, dan diterbitkan secara terbuka.',
-          'Pertanyaan yang berguna untuk “kota donat” mana pun: keputusan apa yang Anda ambil secara berbeda dibanding jika tanpa donat?',
-        ],
-        contested: [
-          'Hampir belum ada audit independen atas kebijakan donat; sebagian besar penilaian dilakukan oleh kota itu sendiri atau mitranya.',
-          'Uji coba Kopenhagen mencakup 2023–2025. Apakah akan berlanjut, dan seberapa jauh memengaruhi keputusan, masih menjadi pertanyaan terbuka.',
-          'Para pengkritik (misalnya studi tahun 2025 tentang pengalaman Cornwall) berpendapat bahwa tanpa mempertanyakan sistem ekonomi saat ini, donat berisiko menjadi label yang nyaman.',
-        ],
-        sources: ['copenhagenMinutes2025', 'copenhagen2025', 'grenoble', 'critiqueGrowth'],
-      },
-      {
-        id: 'rich',
-        objection:
-          'Orang kaya tidak akan mau membayar. Modal akan pindah ke tempat yang pajaknya lebih rendah, dan kelas menengah yang akhirnya menanggung biaya transisi.',
-        shortAnswer:
-          'Ini pertanyaan politik yang paling pokok, dan donat tidak menghilangkannya. Donat membuat terlihat siapa yang paling keras menekan langit-langit dan mengakui terbuka bahwa transisi akan merugikan sebagian pihak.',
-        answer: [
-          'Menurut Fanning dan Raworth (2025), 20% negara terkaya, tempat tinggal 15% penduduk, bertanggung jawab atas lebih dari 40% pelampauan ekologis. Sementara 40% negara termiskin (42% penduduk) menanggung lebih dari 60% kekurangan global.',
-          'Donat adalah kerangka, bukan undang-undang pajak. Alat yang dibahas beragam: pungutan karbon yang uangnya dikembalikan kepada warga, pajak atas kekayaan sangat besar, penghapusan subsidi bahan bakar fosil. Masing-masing punya pendukung dan penentang.',
-          'Urutan langkah dan perlindungan bagi yang rentan itu penting: jika transisi menaikkan harga, mereka yang berada di lubang harus dilindungi lebih dulu.',
-        ],
-        contested: [
-          'Akan ada yang dirugikan: perusahaan dan pemilik aset terkait bahan bakar fosil, industri padat energi, kebiasaan yang paling boros sumber daya. Bagaimana, dan kepada siapa, kerugian itu dikompensasi masih diperdebatkan.',
-          'Pelarian modal dan persaingan pajak adalah batasan nyata bagi negara atau kota mana pun yang bertindak sendiri.',
-          'Apakah ada mayoritas politik untuk langkah-langkah ini adalah pertanyaan yang tidak dijawab donat.',
-        ],
-        sources: ['fanningRaworth2025', 'eciOxford2025', 'critiqueGrowth'],
-      },
-      {
-        id: 'authoritarian',
-        objection:
-          'Ini tidak berjalan di rezim otoriter atau di zona perang. Donat membutuhkan tatanan dunia dan kesepakatan yang tidak ada.',
-        shortAnswer:
-          'Donat tidak membutuhkan pemerintahan dunia: ia bekerja dari bawah, lewat kota, wilayah, koalisi, dan negara. Tetapi di tempat tanpa suara politik, sebagian fondasi memang tak terjangkau.',
-        answer: [
-          'Sebagian besar contohnya bersifat lokal: tinjauan 2025 membahas kota dan wilayah.',
-          'Donat juga dipakai dalam kondisi sulit: di Lviv, pendekatan ini dipakai untuk menganalisis Distrik Utara dalam proyek “Biro Rencana Pemulihan”; Yerevan memakainya setelah pandemi, di tengah konflik yang membeku.',
-          'Alat internasional dibangun oleh koalisi: lebih dari 50 negara mendukung deklarasi peluncuran TFFF tanpa perjanjian global apa pun.',
-        ],
-        contested: [
-          'Perdamaian, keadilan, dan suara politik adalah bagian dari fondasi sosial. Sistem otoriter tidak dapat menjaminnya, dan tidak ada kerangka teknis yang bisa memperbaikinya.',
-          'Batas global membutuhkan koordinasi global. Tindakan kota dan koalisi mungkin tidak cukup besar skalanya.',
-          'Carnegie Europe (2022) mempertanyakan apakah kota benar-benar bisa mengubah ekonomi bila tuas utamanya (pajak, perdagangan, energi) ada di tangan pemerintah pusat.',
-        ],
-        sources: ['dealOverview2025', 'lviv', 'yerevan', 'tfffLaunch', 'carnegie2022'],
-      },
-      {
-        id: 'complex',
-        objection:
-          'Analisis input-output terlalu rumit. Orang biasa tidak akan memahami matriks Leontief, sehingga keputusan kembali diambil para ahli di balik pintu tertutup.',
-        shortAnswer:
-          'Untuk percakapan, diagram yang disederhanakan; untuk kebijakan, model lengkap. Situs ini menampilkan kedua tingkat, dan Anda bisa menggeser sendiri pengatur model kecilnya.',
-        answer: [
-          'Inti metodenya muat dalam satu kalimat: membuat satu barang membutuhkan barang lain, dan begitu seterusnya di sepanjang rantai. Metode Leontief (peraih Nobel, 1973) menghitung seluruh rantai itu.',
-          'Perhitungan nyata memakai tabel multiregional (EXIOBASE, Eora): ribuan pasangan sektor–negara dan perdagangan di antaranya. Ini pekerjaan para spesialis, tetapi hasilnya bisa ditampilkan dengan jelas.',
-          'Halaman “Apa itu donat” memiliki kedua tingkat: diagram “terbuat dari apa barang-barang” dan model latihan tiga sektor dengan rumus yang sesungguhnya.',
-        ],
-        contested: [
-          'Basis data yang berbeda memberikan jejak karbon yang cukup berbeda untuk wilayah yang sama: hasilnya bergantung pada model yang dipilih.',
-          'Tabel input-output terbit dengan keterlambatan beberapa tahun dan kurang mampu menangkap teknologi baru.',
-          'Penyederhanaan selalu menghilangkan sesuatu. Yang penting adalah data dan metode terbuka berada di balik gambar yang jelas itu.',
-        ],
-        sources: ['leontiefNobel', 'eeioa', 'exiobase', 'mrioDifferences'],
-      },
-      {
-        id: 'noCountry',
-        objection:
-          'Tidak ada satu negara pun yang saat ini berada di dalam donat. Jika negara paling makmur pun tidak mampu, tujuannya mustahil dicapai. Untuk apa memakainya sebagai pedoman?',
-        shortAnswer:
-          'Benar: sebuah studi tahun 2018 menemukan bahwa tak satu pun dari hampir 150 negara memenuhi kebutuhan dasar dengan penggunaan sumber daya yang berkelanjutan. Tetapi itu alasan untuk mengukur, bukan alasan menolak tujuannya.',
-        answer: [
-          'Studi yang sama menemukan bahwa kebutuhan fisik (gizi, sanitasi, listrik, penghapusan kemiskinan ekstrem) kemungkinan besar dapat dipenuhi bagi semua orang tanpa melampaui batas planet.',
-          'Kompas tidak harus membuktikan bahwa Anda sudah sampai. Kompas menunjukkan arah: Kopenhagen, Amsterdam, dan kota lain memakai donat sebagai cermin, bukan medali.',
-          'Tanpa pengukuran, kemajuan maupun kemunduran tidak terlihat; karena itu PBB mengusulkan dasbor Beyond GDP di samping PDB.',
-        ],
-        contested: [
-          'Para penulis studi itu menulis bahwa “hidup yang baik bagi semua” membutuhkan perubahan radikal dalam sistem penyediaan. Seberapa cepat, dan dengan biaya berapa, itulah perdebatan utamanya.',
-          'Tujuan yang lebih kualitatif, seperti kepuasan hidup yang tinggi, dengan hubungan sumber daya dan kesejahteraan yang ada saat ini, akan membutuhkan 2–6 kali tingkat penggunaan sumber daya yang berkelanjutan.',
-        ],
-        sources: ['oneill2018', 'goodLifeLeeds', 'hlegReport'],
-      },
-    ],
-    form: {
-      title: 'Keberatan Anda',
-      lead: 'Tidak menemukan keberatan Anda? Tuliskanlah. Keberatan yang kuat membuat sebuah gagasan lebih jujur.',
-      label: 'Keberatan Anda',
-      placeholder: 'Misalnya: “Bagaimana dengan negara yang ekonominya bergantung pada minyak?”',
-      submit: 'Simpan keberatan',
-      privacy: 'Tidak ada server: teks hanya tersimpan di peramban ini. Kami tidak akan menerimanya.',
-      thanks: 'Tersimpan di peramban ini. Terima kasih sudah berdebat dengan jujur.',
-      empty: 'Tulis setidaknya satu kalimat.',
-      saved: 'Keberatan yang tersimpan di peramban ini: {n}',
-    },
   },
   act: {
     title: 'Siapa pun bisa menjadi trim tab',
@@ -881,13 +699,6 @@ const id: Content = {
       'Trim tab adalah sirip kecil di tepi kemudi kapal. Memutar kemudi besar secara langsung itu berat. Trim tab berputar hampir tanpa tenaga dan menciptakan aliran air yang memutar kemudi, lalu kemudi membelokkan seluruh kapal.',
       'Buckminster Fuller berkata bahwa setiap orang bisa bertindak seperti itu: menemukan titik tempat usaha kecil mengubah arah. Di batu nisannya tertulis “Call me Trimtab”, artinya “Panggil aku trim tab”.',
     ],
-    trimDemo: {
-      button: 'Putar trim tab',
-      reset: 'Ulangi',
-      caption: 'Tekan dan lihat gerakan kecil membelokkan kapal.',
-      steps: ['Trim tab berputar', 'Aliran air memutar kemudi besar', 'Kemudi membelokkan kapal'],
-      label: 'Diagram: sebuah kapal, kemudi besarnya, dan trim tab di tepi kemudi',
-    },
     actionsTitle: 'Yang bisa Anda lakukan',
     actionsLead: 'Pilih siapa Anda. Tindakannya disesuaikan dengan kemampuan Anda, dari tindakan anak-anak hingga pimpinan.',
     actions: {
@@ -971,7 +782,7 @@ const id: Content = {
     },
     correctionsTitle: 'Yang kami koreksi dibandingkan versi populer',
     corrections: [
-      'Fondasi sosial adalah 12 dimensi Raworth: pangan, kesehatan, pendidikan, penghasilan dan pekerjaan, perdamaian dan keadilan, suara politik, kesetaraan sosial, kesetaraan gender, tempat tinggal, jejaring, energi, dan air. Transportasi bukan dimensi tersendiri.',
+      'Fondasi sosial mengikuti versi Donat 2025 (Fanning & Raworth, Nature): pangan, kesehatan, pendidikan, penghasilan dan pekerjaan, air dan sanitasi, energi, konektivitas, tempat tinggal, kesetaraan, kohesi sosial, suara politik, perdamaian dan keadilan. Penjelasan lama memakai daftar 2017 (dengan “kesetaraan gender”, “kesetaraan sosial”, dan “jejaring”); transportasi termasuk konektivitas, bukan dimensi tersendiri.',
       'Langit-langit ekologis adalah 9 batas planet. Plastik termasuk dalam “entitas baru” (pencemaran kimia), bukan batas tersendiri.',
       'Jumlah kota: angka “lebih dari 60” sering dikutip, tetapi kami tidak menemukan sumber aslinya. Yang terkonfirmasi: 50 pemerintah daerah dalam tinjauan yang ditelaah sejawat tahun 2025 dan lebih dari 100 yang berdialog dengan DEAL.',
       'Beyond GDP: 31 indikator dalam tiga dimensi (kesejahteraan saat ini; keadilan dan inklusi; keberlanjutan dan ketahanan) di atas landasan bersama berupa perdamaian, hak asasi manusia, dan penghormatan terhadap planet.',

@@ -7,6 +7,7 @@ import { useI18n } from '../../i18n/I18nProvider';
 import { Container } from '../atoms/Container';
 import { AccessibilityToggle } from '../molecules/AccessibilityToggle';
 import { LanguageSwitcher } from '../molecules/LanguageSwitcher';
+import { PauseButton } from '../molecules/PauseButton';
 
 function LogoMark() {
   return (
@@ -34,17 +35,17 @@ export function Header() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--c-bg)_96%,transparent)]">
+    <header className="sticky top-0 z-40 border-b border-line bg-bg">
       <Container className="flex min-h-16 items-center gap-4">
         <Link to={pathTo('home')} className="ui-text flex min-w-0 items-center gap-2.5 text-[1rem] font-extrabold text-ink no-underline">
           <LogoMark />
-          <span className="truncate">{t.meta.siteName}</span>
+          <span className="truncate max-[430px]:sr-only">{t.meta.siteName}</span>
         </Link>
         <nav aria-label={t.nav.label} className="ms-auto hidden 2xl:block">
           <ul className="flex items-center gap-1">
             {links.map((r) => (
               <li key={r.key}>
-                <NavLink to={pathTo(r.key)} className={linkClass}>
+                <NavLink to={pathTo(r.key)} viewTransition className={linkClass}>
                   {t.nav[r.key]}
                 </NavLink>
               </li>
@@ -52,6 +53,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="ms-auto flex shrink-0 items-center gap-2 2xl:ms-2">
+          <PauseButton />
           <LanguageSwitcher />
           <AccessibilityToggle />
           <button
@@ -74,6 +76,7 @@ export function Header() {
                 <li key={r.key}>
                   <NavLink
                     to={pathTo(r.key)}
+                    viewTransition
                     end={r.key === 'home'}
                     className={({ isActive }) =>
                       `ui-text flex min-h-12 items-center border-b border-line text-[1.05rem] font-semibold no-underline ${

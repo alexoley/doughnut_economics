@@ -5,14 +5,15 @@ import { useSettings } from '../../hooks/settings';
 import { useLocalizedPath } from '../../hooks/useLocalizedPath';
 import { useI18n } from '../../i18n/I18nProvider';
 import { fmt } from '../../lib/format';
+import { useWorld } from '../../store/world';
 import { Button, buttonClass } from '../atoms/Button';
 import { MiniDoughnut, type MarkFocus } from './DoughnutMark';
 
-const STEP_MS = 10_000;
-const FOCUS: MarkFocus[] = ['all', 'needs', 'ceilings', 'world', 'dough', 'all'];
+const STEP_MS = 12_000;
+const FOCUS: MarkFocus[] = ['all', 'needs', 'ceilings', 'world', 'dough'];
 
 /**
- * "Understand in 60 seconds": six 10-second steps in a native <dialog>
+ * "Understand in 60 seconds": five 12-second steps in a native <dialog>
  * (focus trap and Esc come from the browser). Auto-advance can be paused
  * (WCAG 2.2.2) and starts paused under reduced motion / simplified mode.
  */
@@ -23,7 +24,9 @@ export function SixtySeconds({ open, onClose }: { open: boolean; onClose: () => 
   const pathTo = useLocalizedPath();
   const ref = useRef<HTMLDialogElement>(null);
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(!reducedMotion);
+  // The site-wide Pause also holds the tour (WCAG 2.2.2): it starts held and the timer waits.
+  const paused = useWorld((w) => w.paused);
+  const [playing, setPlaying] = useState(!reducedMotion && !paused);
   const total = s.steps.length;
   const last = step === total - 1;
 
@@ -32,7 +35,7 @@ export function SixtySeconds({ open, onClose }: { open: boolean; onClose: () => 
     if (!dlg) return;
     if (open) {
       setStep(0);
-      setPlaying(!reducedMotion);
+      setPlaying(!reducedMotion && !useWorld.getState().paused);
       if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
       else dlg.setAttribute('open', '');
     } else if (dlg.open) {
@@ -42,10 +45,10 @@ export function SixtySeconds({ open, onClose }: { open: boolean; onClose: () => 
   }, [open, reducedMotion]);
 
   useEffect(() => {
-    if (!open || !playing || last) return;
+    if (!open || !playing || paused || last) return;
     const id = window.setTimeout(() => setStep((n) => Math.min(n + 1, total - 1)), STEP_MS);
     return () => window.clearTimeout(id);
-  }, [open, playing, step, last, total]);
+  }, [open, playing, paused, step, last, total]);
 
   return (
     <dialog
@@ -81,11 +84,11 @@ export function SixtySeconds({ open, onClose }: { open: boolean; onClose: () => 
             <span key={i} className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
               <span
                 key={`${i}-${step}-${playing}`}
-                className="block h-full rounded-full bg-dough-deep"
+                className="sixty-bar block h-full rounded-full bg-dough-deep"
                 style={
                   i < step
                     ? { width: '100%' }
-                    : i === step && playing && !last
+                    : i === step && playing && !paused && !last
                       ? { width: '100%', animation: `sixty-fill ${STEP_MS}ms linear` }
                       : { width: i === step ? '100%' : '0%' }
                 }
@@ -114,12 +117,17 @@ export function SixtySeconds({ open, onClose }: { open: boolean; onClose: () => 
               {playing ? s.pause : s.play}
             </Button>
           )}
+          {!last && (
+            <Button onClick={onClose} className="ms-auto">
+              {s.skip}
+            </Button>
+          )}
           {last ? (
             <Link to={pathTo('what')} onClick={onClose} className={buttonClass('primary', 'ms-auto')}>
               {s.finish}
             </Link>
           ) : (
-            <Button variant="primary" onClick={() => setStep((n) => Math.min(total - 1, n + 1))} className="ms-auto">
+            <Button variant="primary" onClick={() => setStep((n) => Math.min(total - 1, n + 1))}>
               {s.next}
               <ChevronRight aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
             </Button>

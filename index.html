@@ -13,7 +13,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script>
-      // Apply saved theme / simplified mode before first paint (no flash).
+      // Apply saved theme, simplified mode, motion and text size before first paint (no flash, no shift).
       (function () {
         try {
           var t = localStorage.getItem('doughnut.theme') || 'system';
@@ -23,6 +23,9 @@
           var root = document.documentElement;
           if (dark) root.classList.add('dark');
           if (localStorage.getItem('doughnut.simple') === '1') root.classList.add('simple', 'reduce-motion');
+          if (localStorage.getItem('doughnut.motion') === 'reduce') root.classList.add('reduce-motion');
+          var ts = localStorage.getItem('doughnut.textSize');
+          if (ts === 'l' || ts === 'xl') root.classList.add('text-' + ts);
         } catch (e) {}
       })();
     </script>

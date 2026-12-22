@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import { extraEn } from './extra/en';
 
 const es: Content = {
   meta: {
@@ -14,6 +15,8 @@ const es: Content = {
     what: 'Qué es la rosquilla',
     why: 'Por qué importa',
     forYou: 'Qué gano yo',
+    sandbox: 'Simulador',
+    count: 'Cómo se calcula',
     proof: 'Ya está pasando',
     skeptic: 'Para escépticos',
     act: 'Actuar',
@@ -28,6 +31,8 @@ const es: Content = {
     what: 'Qué es la rosquilla',
     why: 'Por qué importa',
     forYou: 'Qué significa para ti',
+    sandbox: 'Simulador: mantén el equilibrio',
+    count: 'De qué están hechas las cosas',
     proof: 'Ya está pasando',
     skeptic: 'Objeciones honestas de los escépticos',
     act: 'Qué puede hacer cada persona',
@@ -38,13 +43,15 @@ const es: Content = {
     what: 'La rosquilla interactiva de Kate Raworth: 12 necesidades sociales, 9 límites planetarios y el espacio seguro entre ellos.',
     why: 'Qué ocurre en el agujero y por encima del techo: datos de investigaciones de 2025 y un juego para niños.',
     forYou: 'Qué ofrece la economía rosquilla a siete públicos, desde niños hasta personas mayores, de los más pobres a los más ricos.',
+    sandbox: 'Un modelo de juego: mueve ocho palancas políticas, mira quién gana y quién paga, e intenta llevar un país o una ciudad a la rosquilla.',
+    count: 'Desmonta una camiseta, un móvil o una barra de pan con el método insumo-producto de Leontief, en palabras claras o con la fórmula real.',
     proof: 'Ámsterdam, Copenhague, Glasgow, Leópolis, el informe de la ONU Beyond GDP y el fondo forestal TFFF.',
     skeptic: 'Ocho objeciones fuertes a la economía rosquilla, nuestras respuestas y lo que sigue en debate.',
     act: 'La idea del trim tab de Buckminster Fuller y acciones para cada edad.',
     about: 'Método, todas las fuentes, licencia y una lista honesta de puntos débiles.',
   },
   ui: {
-    settings: 'Ajustes de accesibilidad',
+    settings: 'Comodidad',
     theme: 'Tema',
     themeLight: 'Claro',
     themeDark: 'Oscuro',
@@ -73,6 +80,28 @@ const es: Content = {
     listView: 'En lista',
     chartView: 'En diagrama',
     footnote: 'Fuente',
+  },
+  extra: extraEn,
+  extraLang: 'en',
+  chrome: {
+    pause: 'Pausar el movimiento',
+    play: 'Reanudar el movimiento',
+    graphics: 'Gráficos',
+    graphicsOptions: { auto: 'Automático', light: 'Ligero (2D)', standard: 'Estándar', max: 'Máximo' },
+    graphicsHint: 'El modo automático elige un nivel para tu dispositivo y lo baja si la imagen se entrecorta. «Ligero» es una versión plana en 2D del mismo mundo.',
+    graphicsActive: 'Ahora: {level}',
+    graphicsFallback: 'El 3D no está disponible en este dispositivo, así que se muestra la versión 2D.',
+    motion: 'Movimiento',
+    motionOptions: { system: 'Según el dispositivo', reduce: 'Menos movimiento' },
+    textSize: 'Tamaño del texto',
+    textSizeOptions: { m: 'Normal', l: 'Grande', xl: 'Muy grande' },
+    sound: 'Sonido',
+    soundHint: 'Desactivado por defecto. Todo lo que suena también aparece en texto.',
+    volume: 'Volumen',
+    translationNote: 'Esta sección todavía no está traducida. Abajo se muestra el texto en inglés.',
+    pauseReading: 'Pausar la lectura',
+    resumeReading: 'Seguir leyendo',
+    noVoice: 'Este dispositivo no tiene una voz para este idioma, así que aquí no se puede leer la página en voz alta. Puedes añadir una voz en los ajustes de voz de tu sistema.',
   },
   doughnut: {
     title: 'La rosquilla de Kate Raworth',
@@ -132,17 +161,17 @@ const es: Content = {
         lack: 'Se decide sin ti, pero tú vives con las consecuencias.',
         have: 'Te escuchan: puedes participar, debatir y proponer.',
       },
-      socialEquity: {
-        name: 'Equidad social',
-        short: 'La brecha entre ricos y pobres no rompe la sociedad.',
-        lack: 'Una brecha enorme desgasta la confianza entre las personas.',
-        have: 'Más confianza y menos tensión entre vecinos.',
+      socialCohesion: {
+        name: 'Cohesión social',
+        short: 'Alguien con quien contar y una brecha entre ricos y pobres que no rompa la sociedad.',
+        lack: 'Nadie a quien acudir en los momentos difíciles; una brecha enorme entre ricos y pobres erosiona la confianza.',
+        have: 'Ayuda cuando la necesitas y más confianza entre vecinos.',
       },
-      genderEquality: {
-        name: 'Igualdad de género',
-        short: 'Iguales oportunidades y salarios para mujeres y hombres.',
-        lack: 'Se desperdicia talento y el cuidado de los demás recae solo en algunas personas.',
-        have: 'Cada persona elige su trabajo por capacidad, no por género.',
+      equality: {
+        name: 'Igualdad',
+        short: 'Las mismas oportunidades sin importar el género o el origen.',
+        lack: 'Se desperdicia talento cuando el género o el origen deciden quién tiene una oportunidad.',
+        have: 'Se eligen estudios y trabajo por capacidad, no por género u origen.',
       },
       housing: {
         name: 'Vivienda',
@@ -150,11 +179,11 @@ const es: Content = {
         lack: 'El alquiler se come los ingresos; las mudanzas interrumpen la escuela y el trabajo.',
         have: 'Un hogar del que no temes que te desalojen.',
       },
-      networks: {
-        name: 'Redes',
-        short: 'Comunidad, apoyo y acceso a la información y a internet.',
-        lack: 'Soledad y aislamiento: nadie a quien acudir, servicios fuera de alcance.',
-        have: 'Alguien a quien acudir y acceso al conocimiento y a los servicios.',
+      connectivity: {
+        name: 'Conectividad',
+        short: 'Transporte público y acceso a internet.',
+        lack: 'Sin transporte ni internet, el trabajo, la escuela y el médico quedan fuera de alcance.',
+        have: 'Puedes llegar al trabajo, a clase y a los servicios: en autobús, a pie o en línea.',
       },
       energy: {
         name: 'Energía',
@@ -163,7 +192,7 @@ const es: Content = {
         have: 'Luz, calor y una cocina limpia.',
       },
       water: {
-        name: 'Agua',
+        name: 'Agua y saneamiento',
         short: 'Agua potable limpia y saneamiento.',
         lack: 'Enfermedades por agua sucia, horas para ir a buscarla.',
         have: 'Agua del grifo que se puede beber.',
@@ -259,13 +288,10 @@ const es: Content = {
           title: 'La meta es la masa',
           text: 'Un espacio seguro y justo: suficiente para todos, no demasiado para el planeta. La rosquilla no está contra el crecimiento: pregunta crecimiento de qué y para quién.',
         },
-        {
-          title: 'Ya se está probando',
-          text: 'Ámsterdam desde 2020, Copenhague, Glasgow, Leópolis y decenas de lugares más. La ONU propone 31 indicadores para acompañar al PIB.',
-        },
       ],
       finish: 'Leer más',
       close: 'Cerrar',
+      skip: 'Omitir',
       pause: 'Pausa',
       play: 'Continuar',
       prev: 'Atrás',
@@ -281,6 +307,8 @@ const es: Content = {
       what: 'Dos anillos y 21 dimensiones: un diagrama para explorar.',
       why: 'Qué pasa en el agujero y por encima del techo. Con un juego para niños.',
       forYou: 'Beneficios para siete públicos, de niños a personas mayores.',
+      sandbox: 'Un juego: mantén el equilibrio entre necesidades y planeta.',
+      count: 'De qué están hechos una camiseta, un móvil y un pan.',
       proof: 'Ciudades, la ONU y un fondo forestal: lo que ya está pasando.',
       skeptic: 'Ocho objeciones fuertes y respuestas honestas.',
       act: 'Pequeñas acciones que cambian el rumbo.',
@@ -353,40 +381,6 @@ const es: Content = {
         inDoughnut: 'La rosquilla es un paso en la madurez de la humanidad: usar el conocimiento acumulado para vivir según los medios del planeta.',
       },
     ],
-    io: {
-      title: '¿Cómo se calcula?',
-      lead: 'Detrás de cada objeto hay una cadena: materias primas, energía, transporte, emisiones. El análisis insumo-producto cuenta la cadena entera. Abajo hay dos niveles: uno para conversar y otro para hacer política.',
-      levelsLabel: 'Nivel de explicación',
-      levelSimple: 'Diagrama',
-      levelPolicy: 'Modelo',
-      chainTitle: 'De qué están hechas las cosas',
-      chain: [
-        { title: 'De qué está hecho', text: 'Una barra de pan: grano, agua, electricidad para la panadería y combustible para el camión.' },
-        { title: 'Cuántos recursos', text: 'Cada uno de esos sectores también compra: la granja necesita fertilizante y maquinaria; la central eléctrica, combustible.' },
-        { title: 'Cuántas emisiones', text: 'Emisiones, agua y suelo se suman a lo largo de toda la cadena. Esa es la «huella» del pan.' },
-        { title: 'Qué puede cambiar', text: 'Energía limpia, menos desperdicio, cadenas más cortas: el mismo pan le cuesta menos al planeta.' },
-      ],
-      chainExample: 'Simplificado: las cadenas reales son más largas y cruzan muchos países.',
-      model: {
-        intro: 'Una economía didáctica con tres sectores. Los números son inventados para ilustrar, pero la fórmula es real: la misma que usan los modelos grandes.',
-        sectors: ['Granjas', 'Energía', 'Fábricas'],
-        demandTitle: 'Lo que necesita la gente (demanda final)',
-        demandLabels: ['Alimentos', 'Energía doméstica', 'Bienes'],
-        cleanShare: 'Proporción de energía limpia',
-        matrixTitle: 'Matriz de coeficientes técnicos A',
-        matrixCaption: 'Cuánto compra cada sector (columna) a los demás (filas) por unidad de su propia producción.',
-        outputTitle: 'Cuánto debe producir cada sector',
-        intermediate: 'Insumos que los sectores se suministran entre sí',
-        emissionsTitle: 'Emisiones de toda la economía',
-        emissionsUnit: 'unidades',
-        resultSentence:
-          'Para que la gente reciba lo que elegiste, la economía tiene que producir {total} unidades: un {extra}% más que la propia demanda. La diferencia es lo que los sectores consumen al abastecerse unos a otros.',
-        howToRead:
-          'La fórmula de Leontief: x = (I − A)⁻¹ · y. Aquí y es la demanda final, A la matriz de insumos y x la producción total. Emisiones = intensidad de emisiones de cada sector × su producción.',
-        realWorld:
-          'Los modelos reales (EXIOBASE, Eora) abarcan cientos de sectores y casi todos los países. Sus resultados difieren bastante entre sí; lo explicamos en la sección de objeciones.',
-      },
-    },
   },
   why: {
     title: 'Por qué importa',
@@ -398,9 +392,6 @@ const es: Content = {
     ],
     holeTitle: 'El agujero del centro',
     holeLead: 'Elige una necesidad y compara qué pasa cuando falta con lo que cambia cuando está.',
-    holePrompt: 'Elige una de las 12 necesidades',
-    lackLabel: 'Cuando falta',
-    haveLabel: 'Cuando está',
     holeStat:
       'En 22 indicadores sociales, la proporción mediana de personas en el mundo que carecen de algo básico ronda el 35%, unos 3.000 millones de personas (datos de 2022).',
     ceilingTitle: 'El techo del planeta',
@@ -419,8 +410,6 @@ const es: Content = {
       msgOver: 'Humo, calor, el bosque desaparece, los peces se van. Hemos atravesado el techo.',
       sceneLabel: 'Un pueblo junto a un río. {state}',
     },
-    kidsTitle: 'Qué pasa si atravesamos el techo',
-    kidsLead: 'Los nueve límites del planeta, explicados para niños.',
     dataTitle: 'Qué dicen los datos',
     dataLead: 'Cifras de investigaciones revisadas por pares. Cada una lleva una etiqueta de fiabilidad y un enlace.',
     stats: {
@@ -559,7 +548,7 @@ const es: Content = {
         intro: 'Korzybski decía que los humanos somos una especie que «vincula el tiempo»: transmitimos el conocimiento entre generaciones. La rosquilla protege lo que construiste y necesita lo que sabes.',
         benefits: [
           { title: 'Dignidad', text: 'Una pensión suficiente y una sanidad asequible son parte del fundamento social, no caridad.' },
-          { title: 'Cuidados cerca', text: 'Las redes y la comunidad son una de las 12 dimensiones: la soledad cuenta como un problema común, no un asunto privado.' },
+          { title: 'Cuidados cerca', text: 'La cohesión social es una de las 12 dimensiones: tener a alguien con quien contar se mide como un asunto común, no privado.' },
           { title: 'Una ciudad para todas las edades', text: 'Bancos, sombra, transporte y cruces seguros importan sobre todo a las personas mayores.' },
           { title: 'La experiencia, en acción', text: 'Recuerdas cómo remendar, ahorrar y compartir. Una economía de la reparación y la austeridad necesita justo eso.' },
         ],
@@ -587,9 +576,6 @@ const es: Content = {
       '¿Por qué no «más de 60 ciudades»? Esa cifra se repite a menudo, pero no encontramos su fuente original. Mostramos lo confirmado: 50 gobiernos en una revisión revisada por pares y más de 100 en conversación con DEAL.',
     mapTitle: 'Mapa de ejemplos',
     mapLead: 'Ciudades y regiones de la revisión de DEAL y de otras fuentes. Son ejemplos, no un registro completo.',
-    mapLabel: 'Mapa del mundo que marca lugares que trabajan con la rosquilla: {n}.',
-    mapWorld: 'Mundo',
-    mapEurope: 'Europa',
     mapListLabel: 'Ciudades y regiones',
     mapPrompt: 'Elige una ciudad en la lista o en el mapa.',
     roles: {
@@ -617,6 +603,7 @@ const es: Content = {
       mexicoCity: 'Ciudad de México',
       ipoh: 'Ipoh (Malasia)',
       thimphu: 'Timbu (Bután)',
+      maniyur: 'Maniyur (India)',
       yerevan: 'Ereván',
     },
     cityNotes: {
@@ -637,6 +624,7 @@ const es: Content = {
       mexicoCity: 'Un ejemplo de diagnóstico y seguimiento con datos.',
       ipoh: 'Un ejemplo de Malasia: la rosquilla como brújula estratégica de una ciudad.',
       thimphu: 'La capital de Bután usa la rosquilla para la visión de sectores y proyectos.',
+      maniyur: 'En 2026, este consejo de aldea de Kerala elaboró su presupuesto para 2026–27 en torno a la rosquilla.',
       yerevan: 'Con el PNUD, DEAL y Circle Economy, la primera ciudad de la CEI en llevar la rosquilla a escala urbana (2022).',
     },
     timelineTitle: 'Cómo llegó la idea a la política',
@@ -692,181 +680,11 @@ const es: Content = {
   },
   skeptic: {
     title: 'Objeciones honestas de los escépticos',
-    lead: 'Las ocho objeciones más fuertes a la economía rosquilla, y nuestras respuestas. No escondemos lo que sigue en debate.',
     summary: [
       'Esta página reúne argumentos fuertes contra la rosquilla.',
       'Cada uno tiene una respuesta breve, detalles y lo que sigue en debate.',
       'Al final puedes escribir tu propia objeción.',
     ],
-    intro: [
-      'Una idea que teme la crítica no merece confianza. Por eso cada objeción está planteada como la plantearía un crítico de verdad, no como un hombre de paja.',
-      'Cada tarjeta tiene una respuesta breve, detalles, fuentes y una sección aparte de «lo que sigue en debate».',
-    ],
-    labels: {
-      objection: 'Objeción',
-      shortAnswer: 'Respuesta breve',
-      fullAnswer: 'En detalle',
-      contested: 'Lo que sigue en debate',
-      expand: 'Mostrar la respuesta',
-      collapse: 'Ocultar la respuesta',
-      counter: '{n} de {total}',
-      index: 'Todas las objeciones',
-    },
-    items: [
-      {
-        id: 'utopia',
-        objection:
-          'Es una utopía. Ninguna sociedad renunciará voluntariamente al crecimiento: el empleo, las pensiones y los presupuestos dependen de él. Este bonito diagrama se vendrá abajo en las primeras elecciones.',
-        shortAnswer:
-          'La rosquilla no prohíbe crecer. Pregunta: crecimiento de qué, para quién y dentro de qué límites. Los países pobres necesitan crecer, y se dice abiertamente.',
-        answer: [
-          'Raworth define su postura como «agnóstica respecto al crecimiento»: la meta es el florecimiento humano dentro de los límites del planeta, y el crecimiento del PIB es un medio necesario en unos lugares y no en otros.',
-          'Ya no es solo teoría. Una revisión revisada por pares de 2025 describe 50 gobiernos locales que trabajan con la rosquilla, y DEAL ha hablado con más de 100 en cuatro años. Ámsterdam, Bruselas, Copenhague y Glasgow la usan en decisiones reales.',
-          'Los países de bajos ingresos necesitan crecer para salir del agujero. La cuestión es que los países ricos, que más presionan contra el techo, busquen bienestar más allá del volumen.',
-        ],
-        contested: [
-          'Cómo sostener pensiones, presupuestos y empleo con un crecimiento débil está sin resolver. A unos críticos el «agnosticismo» les parece demasiado blando; a otros, demasiado arriesgado.',
-          'Los ejemplos urbanos son sobre todo estrategias e informes. Todavía hay pocos resultados medibles de antes y después.',
-        ],
-        sources: ['raworthBook', 'dealOverview2025', 'critiqueGrowth', 'critiqueSouth'],
-      },
-      {
-        id: 'western',
-        objection:
-          'La rosquilla se inventó en Oxford y se aplica en Ámsterdam y Copenhague. Es otro marco occidental que se impondrá al resto del mundo, con sus propias prioridades, sus propios datos y su propia visión de la naturaleza.',
-        shortAnswer:
-          'El riesgo es real, y los propios investigadores lo discuten. La rosquilla funciona con adaptación local y no con una plantilla única, pero todavía está lejos de reflejar plenamente las perspectivas no occidentales.',
-        answer: [
-          'El fundamento social procede de los Objetivos de Desarrollo Sostenible de la ONU, acordados por todos los países, no de una sola escuela de pensamiento.',
-          'El método del «retrato de ciudad» espera que cada lugar defina por sí mismo qué significa prosperar: Glasgow redactó 44 definiciones propias; Grenoble creó su propia herramienta para evaluar proyectos.',
-          'Hay ejemplos fuera de Europa occidental: Ipoh (Malasia), Timbu (Bután), Ciudad de México, Ereván, Leópolis.',
-        ],
-        contested: [
-          'Un estudio de 2026 (Chatterton y coautores) señala que las ideas decoloniales todavía se usan poco en los retratos de la rosquilla existentes.',
-          'Autores del Sur Global proponen ver la rosquilla como un proceso en dos etapas: primero crecimiento justo, luego estabilización. Eso cambia el énfasis de todo el marco.',
-          'La rosquilla describe un espacio para la humanidad. Algunos ecólogos sostienen que la naturaleza debe valorarse por sí misma, no como condición del bienestar humano.',
-        ],
-        sources: ['critiqueDecolonial', 'critiqueSouth', 'glasgow', 'dealOverview2025'],
-      },
-      {
-        id: 'data',
-        objection:
-          'Los límites planetarios son ciencia discutida. Algunos ecólogos llaman «inverosímil» al límite de biodiversidad. ¿Cómo hacer política con números en los que ni los científicos se ponen de acuerdo?',
-        shortAnswer:
-          'Los debates son reales. La rosquilla es un marco con rangos de incertidumbre, no un instrumento de precisión. El informe Beyond GDP de la ONU también dice con claridad dónde faltan datos.',
-        answer: [
-          'Los autores de los límites planetarios han respondido públicamente a sus críticos y han revisado los límites: en 2009, 2015 y 2023, y luego en «chequeos de salud planetaria» anuales. Los métodos cambian, y así funciona la ciencia.',
-          'Un límite no es un precipicio, sino el inicio de una zona de riesgo. Como una señal de velocidad: no significa que el coche choque a 61 km/h, pero el riesgo aumenta a partir de ahí.',
-          'El informe Beyond GDP de la ONU propone 31 indicadores, cerca de la mitad ya usados en los Objetivos de Desarrollo Sostenible, y pide aparte reforzar los indicadores donde escasean los datos.',
-        ],
-        contested: [
-          'Montoya, Donohue y Pimm (2018) sostienen que un «espacio operativo seguro para la biodiversidad» es una noción vaga que podría perjudicar la conservación. El debate no está cerrado.',
-          'Las evaluaciones difieren: un estudio cuenta 6 de 9 límites cruzados (datos hasta 2022); otro, 7 de 9 (2025).',
-          'Llevar los límites globales a la escala de una ciudad o un país exige supuestos que también se discuten.',
-        ],
-        sources: ['critiquePbBiodiversity', 'pbResponse', 'biermannKim2020', 'phc2025', 'hlegUnctadNews'],
-      },
-      {
-        id: 'greenwash',
-        objection:
-          'Es el «crecimiento verde» con otro nombre. Una ciudad dibuja una rosquilla en una presentación y luego amplía su aeropuerto. Los diagramas bonitos convienen a quien no quiere cambiar nada.',
-        shortAnswer:
-          'El riesgo de «rosquilla-lavado» es real. Por eso lo que cuenta no son los diagramas, sino cambios verificables: en presupuestos, compras públicas, impuestos e informes públicos periódicos.',
-        answer: [
-          'Señales de uso genuino: las decisiones cambian el presupuesto (en Copenhague el informe alimenta propuestas para las negociaciones presupuestarias), los proyectos se evalúan frente a ambos anillos (Grenoble) y hay informes periódicos con datos, no una presentación aislada.',
-          'El informe de 2025 de Copenhague identificó 37 áreas que necesitan soluciones, 18 ligadas a límites planetarios, y se publicó abiertamente.',
-          'Una pregunta útil para cualquier «ciudad rosquilla»: ¿qué decisión tomaron de forma distinta a como la habrían tomado sin la rosquilla?',
-        ],
-        contested: [
-          'Todavía casi no hay auditorías independientes de las políticas rosquilla; la mayoría de las evaluaciones las hacen las propias ciudades o sus socios.',
-          'El piloto de Copenhague abarcó 2023–2025. Si continúa, y cuánto influyó en las decisiones, es una pregunta abierta.',
-          'Hay críticos (por ejemplo, un estudio de 2025 sobre la experiencia de Cornualles) que sostienen que, sin cuestionar el sistema económico actual, la rosquilla puede quedarse en una etiqueta cómoda.',
-        ],
-        sources: ['copenhagenMinutes2025', 'copenhagen2025', 'grenoble', 'critiqueGrowth'],
-      },
-      {
-        id: 'rich',
-        objection:
-          'Los ricos no aceptarán pagar. El capital se irá donde los impuestos sean más bajos, y la clase media acabará pagando la transición.',
-        shortAnswer:
-          'Es la pregunta política central, y la rosquilla no la hace desaparecer. Hace visible quién presiona más contra el techo y admite abiertamente que la transición tendrá perdedores.',
-        answer: [
-          'Según Fanning y Raworth (2025), el 20% de países más ricos, donde vive el 15% de la población, causa más del 40% de la extralimitación ecológica. El 40% de países más pobres (42% de la población) soporta más del 60% de la carencia mundial.',
-          'La rosquilla es un marco, no un código fiscal. Las herramientas en discusión varían: tasas al carbono con devolución del dinero a la gente, impuestos a las grandes fortunas, fin de los subsidios a los combustibles fósiles. Cada una tiene defensores y detractores.',
-          'El orden y la protección de los vulnerables importan: si la transición sube los precios, primero hay que proteger a quienes están en el agujero.',
-        ],
-        contested: [
-          'Habrá perdedores: empresas y propietarios de activos ligados a los combustibles fósiles, industrias intensivas en energía, los hábitos que más recursos consumen. Cómo y a quién compensar es una disputa abierta.',
-          'La fuga de capitales y la competencia fiscal son límites reales para cualquier país o ciudad por separado.',
-          'Si existe una mayoría política para estas medidas es una pregunta que la rosquilla no responde.',
-        ],
-        sources: ['fanningRaworth2025', 'eciOxford2025', 'critiqueGrowth'],
-      },
-      {
-        id: 'authoritarian',
-        objection:
-          'No funciona en regímenes autoritarios ni en zonas de guerra. La rosquilla necesita un orden mundial y un consenso que no existen.',
-        shortAnswer:
-          'La rosquilla no necesita un gobierno mundial: funciona desde abajo, a través de ciudades, regiones, coaliciones y países concretos. Pero donde no hay voz política, parte del fundamento queda fuera de alcance por definición.',
-        answer: [
-          'La mayoría de los ejemplos son locales: la revisión de 2025 trata de ciudades y regiones.',
-          'La rosquilla se usa también en condiciones difíciles: en Leópolis el enfoque sirvió para analizar el Distrito Norte en el proyecto «Oficina de Planes de Recuperación»; Ereván trabajó con ella tras la pandemia, en medio de un conflicto congelado.',
-          'Las herramientas internacionales las construyen coaliciones: más de 50 países respaldaron la declaración de lanzamiento del TFFF sin ningún tratado mundial.',
-        ],
-        contested: [
-          'La paz, la justicia y la voz política son parte del fundamento social. Un sistema autoritario no puede garantizarlas, y ningún marco técnico lo arregla.',
-          'Los límites globales necesitan coordinación global. La acción de ciudades y coaliciones puede quedarse corta en escala.',
-          'Carnegie Europe (2022) se pregunta si las ciudades pueden siquiera cambiar la economía cuando las palancas principales (impuestos, comercio, energía) están en manos de los gobiernos nacionales.',
-        ],
-        sources: ['dealOverview2025', 'lviv', 'yerevan', 'tfffLaunch', 'carnegie2022'],
-      },
-      {
-        id: 'complex',
-        objection:
-          'El análisis insumo-producto es demasiado complicado. La gente común no entenderá una matriz de Leontief, así que las decisiones volverán a tomarlas expertos a puerta cerrada.',
-        shortAnswer:
-          'Para conversar, un diagrama simplificado; para la política, modelos completos. Este sitio muestra ambos niveles, y tú mismo puedes mover los controles de un modelo pequeño.',
-        answer: [
-          'La esencia del método cabe en una frase: hacer una cosa requiere otras, y así a lo largo de la cadena. El método de Leontief (Premio Nobel, 1973) cuenta la cadena entera.',
-          'Los cálculos reales usan tablas multirregionales (EXIOBASE, Eora): miles de pares sector–país y el comercio entre ellos. Es trabajo de especialistas, pero los resultados se pueden mostrar con claridad.',
-          'La página «Qué es la rosquilla» tiene ambos niveles: un diagrama de «de qué están hechas las cosas» y un modelo didáctico de tres sectores con la fórmula real.',
-        ],
-        contested: [
-          'Bases de datos distintas dan huellas de carbono bastante diferentes para la misma región: el resultado depende del modelo elegido.',
-          'Las tablas insumo-producto se publican con varios años de retraso y captan mal las tecnologías nuevas.',
-          'Simplificar siempre pierde algo. Lo importante es que detrás de la imagen clara haya datos y métodos abiertos.',
-        ],
-        sources: ['leontiefNobel', 'eeioa', 'exiobase', 'mrioDifferences'],
-      },
-      {
-        id: 'noCountry',
-        objection:
-          'Ningún país está hoy dentro de la rosquilla. Si ni siquiera los países más prósperos lo logran, la meta es inalcanzable. ¿Para qué usarla como guía?',
-        shortAnswer:
-          'Cierto: un estudio de 2018 halló que ninguno de casi 150 países cubre las necesidades básicas con un uso sostenible de recursos. Pero eso es un argumento para medir, no contra la meta.',
-        answer: [
-          'El mismo estudio halló que las necesidades físicas (nutrición, saneamiento, electricidad, fin de la pobreza extrema) probablemente podrían cubrirse para todos sin cruzar los límites planetarios.',
-          'Una brújula no tiene que demostrar que ya llegaste. Muestra la dirección: Copenhague, Ámsterdam y otras usan la rosquilla como espejo, no como medalla.',
-          'Sin medir no se ve ni el progreso ni el retroceso; por eso la ONU propone el panel Beyond GDP junto al PIB.',
-        ],
-        contested: [
-          'Los autores del estudio escriben que una «buena vida para todos» exigiría cambios radicales en los sistemas de provisión. A qué velocidad y con qué coste es el debate principal.',
-          'Metas más cualitativas, como una alta satisfacción con la vida, exigirían, con los vínculos actuales entre recursos y bienestar, entre 2 y 6 veces el nivel sostenible de uso de recursos.',
-        ],
-        sources: ['oneill2018', 'goodLifeLeeds', 'hlegReport'],
-      },
-    ],
-    form: {
-      title: 'Tu objeción',
-      lead: '¿No encontraste la tuya? Ponla en palabras. Las objeciones fuertes hacen más honesta una idea.',
-      label: 'Tu objeción',
-      placeholder: 'Por ejemplo: «¿Y los países cuya economía depende del petróleo?»',
-      submit: 'Guardar objeción',
-      privacy: 'No hay servidor: el texto se guarda solo en este navegador. No lo recibiremos.',
-      thanks: 'Guardada en este navegador. Gracias por discutir con honestidad.',
-      empty: 'Escribe al menos una frase.',
-      saved: 'Objeciones guardadas en este navegador: {n}',
-    },
   },
   act: {
     title: 'Cualquiera puede ser un trim tab',
@@ -881,13 +699,6 @@ const es: Content = {
       'Un trim tab (aleta compensadora) es una pequeña pieza en el borde del timón de un barco. Girar directamente el enorme timón es duro. El trim tab gira casi sin esfuerzo y crea un flujo de agua que mueve el timón, y el timón hace girar el barco entero.',
       'Buckminster Fuller decía que cada persona puede actuar así: encontrar el punto donde un pequeño esfuerzo cambia el rumbo. Su lápida dice «Call me Trimtab»: «Llámenme trim tab».',
     ],
-    trimDemo: {
-      button: 'Girar el trim tab',
-      reset: 'Reiniciar',
-      caption: 'Púlsalo y mira cómo un pequeño movimiento hace girar el barco.',
-      steps: ['El trim tab gira', 'El flujo de agua mueve el timón grande', 'El timón hace girar el barco'],
-      label: 'Diagrama: un barco, su timón grande y el trim tab en el borde del timón',
-    },
     actionsTitle: 'Qué puedes hacer tú',
     actionsLead: 'Elige quién eres. Las acciones se ajustan a lo que puedes hacer, desde las de un niño hasta las de una directiva.',
     actions: {
@@ -971,7 +782,7 @@ const es: Content = {
     },
     correctionsTitle: 'Qué corregimos frente a las versiones populares',
     corrections: [
-      'El fundamento social son las 12 dimensiones de Raworth: alimentación, salud, educación, ingresos y trabajo, paz y justicia, voz política, equidad social, igualdad de género, vivienda, redes, energía y agua. El transporte no es una dimensión aparte.',
+      'El fundamento social sigue la versión de 2025 de la rosquilla (Fanning & Raworth, Nature): alimentación, salud, educación, ingresos y trabajo, agua y saneamiento, energía, conectividad, vivienda, igualdad, cohesión social, voz política, paz y justicia. Las explicaciones anteriores usan la lista de 2017 (con «igualdad de género», «equidad social» y «redes»); el transporte forma parte de la conectividad, no es una dimensión aparte.',
       'El techo ecológico son 9 límites planetarios. El plástico pertenece a las «nuevas entidades» (contaminación química), no es un límite propio.',
       'Número de ciudades: se cita a menudo «más de 60», pero no encontramos fuente original. Confirmado: 50 gobiernos locales en una revisión revisada por pares de 2025 y más de 100 en conversación con DEAL.',
       'Beyond GDP: 31 indicadores en tres dimensiones (bienestar actual; equidad e inclusión; sostenibilidad y resiliencia) sobre una base común de paz, derechos humanos y respeto por el planeta.',

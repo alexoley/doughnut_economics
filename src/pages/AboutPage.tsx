@@ -1,7 +1,9 @@
 import { Badge } from '../components/atoms/Badge';
+import { useExtra } from '../components/molecules/Extra';
 import { PageHeader } from '../components/molecules/PageHeader';
 import { Section } from '../components/molecules/Section';
 import { SourceList } from '../components/molecules/SourceList';
+import { FindsList } from '../components/organisms/FindsList';
 import type { Certainty } from '../content/types';
 import { SOURCE_IDS } from '../data/sources';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -12,11 +14,12 @@ const KINDS: Certainty[] = ['official', 'estimate', 'example', 'illustrative'];
 export default function AboutPage() {
   usePageMeta('about');
   const { t } = useI18n();
+  const { x, xLang } = useExtra();
   const a = t.about;
 
   return (
     <>
-      <PageHeader title={a.title} lead={a.lead} summary={[a.lead]} />
+      <PageHeader title={a.title} lead={a.lead} summary={[a.lead]} view="about" />
 
       <Section id="method" title={a.methodTitle}>
         <ul className="prose-width list-disc space-y-3 ps-6">
@@ -51,6 +54,13 @@ export default function AboutPage() {
             <li key={w}>{w}</li>
           ))}
         </ul>
+      </Section>
+
+      <Section id="finds" title={x.finds.title} titleLang={xLang}>
+        <p className="prose-width mb-8 text-[1.08rem]" lang={xLang}>
+          {x.finds.lead}
+        </p>
+        <FindsList />
       </Section>
 
       <Section id="sources" title={a.sourcesTitle} tone="panel">

@@ -1,100 +1,28 @@
 # Экономика пончика — для всех · Doughnut Economics for everyone
 
-Статичный многостраничный сайт, который объясняет «экономику пончика» Кейт Роуорт людям любого возраста и достатка, с источниками и отдельным честным разделом для скептиков.
-11 языков (EN, UK, RU, ZH, HI, ES, AR, FR, BN, PT, ID) · React 19 + Vite + TypeScript · каждая страница пререндерится в готовый HTML · без бэкенда, трекеров и cookie.
+Статичный многостраничный сайт об «экономике пончика» Кейт Роуорт для людей любого возраста и достатка. Это маленький «мир-пончик», который можно исследовать: глиняная планета-тор, дыра в центре (нехватка) и стеклянная оболочка снаружи (потолок планеты). Каждая цифра — с источником; честный раздел скептика не короче рекламных страниц.
+
+Под каждой картинкой есть настоящий семантический HTML (пререндер при сборке). Холст 3D помечен `aria-hidden`, а текст и холст управляются одним состоянием (`src/store/world.ts`). Бэкенда, внешних API, CDN, трекеров, аналитики и cookie нет.
 
 *English version below.*
 
 ---
 
-## 1. Концепция (коротко)
-
-1. **Один образ — две границы.** Весь сайт держится на одной метафоре: внутреннее кольцо — 12 социальных измерений Роуорт, внешнее — 9 планетарных границ, тесто между ними — цель. Пончик в hero, интерактивная схема, мини-пончик в «60 секундах», логотип и Lottie-подтверждение — один и тот же рисунок.
-2. **Каждая цифра — с источником и меткой надёжности:** «данные», «оценка», «пример», «иллюстрация». Если исследования расходятся (6 или 7 из 9 границ), показаны обе оценки.
-3. **Скептик весит не меньше промо.** Восемь возражений в самой сильной формулировке. Блок «что остаётся спорным» виден всегда, его нельзя свернуть; под каждым ответом есть переключатель источников.
-4. **Аудитории как вкладки, а не отдельные сайты.** Семь аудиторий получают одинаковую структуру: выгоды, собирательный персонаж и честная оговорка. Детский режим отдельный: эмодзи, крупный шрифт, тёплый фон, игра.
-5. **Два уровня сложности.** Метод «затраты-выпуск» показан как цепочка из четырёх шагов (для разговора) и как настоящая модель Леонтьева из трёх отраслей с ползунками (для политики), с честной пометкой «числа иллюстративные».
-6. **Надежда и агентность вместо страха.** Трим-таб Фуллера, время-связывание Коржибски, действия для каждого возраста. Тревожные данные всегда идут рядом с тем, что можно сделать.
-7. **Доступность в основе:** WCAG 2.2 AA, клавиатура, скринридеры, упрощённый режим, `prefers-reduced-motion`, озвучка.
-8. **Редакционный стиль + data-viz:** мятно-белый фон, тёплый песок, глубокий синий. Заголовки — Manrope, текст — Source Serif 4; в упрощённом режиме весь текст набран Manrope.
-
-## 2. Стек и почему именно он
-
-| Задача | Выбор | Почему |
-|---|---|---|
-| Сборка | **Vite 8 + пререндер при сборке (SSG)** | Сайт статичный, поэтому SSR-сервер не нужен. `npm run build` собирает клиент, затем серверный бандл `src/entry-server.tsx`, и `scripts/prerender.mjs` пишет 88 HTML-файлов (8 страниц × 11 языков) + `404.html`, `sitemap.xml`, `robots.txt`. В каждом файле уже есть текст страницы и все мета-теги; браузер затем гидрирует его (`hydrateRoot`). Переход на Next.js не понадобился. |
-| Роутинг | **React Router 7** | Английский — в корне (`/proof/`), остальные языки — с префиксом (`/uk/proof/`). Все страницы, кроме главной, грузятся лениво; код текущей страницы подгружается до гидратации (`<link rel="modulepreload">`). `VITE_ROUTER=hash|memory` — сборки для файлового хостинга и встраивания (без пререндера). |
-| Язык | **TypeScript (strict)** | Тип `Content` запрещает сборку, если в переводе не хватает ключа. |
-| Стили | **Tailwind CSS 4 + CSS custom properties** | Темы и цвета — в CSS-переменных (`src/styles/index.css`), Tailwind их только читает. |
-| Headless UI | **Radix Tabs** | Корректные `tab/tabpanel`, перемещение фокуса стрелками. Всё остальное — свои маленькие компоненты. |
-| Анимации | **Motion (бывший Framer Motion)**, **GSAP ScrollTrigger**, **lottie-web (light)** | Motion отвечает за раскрытия, смену панелей и reveal. GSAP — за вращение пончика и параллакс в hero, грузится лениво. Lottie — микроанимация «пончик замкнулся» после отправки форм; JSON (2 КБ) сделан вручную, плеер грузится только по требованию. |
-| Графики | **D3 (модули `d3-shape`, `d3-geo`)** | Пончик — нестандартный радиальный график, Recharts его не нарисует. Модульный D3 считает геометрию, а React рисует SVG — так проще с доступностью (роли, фокус, aria). Карта: `d3-geo` + `world-atlas` (110m, 55 КБ, только на странице «Доказательства»). |
-| Иконки | **lucide-react** | Импортируются по одной (tree-shaking). |
-| Шрифты | **@fontsource**: Manrope, Source Serif 4 (latin + cyrillic), Noto Sans Devanagari, Noto Sans Bengali, Noto Sans/Naskh Arabic | Работают офлайн и без CDN. Файл шрифта скачивается только на страницах своего языка. Китайский использует системный CJK-шрифт (PingFang, Microsoft YaHei, Noto Sans CJK): свой CJK-шрифт — это сотни файлов. |
-| i18n | **Свой слой** (`src/i18n`) | Каждый язык — отдельный типизированный модуль (`src/content/*.ts`), грузится по требованию. Тип `Content` не даёт собрать сайт, если в переводе не хватает ключа. Язык определяет адрес; переключатель языка — настоящие ссылки на ту же страницу на другом языке. Арабский — справа налево (`dir="rtl"`, логические CSS-свойства). Цифры везде западные. |
-| Тесты | **Vitest + React Testing Library** | 54 теста в 8 файлах. |
-
-Бандл (gzip): основной JS — 140 КБ; весь JS и CSS вместе со всеми 11 языками и ленивыми чанками — 584 КБ (лимит 800 КБ); посетитель скачивает основной JS, один язык (~26 КБ) и код текущей страницы. Lighthouse (mobile, локальный сервер с gzip, как на Vercel): производительность 84–93 (ниже всего арабский: крупный шрифт заголовков), доступность 100, best practices 100, SEO 100, CLS 0.
-
-## 3. Маршруты и структура
-
-Английский — в корне, остальные 10 языков — с префиксом: `/uk/`, `/ru/`, `/zh/`, `/hi/`, `/es/`, `/ar/`, `/fr/`, `/bn/`, `/pt/`, `/id/`. Все адреса заканчиваются на `/`.
-
-```
-/                    hero, «понять за 60 секунд», куда дальше
-/what-is-doughnut    интерактивный пончик (21 сегмент), три зоны, 4 идеи, «как это посчитать» (2 уровня)
-/why-it-matters      дыра в центре (до/после), игра «найди тесто», данные 2025, неравенство
-/for-you             7 аудиторий: выгоды, персонаж, «что остаётся сложным» (?audience=teen)
-/proof               счётчики, карта примеров, таймлайн, Beyond GDP, TFFF
-/skeptic             8 возражений + форма «ваше возражение»
-/act                 трим-таб (интерактив), действия по возрастам, время-связывание
-/about               методология, метки, уточнения, слабые места, все 45 источников, лицензия
-/uk/proof/ …         то же самое на других языках
-любой другой адрес   404.html со статусом 404 и noindex
-```
-
-```
-src/
-  components/
-    atoms/        Badge, Button, MagneticButton, Container, ExternalLink
-    molecules/    StatCounter, LanguageSwitcher, AccessibilityToggle, ReadAloudButton,
-                  SourcesToggle, SourceList, SegmentedControl, PageHeader, Section, Reveal,
-                  NextPageLink, LottieBadge
-    organisms/    DoughnutChart, DoughnutMark (hero + mini), AudienceSwitcher, SkepticCard,
-                  Timeline, DealMap, InputOutputExplainer, CeilingGame, NeedsExplorer,
-                  InequalityBars, SixtySeconds, TrimTabDemo, ObjectionForm, EmailForm,
-                  Header, Footer, Layout
-    __tests__/
-  pages/          8 страниц + 404
-  content/        types.ts (контракт), en, uk, ru, zh, hi, es, ar, fr, bn, pt, id, content.test.ts
-  data/           sources.ts (реестр источников), doughnut.ts, cities.ts, audiences.ts,
-                  routes.ts (адреса и языковые префиксы)
-  i18n/           I18nProvider (ленивые словари), locales.ts (названия, hreflang, og:locale)
-  seo/            head.ts (все мета-теги страницы из одного места), site.ts, seo.test.ts
-  hooks/          settings (тема, упрощённый режим, reduced motion), usePageMeta, useLocalizedPath
-  entry-server.tsx  рендер любой страницы в HTML (только при сборке)
-  lib/            leontief.ts (+тест), doughnutGeometry.ts, storage.ts, format.ts
-  assets/lottie/  doughnut-complete.json
-  styles/         index.css (токены, темы, шрифты по языкам, keyframes)
-scripts/          prerender.mjs, og-images.mjs, site-url.mjs
-public/           og/<язык>/<страница>.jpg (88 картинок превью), favicon.svg, favicon.ico, apple-touch-icon.png
-docs/seo-pages.md таблица «адрес → title, description, og:image» для всех 88 страниц
-vercel.json       выходная папка, адреса со слешем, заголовки кэша
-```
-
-## 4. Запуск
+## 1. Запуск
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173
-npm test             # Vitest, 54 теста
-npm run build        # dist/: 88 готовых HTML + 404.html + sitemap.xml + robots.txt
-npm run og           # перерисовать картинки превью после правки заголовков (нужен Chrome)
-npm run build:hash   # HashRouter, без пререндера — для файлового хостинга
-npm run build:embed  # MemoryRouter, без пререндера — для встраивания в iframe/песочницу
+npm run dev            # http://localhost:5173
+npm test               # Vitest: 113 тестов в 15 файлах
+npm run build          # dist/: 110 готовых HTML (10 страниц × 11 языков) + 404.html + sitemap.xml + robots.txt
+npm run preview        # отдать dist/ на http://localhost:4173
+npm run check:words    # запрещённые слова («просто», «легко», «всего лишь», simply, easy, just…) в текстах сайта
+npm run check:budgets  # JS первого экрана ≤ 200 КБ gzip на каждой странице, весь JS ≤ 800 КБ gzip (после build)
+npm run qa -- <режим>  # проверки в браузере на собранном сайте, см. раздел 6
+npm run og             # перерисовать картинки превью (нужен Chrome)
 ```
 
-Node 22.18+ (скрипт `og` читает TypeScript-файлы напрямую). Для сборки достаточно Node 20+.
+Node 22 (для `og` и `qa`; для сборки хватит Node 20+). `npm run qa` нужен запущенный `npm run preview` и установленный Google Chrome (`CHROME_PATH`, если он не в `/usr/bin/google-chrome`).
 
 ### Деплой на Vercel
 
@@ -106,14 +34,14 @@ Node 22.18+ (скрипт `og` читает TypeScript-файлы напряму
 
 Локально без Vercel: `SITE_URL=https://ваш-домен npm run build`. Без переменной адреса указывают на `http://localhost:4173` (сборка предупредит).
 
-## SEO и превью ссылок
+### SEO и превью ссылок
 
 * **Готовый HTML на каждом адресе.** Боты мессенджеров и соцсетей не выполняют JavaScript, поэтому всё, что им нужно, уже лежит в HTML: текст страницы, `<html lang dir>`, `<title>` (до 60 символов), description (до 160), canonical, 11 `hreflang` + `x-default`, `og:*` (`og:locale` + 10 `og:locale:alternate`), `twitter:*`, JSON-LD.
-* **Одно место для метаданных:** `src/seo/head.ts`. Его использует и пререндер, и приложение при переходах между страницами, поэтому теги не расходятся. Тест `seo.test.ts` проверяет длины, уникальность, canonical, hreflang и JSON-LD для всех 88 страниц.
+* **Одно место для метаданных:** `src/seo/head.ts`. Его использует и пререндер, и приложение при переходах между страницами, поэтому теги не расходятся. Тест `seo.test.ts` проверяет длины, уникальность, canonical, hreflang и JSON-LD для всех 110 страниц.
 * **JSON-LD:** `WebSite` + `WebPage` на языке страницы, `about` → статья Wikipedia о модели пончика. Автора и организации нет: издатель не указан, а выдумывать его нельзя. Добавить можно в `buildHead()`.
 * **Картинки превью:** 1200×630 JPEG, 42–85 КБ, своя для каждой страницы и языка. Главное — в центральных 630 px (часть приложений обрезает превью до квадрата), без почты и телефона. Отдаются как статические файлы, без оптимизатора.
 * **Каждый h1** начинается с названия сайта (маленькой строкой над заголовком), поэтому ключевая фраза есть в заголовке каждой страницы.
-* **sitemap.xml** — 88 адресов, у каждого 12 `xhtml:link` с hreflang. **robots.txt** разрешает всё и указывает sitemap.
+* **sitemap.xml** — 110 адресов, у каждого 12 `xhtml:link` с hreflang. **robots.txt** разрешает всё и указывает sitemap.
 * Полная таблица «адрес → title, description, og:image»: `docs/seo-pages.md`.
 
 **После публикации:**
@@ -124,35 +52,104 @@ Node 22.18+ (скрипт `og` читает TypeScript-файлы напряму
 5. WhatsApp: отправьте ссылку себе и проверьте картинку и заголовок.
 6. Bing Webmaster Tools — по желанию, туда же sitemap.
 
-## 5. Дизайн-система
+## 2. Страницы
 
-| Токен | Светлая | Тёмная | Роль |
-|---|---|---|---|
-| `--c-bg` | `#f3f8f5` | `#0b1a2a` | фон (мятно-белый / глубокий синий) |
-| `--c-ink` | `#0f2740` | `#e7f0ec` | текст |
-| `--c-dough` | `#3fae8a` | `#2f9c7c` | безопасное пространство |
-| `--c-sand` | `#d9bf86` | `#c9ad72` | социальный фундамент |
-| `--c-ocean` | `#1d4e89` | `#96bff2` | экологический потолок, ссылки, кнопки |
-| `--c-short-fill` / `--c-over-fill` | `#e39b45` / `#a8325e` | `#d48a33` / `#ef94b8` | нехватка / выход за потолок |
+Английский — в корне, остальные 10 языков — с префиксом (`/uk/`, `/ru/`, `/zh/`, `/hi/`, `/es/`, `/ar/`, `/fr/`, `/bn/`, `/pt/`, `/id/`).
 
-* Все текстовые пары проверены на WCAG ≥ 4.5:1 в обеих темах.
-* Цвета графиков прогнаны через валидатор (дальтонизм, ΔE в OKLab). Изначальная пара «зелёный ↔ розовый» не различалась при дейтеранопии — «выход за потолок» перекрашен. Остаточное замечание: в тёмной теме розовый немного светлее рекомендуемого диапазона. Цвет никогда не единственный носитель смысла: есть положение (внутри/снаружи), легенды, текстовый статус и режим «списком».
-* Типографика: 1rem = 18px (в упрощённом режиме 21px). Заголовки hero 44–79px, страниц 43–76px, акценты 22–28px.
-* Движение: одна сцена в hero (вращение + параллакс + «дыхание» дыры), reveal секций по одному разу, count-up, магнитная кнопка, свет за курсором, раскрытие карточек. Всё отключается в режиме reduced motion и в упрощённом режиме.
+| Адрес | Что там | Интерактив |
+|---|---|---|
+| `/` | герой с миром, «Зрозуміти за 60 секунд» (5 шагов: Назад / Далі / Пропустити), куда дальше | камера мира следует за прокруткой (без перехвата прокрутки) |
+| `/what-is-doughnut` | что такое пончик, 12 потребностей и 9 границ | **«Збери пончик»**: 21 деталь, «Додати наступне», выбор любой детали, текстовая версия |
+| `/why-it-matters` | почему это важно | **«Діра»** (12 потребностей, 100 квадратиков, условия, а не люди) и **«Стеля»** (9 границ, давление 2022), игра «Знайди тісто» |
+| `/for-you` | «А що особисто мені?» | 7 аудиторий (вкладки) |
+| `/sandbox` | песочница: удержать баланс | 4 стартовые точки, 8 рычагов, 3 неожиданности; модель открыта («Як це влаштовано») |
+| `/how-to-count` | «З чого зроблена річ» | футболка / телефон / хлеб по цепочке «затраты-выпуск» Леонтьева, два уровня глубины |
+| `/proof` | это уже происходит | **«Світ у 2000 і 2022»** (два состояния, график и таблица), **глобус** + поиск по списку мест |
+| `/skeptic` | 10 честных возражений | фильтр по темам, у каждой карточки — «в чём скептик прав» и «что остаётся спорным» |
+| `/act` | каждый может быть трим-табом | **трим-таб** (корабль с инерцией, без таймера и проигрыша) → действия для выбранной аудитории; **связывание времени** («что я передам», хранится только на устройстве) |
+| `/about` | методология, источники, **6 находок** | список находок со ссылками на страницы, где они спрятаны |
 
-## 6. Доступность
+У каждого интерактива есть цель в одном предложении, управление с клавиатуры и альтернатива перетаскиванию, «Скинути/Почати знову», текстовый результат (`aria-live`) и вариант без 3D. Очков, серий и давления нет. Всё, что запоминается (настройки, найденные находки, текст «что я передам»), лежит в `localStorage` в `try/catch`; если хранилище недоступно, сайт честно говорит, что не сохранил.
 
-* Семантические landmarks, skip-link (работает и с HashRouter), фокус переносится в `<main>` после навигации, `<title>` на каждой странице.
-* Пончик: одна табуляционная остановка, стрелки/Home/End по 21 сегменту, выбор следует за фокусом, есть альтернативный вид «Списком».
-* Вкладки аудиторий (Radix), раскрытия с `aria-expanded/controls`, переключатели `role="switch"`, `aria-live` для изменяемых результатов (игра, модель, формы, «60 секунд»).
-* Диалог «60 секунд» — нативный `<dialog>` (ловушка фокуса, Esc). Автопрокрутку можно поставить на паузу (WCAG 2.2.2); при reduced motion она стартует на паузе.
-* Упрощённый режим: крупнее шрифт, шрифт без засечек, анимации выключены, блок «Коротко» в начале каждой страницы.
-* «Прочитать вслух» через Web Speech API (кнопка скрыта, если API нет). Ничего не мигает чаще 3 раз в секунду (самый быстрый цикл — 4,5 с).
-* Карта: SVG помечена как изображение, управление идёт через список городов рядом.
-* Без JS страница всё равно читается: весь текст есть в HTML, а стартовая прозрачность анимаций отключается через `<noscript><style>`.
-* `<html lang>` и `dir` правильные уже в HTML каждой страницы; у ссылок переключателя языка есть `lang` и `hreflang`.
+## 3. Структура
 
-## 7. Проверка фактов: что уточнено по сравнению с ТЗ
+```
+src/
+  pages/            10 страниц + 404 (лениво, с пререндером)
+  components/
+    atoms/          Badge, Button, Container, ExternalLink, MagneticButton
+    molecules/      AccessibilityToggle («Зручність»), PauseButton, LanguageSwitcher, HeaderSheet,
+                    ReadAloudButton, StatCounter, SegmentedControl, Section, Reveal, FindSpot, SkepticAsks…
+    organisms/      BuildDoughnut, HoleExplorer, CeilingExplorer, CeilingGame, TrimTabGame, PassOn,
+                    DataYears, DealMap (глобус), SixtySeconds, SkepticCard, AudienceSwitcher, DoughnutChart…
+  world/            мир: WorldStage (окно в мир на странице), World2D (уровень 1, SVG), WorldHost (выбор уровня),
+                    quality.ts + probe.worker.ts (определение уровня), camera.ts, shapes.ts (фигуры из частиц),
+                    sound.ts (процедурный звук), engine/ (3D: controller, objects, materials, post)
+  store/world.ts    одно состояние мира: выбор, состояние 2000/2022, собранные детали, пауза, звук, уровень графики
+  sim/              модели без интерфейса: sandbox.ts, trimtab.ts, things.ts (+ тесты)
+  content/          types.ts (контракт), 11 языков, facts.ts (все числа), extra/ (тексты v2: en, uk, ru)
+  data/             sources.ts (57 источников), conditions.ts, cities.ts, finds.ts, doughnut.ts, routes.ts
+  lib/              leontief.ts (+тест), storage.ts, format.ts, motionFeatures.ts
+  seo/, i18n/, hooks/, styles/index.css
+scripts/            prerender.mjs, budgets.mjs, check-words.mjs, banned-words.mjs, qa.mjs, og-images.mjs
+```
+
+## 4. Почему эти библиотеки
+
+| Задача | Выбор | Почему |
+|---|---|---|
+| Сборка | Vite 8 + пререндер при сборке | Сайт статичный: сервер не нужен, каждая страница — готовый HTML, браузер его гидрирует. |
+| Интерфейс | React 19, React Router 7, TypeScript strict | Ленивые страницы; тип `Content` не даёт собрать сайт, если в переводе не хватает ключа. |
+| 3D | three.js + @react-three/fiber (`createRoot`, без `<Canvas>`) | Один холст на весь визит: он переезжает в самое видимое «окно» страницы, поэтому смена страницы — полёт камеры в том же мире. Грузится только на уровне 2–3, когда браузер свободен. |
+| Состояние | zustand | Одно хранилище читают и HTML-интерфейс, и 2D/3D-мир. |
+| Анимации | Motion (`LazyMotion` + `m`), CSS | Код анимаций Motion грузится после первого экрана. |
+| Графики и карта | d3-shape, d3-geo + world-atlas 110m | Геометрию считает D3, рисует React (SVG) — так проще с доступностью. Глобус — отдельный ленивый чанк. |
+| Вкладки | Radix Tabs | Правильные `tab`/`tabpanel` и стрелки. |
+| Шрифты | @fontsource (Manrope, Source Serif 4, Noto для деванагари, бенгальского и арабского) | Без CDN. |
+| Проверки | Vitest + Testing Library; playwright-core + axe-core (только dev) | Браузерные проверки идут с уже установленным Chrome, без скачивания браузеров. |
+
+## 5. Уровни графики
+
+| Уровень | Что | Когда |
+|---|---|---|
+| 0 | HTML + статичный SVG | без JavaScript: весь текст и картинка мира уже в HTML |
+| 1 — «Легка» | 2D-мир на SVG (`World2D`), фоновое движение шагами | авто: нет WebGL2, программный рендер (SwiftShader, llvmpipe), Save-Data, ≤ 2 ГБ памяти или ≤ 2 ядра; потеря WebGL-контекста |
+| 2 — «Стандартна» | 3D, DPR ≤ 1,5, 4500 частиц (2500 на сенсорных экранах) | большинство устройств |
+| 3 — «Максимальна» | + тени, bloom, глубина резкости, зерно, DPR ≤ 2, 9000 частиц | ≥ 8 ГБ и ≥ 8 ядер, мышь |
+
+* **Авто:** WebGL проверяется в Web Worker (`OffscreenCanvas`), чтобы не блокировать первые нажатия. Пока ответа нет, показан уровень 1. Перед загрузкой движка страница ещё раз проверяет, что ей самой дают WebGL-контекст: воркеру его могут дать, а странице нет (Chrome с 3D, выключенным политикой).
+* **2D-мир (уровень 1)** — два SVG-слоя в одних координатах. Тяжёлый (~1100 элементов: земля, дома, деревья) меняется только вместе с данными. Лёгкий (лопасти мельниц, поезд, облака, контур выбранного сектора) меняется при анимации и выборе, поэтому шаг анимации или выбор не перерисовывает всю картинку.
+* **Деградация:** если средний кадр дольше ~36 мс (28 fps) в течение 2,5 с, авто-уровень снижается на ступень.
+* **Ручной выбор:** «Зручність» → Графіка (Авто / Легка / Стандартна / Максимальна). Для одного визита — `?graphics=light|standard|max`, для отладки — `?debug=world` (`window.__world`).
+* **Не рисуем впустую:** мир не рисуется вне экрана и в скрытой вкладке; 2D-миры вне экрана замирают; кнопка паузы в шапке останавливает всё.
+* **Reduced motion** (системная настройка или «Зручність»): камера не летает (смена кадров с коротким растворением), частицы не летят, параллакса нет.
+* **Комфорт:** не больше 3 вспышек в секунду, курсор никогда не прячется.
+* **Звук:** процедурный, Web Audio. По умолчанию выключен, включается явно в «Зручність», есть громкость. Ни один смысл не передаётся только звуком.
+
+## 6. Проверки
+
+* `npm test` — 113 тестов: скептик, вкладки аудиторий, «Зручність», пончик, переключатель языка, модель песочницы, Леонтьев, трим-таб, полнота переводов, у каждого факта есть источник и дата проверки, откат без WebGL, интерактивы v2.
+* `npm run check:words` — запрещённые слова в UA/RU/EN (и es/fr/pt/id).
+* `npm run check:budgets` — бюджеты JS по каждой из 110 страниц.
+* `npm run qa -- axe` — axe (WCAG 2.0–2.2 A/AA) на каждой странице всех 11 языков, плюс тёмная тема для en/uk/ru/ar.
+* `npm run qa -- width` — нет горизонтальной прокрутки при ширине 320 px на всех 110 страницах. `WIDTH=640 ZOOM=2 npm run qa -- width` — то же для окна 1280 px при масштабе 200%.
+* `npm run qa -- nojs` — без JavaScript у каждой страницы видны h1 и основной текст.
+* `npm run qa -- motion` — при reduced motion: смена вида — мгновенная склейка, а не полёт (камера считается кадр за кадром); параллакса за мышью нет; частицы не летят; CSS-циклов нет. `MOTION=no-preference` — контрольный прогон: там всё это должно двигаться.
+* `npm run qa -- keys` — 15 сценариев одной клавиатурой: все игры и интерактивы, тур «60 секунд», «Зручність», поиск мест, находка, «Прочитати вголос»; у каждого проверяется видимое кольцо фокуса.
+* `npm run qa -- vitals` — лабораторные LCP/CLS/TBT/INP: каждая страница 3 раза (`RUNS`) в свежем Chrome, в отчёте медиана и разброс; процессор ×4 медленнее, «медленный 4G», композитинг на CPU (программный GPU в headless-Chrome добавляет ~200 мс к каждому кадру, на реальных устройствах этого нет). Это не Lighthouse, а замер тем же Chrome.
+* `npm run qa -- shots [home|pages]` — скриншоты 375/768/1440, обе темы, все уровни графики (`qa/screenshots/`).
+
+Отчёты пишутся в `qa/` (папка в `.gitignore`).
+
+## 7. Как обновлять факты
+
+1. **Число** — в `src/content/facts.ts` (`FACTS`, а показатели 2000/2022 — в `INDICATORS`): значение, `source` (id из реестра), `where` (таблица/страница), `checked` (дата сверки), `certainty` (данные / оценка / пример / иллюстрация).
+2. **Источник** — в `src/data/sources.ts`: название в языке оригинала, издатель, год, URL.
+3. **Тексты**, которые пересказывают число: `src/content/<язык>.ts` и `src/content/extra/*-{en,uk,ru}.ts`. Найдите старое число поиском во всех языках.
+4. **Места на глобусе** — `src/data/cities.ts` (координаты, роли, источник) и `cityNames`/`cityNotes` в каждом языке. **Находки** — `src/data/finds.ts` и `src/content/extra/finds-*.ts`.
+5. `npm test && npm run check:words && npm run build && npm run check:budgets`. Тесты не пропустят факт без источника или даты и перевод без ключа.
+
+### Что уточнено по сравнению с первым ТЗ (v1)
 
 Факты проверены по первоисточникам в декабре 2026 года (см. `src/data/sources.ts`, 45 источников).
 
@@ -169,68 +166,112 @@ Node 22.18+ (скрипт `og` читает TypeScript-файлы напряму
 
 Новые подтверждённые факты: 7 из 9 границ пересечены (Planetary Health Check, сент. 2025); медианная нехватка около 35% (около 3 млрд человек) и медианный выход за потолок около 2× (Fanning & Raworth, *Nature*, окт. 2025); TFFF запущен 6.11.2025, обещано более $5,5 млрд, цель $125 млрд, Нидерланды добавили $500 млн (окт. 2026); Львов есть в обзоре DEAL.
 
-## 8. Тесты (54)
+## 8. Дизайн-система
 
-* `lib/leontief.test.ts` — обращение матрицы, учебный пример 2×2, «выпуск > спроса», «больше чистой энергии → меньше выбросов», вырожденная матрица.
-* `content/content.test.ts` — у всех 10 переводов структура совпадает с EN; у каждого языка свои `lang` и `dir` (арабский — rtl), нет арабских и индийских цифр; 12 + 9 измерений; в каждом языке не меньше 7 возражений со «спорным» и существующими источниками; **нет запрещённых слов** (ru, uk, en, es, fr, pt, id); все ссылки https.
-* `seo/seo.test.ts` — у каждой из 88 страниц свой адрес, который разбирается обратно; неизвестные адреса, чужие префиксы и `/en/` — 404; title ≤ 60 и description ≤ 160, все уникальны; canonical, og:url и картинка — абсолютные и про эту же страницу; полный набор hreflang + x-default; валидный JSON-LD; 404 с noindex; экранирование кавычек.
-* `DoughnutChart` — 21 сегмент и одна табуляционная остановка; стрелки, Home/End; статус мира в accessible name; режим «списком».
-* `SkepticCard` — «спорное» видно без клика; раскрытие с `aria-expanded`; источники с `rel="noopener noreferrer"`.
-* `AudienceSwitcher` — 7 вкладок, клик и стрелки.
-* `Settings` — переключатель языка ведёт ссылками на ту же страницу (`/proof/` → `/uk/proof/`), меняет текст, `<html lang>` и адрес; арабский по `/ar/` — rtl; упрощённый режим и тёмная тема; Esc закрывает панель; StatCounter при reduced motion.
-* `Timeline` / `CeilingGame` — порядок событий; зоны игры и `aria-valuetext`.
+| Токен | Светлая | Тёмная | Роль |
+|---|---|---|---|
+| `--c-bg` | `#f3f8f5` | `#0b1a2a` | фон (мятно-белый / глубокий синий) |
+| `--c-ink` | `#0f2740` | `#e7f0ec` | текст |
+| `--c-dough` | `#3fae8a` | `#2f9c7c` | безопасное пространство |
+| `--c-sand` | `#d9bf86` | `#c9ad72` | социальный фундамент |
+| `--c-ocean` | `#1d4e89` | `#96bff2` | экологический потолок, ссылки, кнопки |
+| `--c-short-fill` / `--c-over-fill` | `#e39b45` / `#a8325e` | `#d48a33` / `#ef94b8` | нехватка / выход за потолок |
 
-## 9. Чек-лист самопроверки
+* Все текстовые пары проверены на WCAG ≥ 4.5:1 в обеих темах.
+* Цвета графиков прогнаны через валидатор (дальтонизм, ΔE в OKLab). Изначальная пара «зелёный ↔ розовый» не различалась при дейтеранопии — «выход за потолок» перекрашен. Остаточное замечание: в тёмной теме розовый немного светлее рекомендуемого диапазона. Цвет никогда не единственный носитель смысла: есть положение (внутри/снаружи), легенды, текстовый статус и режим «списком».
+* Типографика: 1rem = 18px (в упрощённом режиме 21px). Заголовки hero 44–79px, страниц 43–76px, акценты 22–28px.
 
-| Критерий | Статус |
-|---|---|
-| WCAG 2.2 AA: контраст, фокус, клавиатура, скринридеры | ✅ Lighthouse a11y 100; контраст пересчитан вручную; вручную со скринридером **не проверялось** |
-| `prefers-reduced-motion` + упрощённый режим | ✅ |
-| Адаптивность 360–1920 | ✅ проверено скриншотами 390 и 1366 px, светлая и тёмная темы |
-| Performance ≥ 85 (mobile) | ⚠️ 84–93: английский, хинди, бенгальский, украинский ≥ 86; арабский 83–85 из-за шрифта заголовков |
-| Бандл < 800 КБ gzip | ✅ 584 КБ весь JS и CSS вместе со всеми 11 языками |
-| SEO: готовый HTML, мета-теги, hreflang, превью, sitemap, 404 | ✅ все 88 страниц проверены без JS; 0 ошибок гидратации; 404 отдаёт статус 404 |
-| Нет горизонтальной прокрутки на 360 px | ✅ 88 страниц (11 языков × 8) |
-| Все 7 аудиторий раскрыты | ✅ выгоды, персонаж, оговорка, действия |
-| Скептик-раздел ≥ 7 возражений, «спорное» не сглажено | ✅ 8, «спорное» видно всегда |
-| Нет выдуманных данных | ✅ все цифры со ссылками и метками; персонажи и модель Леонтьева помечены как вымышленные/иллюстративные |
-| Без трекеров, cookie, бэкенда; формы — честные заглушки | ✅ |
+## 9. Доступность
 
-### Что осталось слабым — честно
+* WCAG 2.2 AA: landmarks, skip-link, после смены страницы меняется `<title>` и фокус переходит на h1.
+* Клавиатура — везде, включая игры: корабль (← → / A D, «Пливти далі» в пошаговом режиме), глобус (стрелки, Home), рычаги песочницы, сборка пончика. У каждого перетаскивания есть кнопки.
+* Холсты помечены `aria-hidden`; смысл всегда в тексте рядом (`aria-live`-статусы, таблицы к графикам).
+* 320 px и масштаб 200% без горизонтальной прокрутки.
+* «Зручність»: тема, размер текста, упрощённый режим, движение, уровень графики, звук.
+* «Прочитати вголос» (Web Speech API): пауза, «читати далі», стоп. Если на устройстве нет голоса для языка страницы, кнопка говорит об этом, а не читает чужим голосом.
+* Без JavaScript страница читается: текст в HTML, стартовая прозрачность анимаций снимается через `<noscript><style>`, счётчики сразу показывают настоящие числа.
 
-1. **Схема показывает факт, а не масштаб** нехватки и выхода за потолок по сегментам. Посегментных чисел Fanning & Raworth (2025) в коде нет: их нужно взять из supplementary data статьи.
-2. **Переводы без редактуры носителями.** Украинский, русский и английский написаны внимательно; китайский, хинди, испанский, арабский, французский, бенгальский, португальский и индонезийский — качественный машинный уровень. Перед продвижением нужна вычитка носителями, особенно терминов («пончик», «потолок», «трим-таб»).
-3. **Боевой хостинг не проверен.** Статусы, редиректы, заголовки и превью проверены на локальном сервере, который ведёт себя как Vercel. На настоящем домене их нужно проверить ещё раз (см. «После публикации»).
-4. **Скринридеры не тестировались вживую** (NVDA, VoiceOver). Автоматические проверки и тесты RTL — да.
-5. **Карта схематичная** (110m, примеры, а не реестр). Дробные сегменты пончика в тёмной теме выглядят немного «землистыми».
-6. **Озвучка** зависит от голосов ОС; украинского голоса может не быть.
-7. **Lottie-анимация одна** (подтверждение форм). Остальная микроанимация — Motion/CSS.
-8. Lighthouse запускался на локальном сервере, а не на боевом хостинге. Арабские страницы чуть ниже порога 85: крупный шрифт заголовков.
-9. **Язык браузера больше не выбирается автоматически.** Язык теперь задаёт адрес (так требуют поисковики), и по `/` всегда открывается английский. Подсказки «есть версия на вашем языке» пока нет.
+## 10. Языки
 
-### Вопросы (не больше пяти)
-
-1. Какой домен основной? Пока адрес берётся из `SITE_URL` или из `VERCEL_PROJECT_PRODUCTION_URL`.
-2. Кто издатель сайта (человек или организация, ссылки на профили)? Это нужно для `Organization`/`Person` в JSON-LD.
-3. Будет ли реальная рассылка и сбор возражений? Если да, через какой сервис и с какой политикой приватности?
-4. Нужны ли посегментные данные Fanning & Raworth (2025) на схеме — то есть настоящие размеры «красных клиньев»?
-5. Есть ли носители языков для вычитки восьми новых переводов?
+UA, EN и RU полные. Остальные 8 языков (zh, hi, es, ar, fr, bn, pt, id) полные для текстов v1, а новые блоки v2 показывают на английском и помечены `lang="en"`. Английский живёт в корне `/`, потому что эти адреса уже проиндексированы (см. вопросы в отчёте).
 
 ---
 
 ## English
 
-A static, multi-page site explaining Kate Raworth’s Doughnut Economics to people of every age and income, with sources and an honest skeptics’ section. 11 languages: English at `/`, and Ukrainian, Russian, Chinese, Hindi, Spanish, Arabic (right-to-left), French, Bengali, Portuguese and Indonesian under `/uk/`, `/ru/`, `/zh/` and so on.
+A static, multi-page site about Kate Raworth’s Doughnut Economics for people of every age and income. It is a small “doughnut world” to explore: a clay torus planet with a hole in the middle (shortfall) and a glass shell outside (the planet’s ceiling). Every number names its source, and the skeptics’ section is no shorter than the promotional pages.
 
-**Stack:**
-* React 19, Vite 8, TypeScript (strict), React Router 7 (lazy routes; `VITE_ROUTER=browser|hash|memory`).
-* Build-time prerendering: `npm run build` writes 88 static HTML pages (8 pages × 11 languages) plus `404.html`, `sitemap.xml` and `robots.txt`; the browser hydrates them.
-* Tailwind CSS 4 on CSS custom properties; Radix Tabs.
-* Motion + GSAP ScrollTrigger (lazy) + lottie-web light (lazy).
-* Modular D3 (`d3-shape`, `d3-geo` + `world-atlas`); lucide-react; self-hosted fonts via @fontsource.
-* A tiny typed i18n layer with lazily loaded dictionaries; Vitest + React Testing Library (54 tests).
+Every picture sits on real semantic HTML (prerendered at build time). The 3D canvas is `aria-hidden`; text and canvas are driven by one store (`src/store/world.ts`). There is no backend, no external API, no CDN, no trackers, no analytics and no cookies.
 
-**Run:** `npm install && npm run dev` · `npm test` · `npm run build` (prerendered site in `dist/`) · `npm run og` (redraw preview images; needs Chrome).
+**Run:**
+* `npm install`, then `npm run dev`.
+* `npm test` runs 113 tests.
+* `npm run build` writes 110 HTML pages plus 404, sitemap and robots.
+* `npm run preview` serves `dist/`.
+* `npm run check:words` and `npm run check:budgets` check the texts and the JS budgets.
+* `npm run qa -- axe|width|nojs|motion|keys|vitals|shots` runs browser checks on the built site. It needs `npm run preview` and an installed Chrome. `vitals` gives lab numbers (fresh Chrome per page, 4× CPU slowdown, slow 4G, CPU compositing), not Lighthouse scores.
+
+**Pages:**
+* `/`: hero and the 60-second tour.
+* `/what-is-doughnut`: Build the Doughnut.
+* `/why-it-matters`: the hole (12 needs) and the ceiling (9 boundaries).
+* `/for-you`: seven audiences.
+* `/sandbox`: eight levers, an open model.
+* `/how-to-count`: what a thing is made of (Leontief input–output).
+* `/proof`: the world in 2000 and 2022 as a chart and a table, and a globe with a searchable list.
+* `/skeptic`: ten objections.
+* `/act`: the trim-tab ship, then actions for the chosen audience; time-binding, stored on the device only.
+* `/about`: method, sources and six hidden finds.
+
+**Structure:**
+* `src/pages/` holds the 10 pages.
+* `src/components/` holds the components: `atoms`, `molecules` and `organisms`.
+* `src/world/` holds the world:
+  * the 2D SVG world, the stage windows and the level detection (with its worker);
+  * camera, particle shapes and procedural sound;
+  * `engine/`, the 3D code.
+* `src/store/world.ts` is the one store.
+* `src/sim/` holds the UI-free models: the sandbox, the trim tab and the input–output chains.
+* `src/content/` holds the texts:
+  * the type contract, 11 languages and `facts.ts`;
+  * `extra/`, the v2 texts in en, uk and ru.
+* `src/data/` holds the sources, places, finds and dimensions.
+* `scripts/` holds prerendering, budgets, the banned-words check and the browser checks.
+
+**Libraries:**
+* Vite with build-time prerendering.
+* React 19, React Router 7 and strict TypeScript.
+* three.js with @react-three/fiber: one canvas for the whole visit, loaded only at levels 2–3.
+* zustand for the store.
+* Motion, through `LazyMotion` (its feature code loads after the first screen).
+* d3-shape, and d3-geo with world-atlas (the globe is a lazy chunk).
+* Radix Tabs; @fontsource fonts.
+* For checks: Vitest, Testing Library, playwright-core and axe-core.
+
+**Graphics levels:**
+* **0**: HTML and a static SVG, without JS.
+* **1**: the 2D SVG world. Chosen when there is no WebGL2, the renderer is software, Save-Data is on, the device is weak, or the WebGL context is lost.
+* **2**: 3D at DPR ≤ 1.5.
+* **3**: adds shadows, bloom, depth of field and grain.
+
+How the level is chosen and changed:
+* Auto-detection probes WebGL in a Web Worker and starts at level 1 until the answer arrives.
+* Slow frames step the automatic level down.
+* The level can be chosen manually in **Comfort**, or for one visit with `?graphics=light|standard|max`.
+* Nothing renders off screen or in a hidden tab, and Pause stops everything.
+* With reduced motion there are cuts instead of camera flights, no particle flight and no parallax.
+* Sound is procedural (Web Audio). It is off by default and has its own toggle and volume. No meaning is carried by sound alone.
+
+**Updating facts:**
+* Numbers live in `src/content/facts.ts`, with value, source id, location in the source, date checked and certainty.
+* Sources live in `src/data/sources.ts`.
+* Texts that retell a number are in `src/content/<lang>.ts` and `src/content/extra/`.
+* Places are in `src/data/cities.ts`; finds are in `src/data/finds.ts`.
+* After a change, run `npm test`: it refuses a fact without a source or a checked date, and a translation with a missing key.
+
+**Languages:**
+* UA, EN and RU are complete.
+* The other eight languages are complete for v1 texts. They show the new v2 blocks in English, marked `lang="en"`.
 
 **Deploy (Vercel):**
 * Import the repo; `vercel.json` sets the build, the `dist` output and trailing-slash URLs.
@@ -243,10 +284,6 @@ A static, multi-page site explaining Kate Raworth’s Doughnut Economics to peop
 * Each page and language has its own 1200×630 JPEG preview.
 * All metadata comes from `src/seo/head.ts`. See `docs/seo-pages.md` for every page’s title, description and image.
 
-**Numbers:**
-* Main JS 140 KB gzip; all JS and CSS with all 11 languages 584 KB gzip.
-* Lighthouse mobile (local server with gzip): performance 84–93, accessibility / best practices / SEO 100, CLS 0.
-
 **Fact-checking:** the brief’s figures were checked against primary sources (December 2026). Corrections:
 * “60+ DEAL cities” → 50 local governments in a 2025 peer-reviewed overview plus 100+ in conversation with DEAL.
 * The social foundation and ecological ceiling follow Raworth’s own 12 + 9 dimensions (no separate “transport” or “plastic”).
@@ -254,14 +291,5 @@ A static, multi-page site explaining Kate Raworth’s Doughnut Economics to peop
 * Copenhagen’s annual report was a 2023–2025 pilot.
 
 All 45 sources live in `src/data/sources.ts`, and every figure on the site carries a certainty label.
-
-**Weak spots:**
-* Segment sizes in the diagram are schematic.
-* Translations need native-speaker editing; eight of them are machine-quality.
-* Hosting behaviour was verified on a Vercel-like local server, not on the live domain.
-* Arabic pages score 83–85 for mobile performance (large heading font).
-* The browser language is no longer auto-selected: the address decides, and `/` is English.
-* No live screen-reader testing yet.
-* The map is coarse.
 
 **Licence:** code MIT; texts CC BY-SA 4.0. The Doughnut concept and original diagram are by Kate Raworth and Christian Guthier (CC BY-SA 4.0); the interactive diagram here is redrawn from their model.

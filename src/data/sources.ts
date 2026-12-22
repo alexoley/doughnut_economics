@@ -198,6 +198,77 @@ const RAW_SOURCES = {
     year: '2026',
     url: 'https://news.mongabay.com/short-article/2026/10/netherlands-pledges-500-million-to-help-conserve-tropical-forests/',
   },
+  hlegUpdate2026: {
+    short: 'UN Statistics Division, 2026',
+    title: 'Report of the High-Level Expert Group on Beyond GDP: Counting What Counts — briefing (19 May 2026)',
+    publisher: 'UN Statistics Division',
+    year: '2026',
+    url: 'https://unstats.un.org/sdgs/files/meetings/hlg-meeting-42/Beyond%20GDP%20report%20update%20(prepared%20for%20HLG-PCCB42).pdf',
+  },
+  maniyur: {
+    title: 'Doughnut Economics Based Budget in Maniyur GP',
+    publisher: 'DEAL community story (Maniyur Gram Panchayat, Kerala)',
+    year: '2026',
+    url: 'https://doughnuteconomics.org/stories/doughnut-economics-based-budget-in-maniyur-gp',
+  },
+  dealCitiesTheme: {
+    title: 'Cities & Regions — including the Dos and Don’ts for local governments',
+    publisher: 'Doughnut Economics Action Lab (DEAL)',
+    url: 'https://doughnuteconomics.org/themes/cities-regions',
+  },
+  dealPrinciples: {
+    title: 'Principles & Guidelines (licence, trademark and principles of practice)',
+    publisher: 'Doughnut Economics Action Lab (DEAL)',
+    url: 'https://doughnuteconomics.org/license',
+  },
+  tfffWiki: {
+    short: 'Wikipedia, Nov 2026',
+    title: 'Tropical Forest Forever Facility',
+    publisher: 'Wikipedia (as of November 2026, citing TFFF Watch and Reuters)',
+    year: '2026',
+    url: 'https://en.wikipedia.org/wiki/Tropical_Forest_Forever_Facility',
+  },
+  tfffDutch2026: {
+    title: 'With new $500m Dutch contribution, TFFF pledges rise to $7.8 billion',
+    publisher: 'Plans for the Planet (F. Finkbeiner, P. Das)',
+    year: '2026',
+    url: 'https://plansfortheplanet.substack.com/p/with-new-500m-dutch-contribution',
+  },
+  tfffWatch: {
+    title: 'TFFF Watch — news and investment tracker',
+    publisher: 'TFFF Watch',
+    url: 'https://tfffwatch.org/',
+  },
+  milanovic2017: {
+    title: 'The illusion of “degrowth” in a poor and unequal world (2017 essay, republished 2025)',
+    publisher: 'Branko Milanovic — Stone Center on Socio-Economic Inequality, CUNY',
+    year: '2017',
+    url: 'https://stonecenter.gc.cuny.edu/the-illusion-of-degrowth-in-a-poor-and-unequal-world/',
+  },
+  raworthImf2024: {
+    title: 'A New Compass for Economics (Finance & Development, March 2024)',
+    publisher: 'Kate Raworth — International Monetary Fund',
+    year: '2024',
+    url: 'https://www.imf.org/en/Publications/fandd/issues/2024/03/Point-of-view-a-new-compass-for-economics-Kate-Raworth',
+  },
+  jacobin2021: {
+    title: 'Doughnut Economics Has a Hole at Its Core',
+    publisher: 'Jacobin',
+    year: '2021',
+    url: 'https://jacobin.com/2021/09/doughnut-economics-raworth-amsterdam-capitalism-socialism',
+  },
+  turnerWills2022: {
+    title: 'Downscaling doughnut economics for sustainability governance (Current Opinion in Environmental Sustainability 56)',
+    publisher: 'R. A. Turner, J. Wills — University of Exeter',
+    year: '2022',
+    url: 'https://doi.org/10.1016/j.cosust.2022.101180',
+  },
+  montreal1987: {
+    title: 'The Montreal Protocol on Substances that Deplete the Ozone Layer',
+    publisher: 'UN Environment Programme, Ozone Secretariat',
+    year: '1987',
+    url: 'https://ozone.unep.org/treaties/montreal-protocol',
+  },
   critiqueGrowth: {
     title: 'The Limits to Growth Agnosticism: A Critical Analysis of Doughnut Economics in Theory and in Practice',
     publisher: 'R. P. Paluch-Edwards (thesis, indexed by FAO AGRIS)',
@@ -270,8 +341,9 @@ const RAW_SOURCES = {
   },
   korzybskiManhood: {
     title: 'Manhood of Humanity: The Science and Art of Human Engineering',
-    publisher: 'Alfred Korzybski — E. P. Dutton',
+    publisher: 'Alfred Korzybski — E. P. Dutton (Project Gutenberg eBook #25457)',
     year: '1921',
+    url: 'https://www.gutenberg.org/ebooks/25457',
   },
   frankfurt1987: {
     title: 'Equality as a Moral Ideal (Ethics, vol. 98, no. 1)',

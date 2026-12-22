@@ -12,7 +12,10 @@
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json",
     "build:embed": "tsc -p tsconfig.json && VITE_ROUTER=memory vite build",
-    "og": "node scripts/og-images.mjs"
+    "og": "node scripts/og-images.mjs",
+    "check:words": "node scripts/check-words.mjs",
+    "check:budgets": "node scripts/budgets.mjs",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.2",
@@ -22,19 +25,22 @@
     "@fontsource/noto-sans-devanagari": "^5.3.2",
     "@fontsource/source-serif-4": "^5.3.2",
     "@radix-ui/react-tabs": "^1.2.4",
+    "@react-three/fiber": "^9.8.2",
     "d3-geo": "^3.1.2",
     "d3-shape": "^3.2.1",
     "gsap": "^3.15.1",
-    "lottie-web": "^5.13.0",
     "lucide-react": "^1.91.0",
     "motion": "^15.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.7",
+    "three": "^0.188.0",
     "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "world-atlas": "^2.0.2",
+    "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
@@ -46,9 +52,11 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
     "@types/topojson-client": "^3.1.5",
     "@types/topojson-specification": "^1.0.5",
     "@vitejs/plugin-react": "^6.3.1",
+    "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
     "playwright-core": "^1.66.0",
     "tailwindcss": "^4.3.5",

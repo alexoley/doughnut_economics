@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import { extraEn } from './extra/en';
 
 const en: Content = {
   meta: {
@@ -14,6 +15,8 @@ const en: Content = {
     what: 'What is the Doughnut',
     why: 'Why it matters',
     forYou: 'What’s in it for me',
+    sandbox: 'Sandbox',
+    count: 'How to count',
     proof: 'Already happening',
     skeptic: 'For skeptics',
     act: 'Take part',
@@ -28,6 +31,8 @@ const en: Content = {
     what: 'What is the Doughnut',
     why: 'Why it matters',
     forYou: 'What it means for you',
+    sandbox: 'Sandbox: hold the balance',
+    count: 'What things are made of',
     proof: 'It is already happening',
     skeptic: 'Honest objections from skeptics',
     act: 'What anyone can do',
@@ -38,13 +43,15 @@ const en: Content = {
     what: 'Kate Raworth’s interactive Doughnut: 12 social needs, 9 planetary boundaries and the safe space between them.',
     why: 'What happens in the hole and above the ceiling: 2025 research data and a game for children.',
     forYou: 'What Doughnut Economics offers seven audiences — from children to older people, from the poor to the wealthy.',
+    sandbox: 'A game model: pull eight policy levers, see who gains and who pays, and try to bring a country or a city into the Doughnut.',
+    count: 'Take apart a T-shirt, a phone or a loaf of bread with Leontief’s input–output method — in plain words or with the real formula.',
     proof: 'Amsterdam, Copenhagen, Glasgow, Lviv, the UN Beyond GDP report and the TFFF forest fund.',
     skeptic: 'Eight strong objections to Doughnut Economics, our answers and what remains disputed.',
     act: 'Buckminster Fuller’s trim tab idea and actions for every age.',
     about: 'Method, all sources, licence and an honest list of weak spots.',
   },
   ui: {
-    settings: 'Accessibility settings',
+    settings: 'Comfort',
     theme: 'Theme',
     themeLight: 'Light',
     themeDark: 'Dark',
@@ -73,6 +80,28 @@ const en: Content = {
     listView: 'As a list',
     chartView: 'As a diagram',
     footnote: 'Source',
+  },
+  extra: extraEn,
+  extraLang: 'en',
+  chrome: {
+    pause: 'Pause motion',
+    play: 'Resume motion',
+    graphics: 'Graphics',
+    graphicsOptions: { auto: 'Auto', light: 'Light (2D)', standard: 'Standard', max: 'Maximum' },
+    graphicsHint: 'Auto picks a level for your device and lowers it if the picture stutters. Light is a flat 2D version of the same world.',
+    graphicsActive: 'Now showing: {level}',
+    graphicsFallback: '3D is not available on this device, so the 2D version is shown.',
+    motion: 'Motion',
+    motionOptions: { system: 'Follow device setting', reduce: 'Less motion' },
+    textSize: 'Text size',
+    textSizeOptions: { m: 'Standard', l: 'Large', xl: 'Extra large' },
+    sound: 'Sound',
+    soundHint: 'Off by default. Everything you hear is also shown as text.',
+    volume: 'Volume',
+    translationNote: 'This section is not yet translated. The English text is shown below.',
+    pauseReading: 'Pause reading',
+    resumeReading: 'Continue reading',
+    noVoice: 'This device has no voice for this language, so the page can’t be read aloud here. You can add a voice in your system’s speech settings.',
   },
   doughnut: {
     title: 'Kate Raworth’s Doughnut',
@@ -132,17 +161,17 @@ const en: Content = {
         lack: 'Decisions are made without you, but you live with the consequences.',
         have: 'You are heard: you can take part, argue and propose.',
       },
-      socialEquity: {
-        name: 'Social equity',
-        short: 'The gap between rich and poor doesn’t tear society apart.',
-        lack: 'A huge gap wears away trust between people.',
-        have: 'More trust and less tension between neighbours.',
+      socialCohesion: {
+        name: 'Social cohesion',
+        short: 'Someone to count on, and an income gap that does not tear society apart.',
+        lack: 'No one to turn to in hard times; a huge gap between rich and poor wears away trust.',
+        have: 'Help from others when you need it, and more trust between neighbours.',
       },
-      genderEquality: {
-        name: 'Gender equality',
-        short: 'Equal opportunities and pay for women and men.',
-        lack: 'Talent goes unused and caring for others falls on some people only.',
-        have: 'Everyone chooses work by ability, not by gender.',
+      equality: {
+        name: 'Equality',
+        short: 'Equal chances whatever your gender or origin.',
+        lack: 'Talent goes unused when gender or origin decides who gets a chance.',
+        have: 'People choose study and work by ability, not by gender or origin.',
       },
       housing: {
         name: 'Housing',
@@ -150,11 +179,11 @@ const en: Content = {
         lack: 'Rent swallows income; moving house disrupts school and work.',
         have: 'A home you are not afraid of being evicted from.',
       },
-      networks: {
-        name: 'Networks',
-        short: 'Community, support, access to information and the internet.',
-        lack: 'Loneliness and isolation: no one to turn to, services out of reach.',
-        have: 'Someone to turn to, and access to knowledge and services.',
+      connectivity: {
+        name: 'Connectivity',
+        short: 'Public transport and internet access.',
+        lack: 'Without transport or internet, jobs, schools and doctors are out of reach.',
+        have: 'You can reach work, school and services — by bus, on foot or online.',
       },
       energy: {
         name: 'Energy',
@@ -163,7 +192,7 @@ const en: Content = {
         have: 'Light, warmth and a clean kitchen.',
       },
       water: {
-        name: 'Water',
+        name: 'Water and sanitation',
         short: 'Clean drinking water and sanitation.',
         lack: 'Disease from dirty water, hours spent fetching it.',
         have: 'Tap water that is safe to drink.',
@@ -259,13 +288,10 @@ const en: Content = {
           title: 'The goal is the dough',
           text: 'A safe and just space: enough for everyone, not too much for the planet. The Doughnut isn’t against growth — it asks growth of what, and for whom.',
         },
-        {
-          title: 'People are already trying it',
-          text: 'Amsterdam since 2020, Copenhagen, Glasgow, Lviv and dozens more places. The UN proposes 31 indicators to go alongside GDP.',
-        },
       ],
       finish: 'Read more',
       close: 'Close',
+      skip: 'Skip',
       pause: 'Pause',
       play: 'Resume',
       prev: 'Back',
@@ -281,6 +307,8 @@ const en: Content = {
       what: 'Two rings and 21 dimensions — a diagram you can explore.',
       why: 'What happens in the hole and above the ceiling. With a game for children.',
       forYou: 'Benefits for seven audiences, from children to older people.',
+      sandbox: 'A game: hold the balance between needs and the planet.',
+      count: 'What a T-shirt, a phone and a loaf are made of.',
       proof: 'Cities, the UN and a forest fund — what is already happening.',
       skeptic: 'Eight strong objections and honest answers.',
       act: 'Small actions that turn the course.',
@@ -353,40 +381,6 @@ const en: Content = {
         inDoughnut: 'The Doughnut is a step in humanity growing up: using accumulated knowledge to live within the planet’s means.',
       },
     ],
-    io: {
-      title: 'How do you count it?',
-      lead: 'Behind every object is a chain: raw materials, energy, transport, emissions. Input–output analysis counts the whole chain. Below are two levels: one for conversation, one for policy.',
-      levelsLabel: 'Level of explanation',
-      levelSimple: 'Diagram',
-      levelPolicy: 'Model',
-      chainTitle: 'What things are made of',
-      chain: [
-        { title: 'What it’s made of', text: 'A loaf of bread: grain, water, electricity for the bakery, fuel for the lorry.' },
-        { title: 'How many resources', text: 'Each of those industries buys things too: the farm needs fertiliser and machinery, the power station needs fuel.' },
-        { title: 'How many emissions', text: 'Emissions, water and land add up along the whole chain. That is the loaf’s “footprint”.' },
-        { title: 'What can change', text: 'Clean energy, less waste, shorter supply chains — and the same bread costs the planet less.' },
-      ],
-      chainExample: 'Simplified: real chains are longer and run through many countries.',
-      model: {
-        intro: 'A teaching economy with three industries. The numbers are made up for illustration, but the formula is real — the same one used in large models.',
-        sectors: ['Farms', 'Energy', 'Factories'],
-        demandTitle: 'What people need (final demand)',
-        demandLabels: ['Food', 'Household energy', 'Goods'],
-        cleanShare: 'Share of clean energy',
-        matrixTitle: 'Technical coefficient matrix A',
-        matrixCaption: 'How much each industry (column) buys from the others (rows) per unit of its own output.',
-        outputTitle: 'How much each industry must produce',
-        intermediate: 'Inputs industries supply to each other',
-        emissionsTitle: 'Emissions of the whole economy',
-        emissionsUnit: 'units',
-        resultSentence:
-          'For people to get what you chose, the economy has to produce {total} units of output — {extra}% more than the demand itself. The difference is what industries use up supplying each other.',
-        howToRead:
-          'Leontief’s formula: x = (I − A)⁻¹ · y. Here y is final demand, A is the input matrix and x is total output. Emissions = each industry’s emission intensity × its output.',
-        realWorld:
-          'Real models (EXIOBASE, Eora) cover hundreds of industries and almost every country. Their results differ noticeably from one another — more on that in the objections section.',
-      },
-    },
   },
   why: {
     title: 'Why it matters',
@@ -398,9 +392,6 @@ const en: Content = {
     ],
     holeTitle: 'The hole in the middle',
     holeLead: 'Choose a need and compare what happens when it is missing with what changes when it is there.',
-    holePrompt: 'Choose one of the 12 needs',
-    lackLabel: 'When it’s missing',
-    haveLabel: 'When it’s there',
     holeStat:
       'Across 22 social indicators, the median share of people worldwide who lack something basic is about 35% — roughly 3 billion people (2022 data).',
     ceilingTitle: 'The planet’s ceiling',
@@ -419,8 +410,6 @@ const en: Content = {
       msgOver: 'Smoke, heat, the forest disappears, the fish swim away. We broke through the ceiling.',
       sceneLabel: 'A village by a river. {state}',
     },
-    kidsTitle: 'What happens if we break through the ceiling',
-    kidsLead: 'The planet’s nine limits, explained for children.',
     dataTitle: 'What the data says',
     dataLead: 'Figures from peer-reviewed research. Each has a label showing how reliable it is, plus a link.',
     stats: {
@@ -559,7 +548,7 @@ const en: Content = {
         intro: 'Korzybski called humans a “time-binding” species: we pass knowledge across generations. The Doughnut protects what you built and needs what you know.',
         benefits: [
           { title: 'Dignity', text: 'An adequate pension and affordable healthcare are part of the social foundation, not charity.' },
-          { title: 'Care close by', text: 'Networks and community are one of the 12 dimensions: loneliness counts as a shared problem, not a private matter.' },
+          { title: 'Care close by', text: 'Social cohesion is one of the 12 dimensions: having someone to count on is measured as a shared concern, not a private matter.' },
           { title: 'A city for all ages', text: 'Benches, shade, transport and safe crossings matter most of all to older people.' },
           { title: 'Experience put to use', text: 'You remember how to mend, save and share. An economy of repair and thrift needs exactly that.' },
         ],
@@ -587,9 +576,6 @@ const en: Content = {
       'Why not “60+ cities”? The figure is often repeated, but we couldn’t find its original source. We show what is confirmed: 50 governments in a peer-reviewed overview and more than 100 in conversation with DEAL.',
     mapTitle: 'Map of examples',
     mapLead: 'Cities and regions from DEAL’s overview and other sources. These are examples, not a complete register.',
-    mapLabel: 'World map marking places that work with the Doughnut: {n}.',
-    mapWorld: 'World',
-    mapEurope: 'Europe',
     mapListLabel: 'Cities and regions',
     mapPrompt: 'Choose a city in the list or on the map.',
     roles: {
@@ -617,6 +603,7 @@ const en: Content = {
       mexicoCity: 'Mexico City',
       ipoh: 'Ipoh (Malaysia)',
       thimphu: 'Thimphu (Bhutan)',
+      maniyur: 'Maniyur (India)',
       yerevan: 'Yerevan',
     },
     cityNotes: {
@@ -637,6 +624,7 @@ const en: Content = {
       mexicoCity: 'An example of data-based diagnosis and monitoring.',
       ipoh: 'An example from Malaysia: the Doughnut as a city’s strategic compass.',
       thimphu: 'Bhutan’s capital uses the Doughnut to envision sectors and projects.',
+      maniyur: 'In 2026 this village council in Kerala built its budget for 2026–27 around the Doughnut.',
       yerevan: 'With UNDP, DEAL and Circle Economy, the first city in the CIS to bring the Doughnut down to city scale (2022).',
     },
     timelineTitle: 'How the idea reached policy',
@@ -692,181 +680,11 @@ const en: Content = {
   },
   skeptic: {
     title: 'Honest objections from skeptics',
-    lead: 'The eight strongest objections to Doughnut Economics — and our answers. We don’t hide what remains disputed.',
     summary: [
       'This page gathers strong arguments against the Doughnut.',
       'Each has a short answer, details and what remains disputed.',
       'At the bottom you can write down your own objection.',
     ],
-    intro: [
-      'An idea that is afraid of criticism doesn’t deserve trust. So each objection is put the way a real critic would put it, not as a straw man.',
-      'Every card has a short answer, details, sources and a separate “what remains disputed” section.',
-    ],
-    labels: {
-      objection: 'Objection',
-      shortAnswer: 'Short answer',
-      fullAnswer: 'In detail',
-      contested: 'What remains disputed',
-      expand: 'Show the answer',
-      collapse: 'Hide the answer',
-      counter: '{n} of {total}',
-      index: 'All objections',
-    },
-    items: [
-      {
-        id: 'utopia',
-        objection:
-          'It’s a utopia. No society will voluntarily give up growth: jobs, pensions and budgets depend on it. This pretty diagram will fall apart at the first election.',
-        shortAnswer:
-          'The Doughnut doesn’t ban growth. It asks: growth of what, for whom and within which limits. Poor countries need growth, and that is stated openly.',
-        answer: [
-          'Raworth calls her position “growth agnostic”: the goal is human thriving within planetary limits, and GDP growth is a means that is necessary in some places and not in others.',
-          'This is no longer only theory. A 2025 peer-reviewed overview describes 50 local governments working with the Doughnut, and DEAL has talked with more than 100 over four years. Amsterdam, Brussels, Copenhagen and Glasgow use it in real decisions.',
-          'Low-income countries need growth to climb out of the hole. The point is for rich countries, which push hardest through the ceiling, to look for well-being beyond volume alone.',
-        ],
-        contested: [
-          'How to sustain pensions, budgets and employment with weak growth is unresolved. Some critics find “growth agnosticism” too soft, others too risky.',
-          'City examples are mostly strategies and reports. Measurable before-and-after results are still scarce.',
-        ],
-        sources: ['raworthBook', 'dealOverview2025', 'critiqueGrowth', 'critiqueSouth'],
-      },
-      {
-        id: 'western',
-        objection:
-          'The Doughnut was invented in Oxford and applied in Amsterdam and Copenhagen. It’s another Western framework that will be imposed on the rest of the world — with its own priorities, its own data and its own view of nature.',
-        shortAnswer:
-          'The risk is real, and researchers themselves discuss it. The Doughnut works through local adaptation rather than one template, but it is still far from fully reflecting non-Western perspectives.',
-        answer: [
-          'The social foundation comes from the UN Sustainable Development Goals, agreed by all countries, not from a single school of thought.',
-          'The “city portrait” method expects each place to define for itself what thriving means: Glasgow wrote 44 definitions of its own; Grenoble built its own project assessment tool.',
-          'There are examples beyond Western Europe: Ipoh (Malaysia), Thimphu (Bhutan), Mexico City, Yerevan, Lviv.',
-        ],
-        contested: [
-          'A 2026 study (Chatterton and co-authors) notes that decolonial ideas are still little used in existing Doughnut portraits.',
-          'Authors from the Global South suggest seeing the Doughnut as a two-stage process: fair growth first, then stabilisation. That shifts the emphasis of the whole framework.',
-          'The Doughnut describes a space for humanity. Some ecologists argue nature should be valued for itself, not as a condition of human well-being.',
-        ],
-        sources: ['critiqueDecolonial', 'critiqueSouth', 'glasgow', 'dealOverview2025'],
-      },
-      {
-        id: 'data',
-        objection:
-          'Planetary boundaries are contested science. Some ecologists call the biodiversity boundary “implausible”. How can you build policy on numbers that scientists themselves can’t agree on?',
-        shortAnswer:
-          'The disputes are real. The Doughnut is a framework with ranges of uncertainty, not a precise instrument. The UN Beyond GDP report is also explicit about where data is lacking.',
-        answer: [
-          'The authors of the planetary boundaries have publicly answered critics and revised the boundaries — in 2009, 2015 and 2023, then in annual “planetary health checks”. Methods change, and that is how science normally works.',
-          'A boundary is not a cliff edge but the start of a risk zone. Like a speed limit sign: it doesn’t mean the car crashes at 61 km/h, but the risk rises beyond it.',
-          'The UN Beyond GDP report proposes 31 indicators, about half already used under the Sustainable Development Goals, and separately calls for stronger indicators where data is scarce.',
-        ],
-        contested: [
-          'Montoya, Donohue and Pimm (2018) argue that a “safe operating space for biodiversity” is a vague notion that could harm conservation. The debate isn’t settled.',
-          'Assessments differ: one study counts 6 of 9 boundaries crossed (data to 2022), another 7 of 9 (2025).',
-          'Scaling global boundaries down to a city or a country requires assumptions that are themselves debated.',
-        ],
-        sources: ['critiquePbBiodiversity', 'pbResponse', 'biermannKim2020', 'phc2025', 'hlegUnctadNews'],
-      },
-      {
-        id: 'greenwash',
-        objection:
-          'It’s “green growth” rebranded. A city draws a doughnut in a slide deck and then expands its airport. Pretty diagrams suit people who don’t want to change anything.',
-        shortAnswer:
-          'The risk of “doughnut-washing” is real. That is why what counts is not diagrams but verifiable change: in budgets, procurement, taxes and regular public reporting.',
-        answer: [
-          'Signs of genuine use: decisions change the budget (in Copenhagen the report feeds proposals into budget negotiations), projects are assessed against both rings (Grenoble), and there is regular reporting with data, not a one-off presentation.',
-          'Copenhagen’s 2025 report identified 37 areas needing solutions, 18 of them linked to planetary boundaries — and it was published openly.',
-          'A useful question for any “doughnut city”: which decision did you make differently than you would have without the Doughnut?',
-        ],
-        contested: [
-          'There is still almost no independent audit of Doughnut policies; most assessments are done by the cities or their partners.',
-          'Copenhagen’s pilot covered 2023–2025. Whether it continues, and how much it shaped decisions, is an open question.',
-          'Critics (for example, a 2025 study of Cornwall’s experience) argue that without challenging the current economic system, the Doughnut risks becoming a convenient label.',
-        ],
-        sources: ['copenhagenMinutes2025', 'copenhagen2025', 'grenoble', 'critiqueGrowth'],
-      },
-      {
-        id: 'rich',
-        objection:
-          'The rich won’t agree to pay. Capital will move wherever taxes are lower, and the middle class will end up paying for the transition.',
-        shortAnswer:
-          'This is the central political question, and the Doughnut doesn’t make it go away. It makes visible who pushes hardest through the ceiling and admits openly that the transition will have losers.',
-        answer: [
-          'According to Fanning and Raworth (2025), the richest 20% of countries, home to 15% of people, account for more than 40% of ecological overshoot. The poorest 40% of countries (42% of people) bear more than 60% of global shortfall.',
-          'The Doughnut is a framework, not a tax code. The tools under discussion vary: carbon charges with money returned to people, taxes on very large fortunes, ending fossil fuel subsidies. Each has supporters and opponents.',
-          'Sequencing and protecting the vulnerable matter: if the transition hits prices, those in the hole must be protected first.',
-        ],
-        contested: [
-          'There will be losers: companies and owners of fossil-fuel-linked assets, energy-intensive industries, the most resource-hungry habits. How, and to whom, losses should be compensated is an open dispute.',
-          'Capital flight and tax competition are real limits for any single country or city.',
-          'Whether there is a political majority for such measures is a question the Doughnut does not answer.',
-        ],
-        sources: ['fanningRaworth2025', 'eciOxford2025', 'critiqueGrowth'],
-      },
-      {
-        id: 'authoritarian',
-        objection:
-          'It doesn’t work under authoritarian regimes or in war zones. The Doughnut needs a world order and a consensus that don’t exist.',
-        shortAnswer:
-          'The Doughnut doesn’t need a world government; it works from below — through cities, regions, coalitions and individual countries. But where there is no political voice, part of the foundation is out of reach by definition.',
-        answer: [
-          'Most examples are local: the 2025 overview is about cities and regions.',
-          'The Doughnut is used in difficult conditions too: in Lviv the approach informed an analysis of the Northern District in the “Bureau of Recovery Plans” project; Yerevan worked with it after the pandemic, amid a frozen conflict.',
-          'International tools are built by coalitions: more than 50 countries endorsed the TFFF launch declaration without any global treaty.',
-        ],
-        contested: [
-          'Peace, justice and political voice are part of the social foundation. An authoritarian system can’t provide them, and no technical framework can fix that.',
-          'Global boundaries need global coordination. Action by cities and coalitions may fall short in scale.',
-          'Carnegie Europe (2022) asks whether cities can change the economy at all when the main levers — taxes, trade, energy — sit with national governments.',
-        ],
-        sources: ['dealOverview2025', 'lviv', 'yerevan', 'tfffLaunch', 'carnegie2022'],
-      },
-      {
-        id: 'complex',
-        objection:
-          'Input–output analysis is too complicated. Ordinary people won’t understand a Leontief matrix — so decisions will again be made by experts behind closed doors.',
-        shortAnswer:
-          'For conversation, a simplified diagram; for policy, full models. This site shows both levels, and you can move the sliders of a small model yourself.',
-        answer: [
-          'The core of the method fits in one sentence: making one thing requires others — and so on down the chain. Leontief’s method (Nobel Prize, 1973) counts the whole chain.',
-          'Real calculations use multi-regional tables (EXIOBASE, Eora): thousands of industry–country pairs and the trade between them. That is specialist work, but the results can be shown clearly.',
-          'The “What is the Doughnut” page has both levels: a “what things are made of” diagram and a three-industry teaching model with the real formula.',
-        ],
-        contested: [
-          'Different databases give noticeably different carbon footprints for the same region — the result depends on the choice of model.',
-          'Input–output tables are published several years late and are poor at capturing new technologies.',
-          'Simplification always loses something. What matters is that open data and methods stand behind the clear picture.',
-        ],
-        sources: ['leontiefNobel', 'eeioa', 'exiobase', 'mrioDifferences'],
-      },
-      {
-        id: 'noCountry',
-        objection:
-          'No country is inside the Doughnut today. If even the most prosperous countries can’t manage it, the goal is unreachable. Why use it as a guide?',
-        shortAnswer:
-          'True: a 2018 study found that none of nearly 150 countries meets basic needs at a sustainable level of resource use. But that is an argument for measuring, not against the goal.',
-        answer: [
-          'The same study found that physical needs — nutrition, sanitation, electricity, ending extreme poverty — could likely be met for everyone without crossing planetary boundaries.',
-          'A compass doesn’t have to show that you have arrived. It shows the direction: Copenhagen, Amsterdam and others use the Doughnut as a mirror, not a medal.',
-          'Without measurement you can see neither progress nor backsliding — which is why the UN proposes the Beyond GDP dashboard alongside GDP.',
-        ],
-        contested: [
-          'The study’s authors write that a “good life for all” would require radical changes to provisioning systems. How fast, and at what cost, is the main dispute.',
-          'More qualitative goals, such as high life satisfaction, would — under current links between resources and well-being — require 2–6 times the sustainable level of resource use.',
-        ],
-        sources: ['oneill2018', 'goodLifeLeeds', 'hlegReport'],
-      },
-    ],
-    form: {
-      title: 'Your objection',
-      lead: 'Didn’t find yours? Put it into words. Strong objections make an idea more honest.',
-      label: 'Your objection',
-      placeholder: 'For example: “What about countries whose economies run on oil?”',
-      submit: 'Save objection',
-      privacy: 'There is no server: the text is saved only in this browser. We won’t receive it.',
-      thanks: 'Saved in this browser. Thank you for arguing honestly.',
-      empty: 'Write at least one sentence.',
-      saved: 'Objections saved in this browser: {n}',
-    },
   },
   act: {
     title: 'Anyone can be a trim tab',
@@ -881,13 +699,6 @@ const en: Content = {
       'A trim tab is a small flap on the edge of a ship’s rudder. Turning the huge rudder directly is hard. The trim tab turns with almost no effort, creating a flow of water that turns the rudder — and the rudder turns the whole ship.',
       'Buckminster Fuller said every person can act this way: find the point where a small effort changes the course. His gravestone reads “Call me Trimtab”.',
     ],
-    trimDemo: {
-      button: 'Turn the trim tab',
-      reset: 'Reset',
-      caption: 'Press it and watch a small movement turn the ship.',
-      steps: ['The trim tab turns', 'The water flow turns the big rudder', 'The rudder turns the ship'],
-      label: 'Diagram: a ship, its big rudder and the trim tab on the rudder’s edge',
-    },
     actionsTitle: 'What you can do',
     actionsLead: 'Choose who you are. Actions are matched to what you can manage — from a child’s to a manager’s.',
     actions: {
@@ -971,7 +782,7 @@ const en: Content = {
     },
     correctionsTitle: 'What we corrected compared with popular retellings',
     corrections: [
-      'The social foundation is Raworth’s 12 dimensions: food, health, education, income and work, peace and justice, political voice, social equity, gender equality, housing, networks, energy, water. Transport is not a separate dimension.',
+      'The social foundation follows the 2025 version of the Doughnut (Fanning & Raworth, Nature): food, health, education, income and work, water and sanitation, energy, connectivity, housing, equality, social cohesion, political voice, peace and justice. Older retellings use the 2017 list (with “gender equality”, “social equity” and “networks”); transport is part of connectivity, not a dimension of its own.',
       'The ecological ceiling is 9 planetary boundaries. Plastic belongs to “novel entities” (chemical pollution), not a boundary of its own.',
       'Number of cities: “60+” is often quoted, but we found no original source. Confirmed: 50 local governments in a 2025 peer-reviewed overview and more than 100 in conversation with DEAL.',
       'Beyond GDP: 31 indicators across three dimensions (current well-being; equity and inclusion; sustainability and resilience) resting on a shared foundation of peace, human rights and respect for the planet.',

@@ -1,5 +1,7 @@
 import { useSearchParams } from 'react-router';
 import { NextPageLink } from '../components/molecules/NextPageLink';
+import { FindSpot } from '../components/molecules/FindSpot';
+import { SkepticAsks } from '../components/molecules/SkepticAsks';
 import { PageHeader } from '../components/molecules/PageHeader';
 import { Container } from '../components/atoms/Container';
 import { AudienceSwitcher, isAudience } from '../components/organisms/AudienceSwitcher';
@@ -72,7 +74,7 @@ export default function ForYouPage() {
 
   return (
     <>
-      <PageHeader title={f.title} lead={f.lead} summary={f.summary} />
+      <PageHeader title={f.title} lead={f.lead} summary={f.summary} view="forYou" />
       <section aria-labelledby="audiences-title" className="py-12 sm:py-16">
         <Container>
           <h2 id="audiences-title" className="sr-only">
@@ -83,6 +85,8 @@ export default function ForYouPage() {
           </AudienceSwitcher>
         </Container>
       </section>
+      <FindSpot id="glasgow44" />
+      <SkepticAsks ids={['milanovic']} />
       <NextPageLink current="forYou" />
     </>
   );

@@ -1,13 +1,21 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { NextPageLink } from '../components/molecules/NextPageLink';
+import { FindSpot } from '../components/molecules/FindSpot';
+import { SkepticAsks } from '../components/molecules/SkepticAsks';
 import { PageHeader } from '../components/molecules/PageHeader';
 import { Section } from '../components/molecules/Section';
 import { SourcesToggle } from '../components/molecules/SourcesToggle';
-import { AudienceSwitcher } from '../components/organisms/AudienceSwitcher';
-import { TrimTabDemo } from '../components/organisms/TrimTabDemo';
+import { PassOn } from '../components/organisms/PassOn';
+import { TrimTabGame } from '../components/organisms/TrimTabGame';
 import type { AudienceId } from '../content/types';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useI18n } from '../i18n/I18nProvider';
+
+/**
+ * The audience tabs sit below the trim-tab game, so their code (Radix Tabs, ~11 KB gzip)
+ * loads after the first screen. The prerendered HTML already contains them.
+ */
+const AudienceSwitcher = lazy(() => import('../components/organisms/AudienceSwitcher').then((m) => ({ default: m.AudienceSwitcher })));
 
 export default function ActPage() {
   usePageMeta('act');
@@ -17,21 +25,22 @@ export default function ActPage() {
 
   return (
     <>
-      <PageHeader title={a.title} lead={a.lead} summary={a.summary} />
+      <PageHeader title={a.title} lead={a.lead} summary={a.summary} view="act" />
 
       <Section id="trim" title={a.trimTitle}>
-        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
           <div className="space-y-4 text-[1.08rem]">
             {a.trimText.map((p) => (
               <p key={p}>{p}</p>
             ))}
             <SourcesToggle ids={['fullerManual']} />
           </div>
-          <TrimTabDemo />
+          <TrimTabGame audience={audience} />
         </div>
       </Section>
 
       <Section id="actions" title={a.actionsTitle} lead={a.actionsLead} tone="panel">
+        <Suspense fallback={<div className="min-h-[24rem]" />}>
         <AudienceSwitcher value={audience} onChange={setAudience} label={a.actionsTitle}>
           {(id) => (
             <ul className={`grid gap-4 sm:grid-cols-2 ${id === 'child' ? 'kid-panel rounded-[2rem] p-6 text-[1.2rem]' : ''}`}>
@@ -43,6 +52,7 @@ export default function ActPage() {
             </ul>
           )}
         </AudienceSwitcher>
+        </Suspense>
       </Section>
 
       <Section id="time" title={a.timeTitle} tone="sand">
@@ -66,9 +76,12 @@ export default function ActPage() {
             ))}
           </ol>
         </div>
+        <PassOn />
       </Section>
 
 
+      <FindSpot id="gutenberg" />
+      <SkepticAsks ids={['power']} />
       <NextPageLink current="act" />
     </>
   );

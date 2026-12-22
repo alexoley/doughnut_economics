@@ -10,11 +10,22 @@ export function readStorage(key: string): string | null {
   }
 }
 
-export function writeStorage(key: string, value: string): void {
+/** Returns false when the browser refused (the value then lives only until the page is left). */
+export function writeStorage(key: string, value: string): boolean {
   try {
     window.localStorage.setItem(key, value);
+    return true;
   } catch {
     /* storage unavailable — preference simply won't persist */
+    return false;
+  }
+}
+
+export function removeStorage(key: string): void {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    /* storage unavailable — nothing was kept */
   }
 }
 
@@ -33,4 +44,9 @@ export const STORAGE_KEYS = {
   theme: 'doughnut.theme',
   simple: 'doughnut.simple',
   objections: 'doughnut.objections',
+  skepticPoll: 'doughnut.skepticPoll',
+  motion: 'doughnut.motion',
+  textSize: 'doughnut.textSize',
+  passOn: 'doughnut.passOn',
+  finds: 'doughnut.finds',
 } as const;

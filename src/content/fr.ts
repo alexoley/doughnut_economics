@@ -1,4 +1,5 @@
 import type { Content } from './types';
+import { extraEn } from './extra/en';
 
 const fr: Content = {
   meta: {
@@ -14,6 +15,8 @@ const fr: Content = {
     what: 'Qu’est-ce que le donut',
     why: 'Pourquoi c’est important',
     forYou: 'Et pour moi ?',
+    sandbox: 'Bac à sable',
+    count: 'Comment compter',
     proof: 'Déjà à l’œuvre',
     skeptic: 'Pour les sceptiques',
     act: 'Agir',
@@ -28,6 +31,8 @@ const fr: Content = {
     what: 'Qu’est-ce que le donut',
     why: 'Pourquoi c’est important',
     forYou: 'Ce que cela change pour vous',
+    sandbox: 'Bac à sable : garder l’équilibre',
+    count: 'De quoi sont faites les choses',
     proof: 'C’est déjà à l’œuvre',
     skeptic: 'Les objections honnêtes des sceptiques',
     act: 'Ce que chacun peut faire',
@@ -38,13 +43,15 @@ const fr: Content = {
     what: 'Le donut interactif de Kate Raworth : 12 besoins sociaux, 9 limites planétaires et l’espace sûr entre les deux.',
     why: 'Ce qui se passe dans le trou et au-dessus du plafond : données de recherches de 2025 et un jeu pour les enfants.',
     forYou: 'Ce que l’économie du donut apporte à sept publics, des enfants aux aînés, des plus pauvres aux plus aisés.',
+    sandbox: 'Un modèle de jeu : actionnez huit leviers politiques, voyez qui gagne et qui paie, et tentez d’amener un pays ou une ville dans le donut.',
+    count: 'Démontez un t-shirt, un téléphone ou une miche de pain avec la méthode entrées-sorties de Leontief, en mots clairs ou avec la vraie formule.',
     proof: 'Amsterdam, Copenhague, Glasgow, Lviv, le rapport Beyond GDP de l’ONU et le fonds forestier TFFF.',
     skeptic: 'Huit objections fortes à l’économie du donut, nos réponses et ce qui reste débattu.',
     act: 'L’idée du « trim tab » de Buckminster Fuller et des actions pour chaque âge.',
     about: 'Méthode, toutes les sources, licence et une liste honnête des points faibles.',
   },
   ui: {
-    settings: 'Réglages d’accessibilité',
+    settings: 'Confort',
     theme: 'Thème',
     themeLight: 'Clair',
     themeDark: 'Sombre',
@@ -73,6 +80,28 @@ const fr: Content = {
     listView: 'En liste',
     chartView: 'En schéma',
     footnote: 'Source',
+  },
+  extra: extraEn,
+  extraLang: 'en',
+  chrome: {
+    pause: 'Mettre le mouvement en pause',
+    play: 'Reprendre le mouvement',
+    graphics: 'Graphismes',
+    graphicsOptions: { auto: 'Auto', light: 'Léger (2D)', standard: 'Standard', max: 'Maximum' },
+    graphicsHint: 'Le mode auto choisit un niveau adapté à votre appareil et le baisse si l’image saccade. « Léger » est une version 2D plate du même monde.',
+    graphicsActive: 'Actuellement : {level}',
+    graphicsFallback: 'La 3D n’est pas disponible sur cet appareil : la version 2D est affichée.',
+    motion: 'Mouvement',
+    motionOptions: { system: 'Selon l’appareil', reduce: 'Moins de mouvement' },
+    textSize: 'Taille du texte',
+    textSizeOptions: { m: 'Normale', l: 'Grande', xl: 'Très grande' },
+    sound: 'Son',
+    soundHint: 'Coupé par défaut. Tout ce qui s’entend est aussi écrit.',
+    volume: 'Volume',
+    translationNote: 'Cette section n’est pas encore traduite. Le texte anglais est affiché ci-dessous.',
+    pauseReading: 'Mettre la lecture en pause',
+    resumeReading: 'Reprendre la lecture',
+    noVoice: 'Cet appareil n’a pas de voix pour cette langue, la page ne peut donc pas être lue à voix haute ici. Vous pouvez ajouter une voix dans les réglages de synthèse vocale de votre système.',
   },
   doughnut: {
     title: 'Le donut de Kate Raworth',
@@ -132,17 +161,17 @@ const fr: Content = {
         lack: 'On décide sans vous, mais c’est vous qui vivez avec les conséquences.',
         have: 'On vous écoute : vous pouvez participer, débattre, proposer.',
       },
-      socialEquity: {
-        name: 'Équité sociale',
-        short: 'L’écart entre riches et pauvres ne déchire pas la société.',
-        lack: 'Un écart énorme ronge la confiance entre les gens.',
-        have: 'Plus de confiance et moins de tensions entre voisins.',
+      socialCohesion: {
+        name: 'Cohésion sociale',
+        short: 'Quelqu’un sur qui compter, et un écart entre riches et pauvres qui ne déchire pas la société.',
+        lack: 'Personne vers qui se tourner dans les moments difficiles ; un écart énorme entre riches et pauvres use la confiance.',
+        have: 'De l’aide quand on en a besoin, et plus de confiance entre voisins.',
       },
-      genderEquality: {
-        name: 'Égalité femmes-hommes',
-        short: 'Les mêmes chances et le même salaire pour les femmes et les hommes.',
-        lack: 'Des talents gâchés, et le soin des autres qui repose sur quelques-uns.',
-        have: 'Chacun choisit son métier selon ses capacités, pas selon son genre.',
+      equality: {
+        name: 'Égalité',
+        short: 'Les mêmes chances, quels que soient le genre ou l’origine.',
+        lack: 'Des talents se perdent quand le genre ou l’origine décident qui a sa chance.',
+        have: 'On choisit ses études et son travail selon ses capacités, pas selon son genre ou son origine.',
       },
       housing: {
         name: 'Logement',
@@ -150,11 +179,11 @@ const fr: Content = {
         lack: 'Le loyer engloutit le revenu ; les déménagements perturbent l’école et le travail.',
         have: 'Un logement d’où l’on ne craint pas d’être expulsé.',
       },
-      networks: {
-        name: 'Réseaux',
-        short: 'Communauté, soutien, accès à l’information et à internet.',
-        lack: 'Solitude et isolement : personne vers qui se tourner, services hors de portée.',
-        have: 'Quelqu’un vers qui se tourner, et l’accès au savoir et aux services.',
+      connectivity: {
+        name: 'Connectivité',
+        short: 'Transports publics et accès à internet.',
+        lack: 'Sans transport ni internet, le travail, l’école et le médecin deviennent inaccessibles.',
+        have: 'On peut se rendre au travail, en cours et aux services : en bus, à pied ou en ligne.',
       },
       energy: {
         name: 'Énergie',
@@ -163,7 +192,7 @@ const fr: Content = {
         have: 'Lumière, chaleur et une cuisine saine.',
       },
       water: {
-        name: 'Eau',
+        name: 'Eau et assainissement',
         short: 'Eau potable et assainissement.',
         lack: 'Maladies dues à l’eau sale, des heures passées à aller la chercher.',
         have: 'Une eau du robinet que l’on peut boire.',
@@ -259,13 +288,10 @@ const fr: Content = {
           title: 'Le but, c’est la pâte',
           text: 'Un espace sûr et juste : assez pour tous, pas trop pour la planète. Le donut n’est pas contre la croissance : il demande croissance de quoi, et pour qui.',
         },
-        {
-          title: 'On l’essaie déjà',
-          text: 'Amsterdam depuis 2020, Copenhague, Glasgow, Lviv et des dizaines d’autres lieux. L’ONU propose 31 indicateurs pour accompagner le PIB.',
-        },
       ],
       finish: 'En savoir plus',
       close: 'Fermer',
+      skip: 'Passer',
       pause: 'Pause',
       play: 'Reprendre',
       prev: 'Retour',
@@ -281,6 +307,8 @@ const fr: Content = {
       what: 'Deux anneaux et 21 dimensions : un schéma à explorer.',
       why: 'Ce qui se passe dans le trou et au-dessus du plafond. Avec un jeu pour les enfants.',
       forYou: 'Des bénéfices pour sept publics, des enfants aux aînés.',
+      sandbox: 'Un jeu : garder l’équilibre entre besoins et planète.',
+      count: 'De quoi sont faits un t-shirt, un téléphone et un pain.',
       proof: 'Des villes, l’ONU et un fonds forestier : ce qui se passe déjà.',
       skeptic: 'Huit objections fortes et des réponses honnêtes.',
       act: 'De petites actions qui changent de cap.',
@@ -353,40 +381,6 @@ const fr: Content = {
         inDoughnut: 'Le donut est une étape vers la maturité de l’humanité : utiliser le savoir accumulé pour vivre selon les moyens de la planète.',
       },
     ],
-    io: {
-      title: 'Comment le calculer ?',
-      lead: 'Derrière chaque objet, il y a une chaîne : matières premières, énergie, transport, émissions. L’analyse entrées-sorties compte la chaîne entière. Voici deux niveaux : l’un pour la conversation, l’autre pour la politique.',
-      levelsLabel: 'Niveau d’explication',
-      levelSimple: 'Schéma',
-      levelPolicy: 'Modèle',
-      chainTitle: 'De quoi sont faites les choses',
-      chain: [
-        { title: 'De quoi c’est fait', text: 'Une miche de pain : des céréales, de l’eau, de l’électricité pour la boulangerie, du carburant pour le camion.' },
-        { title: 'Combien de ressources', text: 'Chacun de ces secteurs achète aussi : la ferme a besoin d’engrais et de machines, la centrale électrique de combustible.' },
-        { title: 'Combien d’émissions', text: 'Émissions, eau et terres s’additionnent tout au long de la chaîne. C’est l’« empreinte » de la miche.' },
-        { title: 'Ce qui peut changer', text: 'Énergie propre, moins de gaspillage, circuits plus courts : le même pain coûte moins à la planète.' },
-      ],
-      chainExample: 'Simplifié : les vraies chaînes sont plus longues et traversent de nombreux pays.',
-      model: {
-        intro: 'Une économie pédagogique à trois secteurs. Les chiffres sont inventés pour l’exemple, mais la formule est réelle : la même que dans les grands modèles.',
-        sectors: ['Fermes', 'Énergie', 'Usines'],
-        demandTitle: 'Ce dont les gens ont besoin (demande finale)',
-        demandLabels: ['Alimentation', 'Énergie des ménages', 'Biens'],
-        cleanShare: 'Part d’énergie propre',
-        matrixTitle: 'Matrice des coefficients techniques A',
-        matrixCaption: 'Ce que chaque secteur (colonne) achète aux autres (lignes) par unité de sa propre production.',
-        outputTitle: 'Ce que chaque secteur doit produire',
-        intermediate: 'Consommations que les secteurs se fournissent entre eux',
-        emissionsTitle: 'Émissions de toute l’économie',
-        emissionsUnit: 'unités',
-        resultSentence:
-          'Pour que les gens obtiennent ce que vous avez choisi, l’économie doit produire {total} unités, soit {extra} % de plus que la demande elle-même. La différence correspond à ce que les secteurs consomment pour s’approvisionner les uns les autres.',
-        howToRead:
-          'La formule de Leontief : x = (I − A)⁻¹ · y. Ici, y est la demande finale, A la matrice des consommations et x la production totale. Émissions = intensité d’émission de chaque secteur × sa production.',
-        realWorld:
-          'Les vrais modèles (EXIOBASE, Eora) couvrent des centaines de secteurs et presque tous les pays. Leurs résultats diffèrent sensiblement les uns des autres : nous y revenons dans la section des objections.',
-      },
-    },
   },
   why: {
     title: 'Pourquoi c’est important',
@@ -398,9 +392,6 @@ const fr: Content = {
     ],
     holeTitle: 'Le trou au milieu',
     holeLead: 'Choisissez un besoin et comparez ce qui arrive quand il manque avec ce qui change quand il est là.',
-    holePrompt: 'Choisissez l’un des 12 besoins',
-    lackLabel: 'Quand cela manque',
-    haveLabel: 'Quand c’est là',
     holeStat:
       'Sur 22 indicateurs sociaux, la part médiane de la population mondiale qui manque de l’essentiel est d’environ 35 %, soit près de 3 milliards de personnes (données 2022).',
     ceilingTitle: 'Le plafond de la planète',
@@ -419,8 +410,6 @@ const fr: Content = {
       msgOver: 'Fumée, chaleur, la forêt disparaît, les poissons s’en vont. Nous avons percé le plafond.',
       sceneLabel: 'Un village au bord d’une rivière. {state}',
     },
-    kidsTitle: 'Que se passe-t-il si on perce le plafond',
-    kidsLead: 'Les neuf limites de la planète, expliquées aux enfants.',
     dataTitle: 'Ce que disent les données',
     dataLead: 'Des chiffres issus de recherches évaluées par des pairs. Chacun porte une étiquette de fiabilité et un lien.',
     stats: {
@@ -559,7 +548,7 @@ const fr: Content = {
         intro: 'Korzybski disait que les humains sont une espèce qui « relie les temps » : nous transmettons le savoir entre générations. Le donut protège ce que vous avez construit et a besoin de ce que vous savez.',
         benefits: [
           { title: 'Dignité', text: 'Une retraite suffisante et des soins abordables font partie du plancher social, ce n’est pas de la charité.' },
-          { title: 'Le soin à proximité', text: 'Les réseaux et la communauté sont l’une des 12 dimensions : la solitude est un problème commun, pas une affaire privée.' },
+          { title: 'Le soin à proximité', text: 'La cohésion sociale est l’une des 12 dimensions : avoir quelqu’un sur qui compter se mesure comme une affaire commune, pas privée.' },
           { title: 'Une ville pour tous les âges', text: 'Bancs, ombre, transports et passages sûrs comptent avant tout pour les aînés.' },
           { title: 'L’expérience mise à profit', text: 'Vous savez raccommoder, économiser et partager. Une économie de la réparation et de la sobriété a besoin de cela.' },
         ],
@@ -587,9 +576,6 @@ const fr: Content = {
       'Pourquoi pas « plus de 60 villes » ? Ce chiffre est souvent repris, mais nous n’en avons pas trouvé la source. Nous montrons ce qui est confirmé : 50 gouvernements dans une revue évaluée par des pairs et plus de 100 en discussion avec DEAL.',
     mapTitle: 'Carte d’exemples',
     mapLead: 'Des villes et régions issues de la revue de DEAL et d’autres sources. Ce sont des exemples, pas un registre complet.',
-    mapLabel: 'Carte du monde montrant les lieux qui travaillent avec le donut : {n}.',
-    mapWorld: 'Monde',
-    mapEurope: 'Europe',
     mapListLabel: 'Villes et régions',
     mapPrompt: 'Choisissez une ville dans la liste ou sur la carte.',
     roles: {
@@ -617,6 +603,7 @@ const fr: Content = {
       mexicoCity: 'Mexico',
       ipoh: 'Ipoh (Malaisie)',
       thimphu: 'Thimphou (Bhoutan)',
+      maniyur: 'Maniyur (Inde)',
       yerevan: 'Erevan',
     },
     cityNotes: {
@@ -637,6 +624,7 @@ const fr: Content = {
       mexicoCity: 'Un exemple de diagnostic et de suivi fondés sur les données.',
       ipoh: 'Un exemple malaisien : le donut comme boussole stratégique d’une ville.',
       thimphu: 'La capitale du Bhoutan utilise le donut pour la vision de secteurs et de projets.',
+      maniyur: 'En 2026, ce conseil de village du Kerala a construit son budget 2026–27 autour du donut.',
       yerevan: 'Avec le PNUD, DEAL et Circle Economy, la première ville de la CEI à décliner le donut à l’échelle urbaine (2022).',
     },
     timelineTitle: 'Comment l’idée est arrivée en politique',
@@ -692,181 +680,11 @@ const fr: Content = {
   },
   skeptic: {
     title: 'Les objections honnêtes des sceptiques',
-    lead: 'Les huit objections les plus fortes à l’économie du donut, et nos réponses. Nous ne cachons pas ce qui reste débattu.',
     summary: [
       'Cette page rassemble des arguments forts contre le donut.',
       'Chacun a une réponse courte, des détails et ce qui reste débattu.',
       'En bas, vous pouvez écrire votre propre objection.',
     ],
-    intro: [
-      'Une idée qui craint la critique ne mérite pas la confiance. Chaque objection est donc formulée comme le ferait un vrai critique, pas comme un homme de paille.',
-      'Chaque fiche comporte une réponse courte, des détails, des sources et une partie distincte « ce qui reste débattu ».',
-    ],
-    labels: {
-      objection: 'Objection',
-      shortAnswer: 'Réponse courte',
-      fullAnswer: 'En détail',
-      contested: 'Ce qui reste débattu',
-      expand: 'Afficher la réponse',
-      collapse: 'Masquer la réponse',
-      counter: '{n} sur {total}',
-      index: 'Toutes les objections',
-    },
-    items: [
-      {
-        id: 'utopia',
-        objection:
-          'C’est une utopie. Aucune société ne renoncera volontairement à la croissance : l’emploi, les retraites et les budgets en dépendent. Ce joli schéma s’effondrera à la première élection.',
-        shortAnswer:
-          'Le donut n’interdit pas la croissance. Il demande : croissance de quoi, pour qui et dans quelles limites. Les pays pauvres ont besoin de croissance, et c’est dit ouvertement.',
-        answer: [
-          'Raworth qualifie sa position d’« agnostique à l’égard de la croissance » : l’objectif est l’épanouissement humain dans les limites planétaires, et la croissance du PIB est un moyen, nécessaire à certains endroits et pas à d’autres.',
-          'Ce n’est plus seulement théorique. Une revue évaluée par des pairs de 2025 décrit 50 gouvernements locaux qui travaillent avec le donut, et DEAL a échangé avec plus de 100 en quatre ans. Amsterdam, Bruxelles, Copenhague et Glasgow l’utilisent dans des décisions réelles.',
-          'Les pays à faible revenu ont besoin de croissance pour sortir du trou. L’enjeu est que les pays riches, qui poussent le plus contre le plafond, cherchent le bien-être au-delà du seul volume.',
-        ],
-        contested: [
-          'Comment financer retraites, budgets et emploi avec une croissance faible reste sans réponse. Certains critiques trouvent l’« agnosticisme » trop timide, d’autres trop risqué.',
-          'Les exemples urbains sont surtout des stratégies et des rapports. Les résultats mesurables « avant/après » restent rares.',
-        ],
-        sources: ['raworthBook', 'dealOverview2025', 'critiqueGrowth', 'critiqueSouth'],
-      },
-      {
-        id: 'western',
-        objection:
-          'Le donut a été inventé à Oxford et s’applique à Amsterdam et Copenhague. C’est un cadre occidental de plus qu’on imposera au reste du monde, avec ses priorités, ses données et sa vision de la nature.',
-        shortAnswer:
-          'Le risque est réel, et les chercheurs eux-mêmes en débattent. Le donut fonctionne par adaptation locale plutôt qu’avec un modèle unique, mais il est encore loin de refléter pleinement les points de vue non occidentaux.',
-        answer: [
-          'Le plancher social provient des Objectifs de développement durable de l’ONU, adoptés par tous les pays, et non d’une seule école de pensée.',
-          'La méthode du « portrait de ville » attend de chaque lieu qu’il définisse lui-même ce que prospérer signifie : Glasgow a rédigé 44 définitions propres ; Grenoble a conçu son propre outil d’évaluation des projets.',
-          'Il existe des exemples hors d’Europe de l’Ouest : Ipoh (Malaisie), Thimphou (Bhoutan), Mexico, Erevan, Lviv.',
-        ],
-        contested: [
-          'Une étude de 2026 (Chatterton et coauteurs) note que les idées décoloniales sont encore peu utilisées dans les portraits donut existants.',
-          'Des auteurs du Sud global proposent de voir le donut comme un processus en deux étapes : d’abord une croissance juste, puis une stabilisation. Cela déplace les accents de tout le cadre.',
-          'Le donut décrit un espace pour l’humanité. Certains écologues estiment que la nature doit être valorisée pour elle-même, et non comme condition du bien-être humain.',
-        ],
-        sources: ['critiqueDecolonial', 'critiqueSouth', 'glasgow', 'dealOverview2025'],
-      },
-      {
-        id: 'data',
-        objection:
-          'Les limites planétaires sont une science contestée. Certains écologues jugent la limite de biodiversité « invraisemblable ». Comment fonder une politique sur des chiffres sur lesquels les scientifiques eux-mêmes ne s’accordent pas ?',
-        shortAnswer:
-          'Les débats sont réels. Le donut est un cadre avec des marges d’incertitude, pas un instrument de précision. Le rapport Beyond GDP de l’ONU dit lui aussi clairement où les données manquent.',
-        answer: [
-          'Les auteurs des limites planétaires ont répondu publiquement à leurs critiques et révisé les limites : en 2009, 2015 et 2023, puis lors de « bilans de santé planétaire » annuels. Les méthodes évoluent, c’est ainsi que fonctionne la science.',
-          'Une limite n’est pas une falaise, mais le début d’une zone de risque. Comme un panneau de limitation de vitesse : la voiture ne s’écrase pas à 61 km/h, mais le risque augmente au-delà.',
-          'Le rapport Beyond GDP de l’ONU propose 31 indicateurs, dont environ la moitié déjà utilisés pour les Objectifs de développement durable, et appelle à renforcer les indicateurs là où les données sont rares.',
-        ],
-        contested: [
-          'Montoya, Donohue et Pimm (2018) soutiennent qu’un « espace de fonctionnement sûr pour la biodiversité » est une notion floue qui pourrait nuire à la conservation. Le débat n’est pas clos.',
-          'Les évaluations divergent : une étude compte 6 limites franchies sur 9 (données jusqu’en 2022), une autre 7 sur 9 (2025).',
-          'Transposer les limites mondiales à l’échelle d’une ville ou d’un pays suppose des hypothèses elles-mêmes débattues.',
-        ],
-        sources: ['critiquePbBiodiversity', 'pbResponse', 'biermannKim2020', 'phc2025', 'hlegUnctadNews'],
-      },
-      {
-        id: 'greenwash',
-        objection:
-          'C’est la « croissance verte » rebaptisée. Une ville dessine un donut dans une présentation, puis agrandit son aéroport. Les jolis schémas arrangent ceux qui ne veulent rien changer.',
-        shortAnswer:
-          'Le risque de « donut-washing » est réel. C’est pourquoi ce qui compte, ce ne sont pas les schémas, mais des changements vérifiables : budgets, achats publics, impôts et rapports publics réguliers.',
-        answer: [
-          'Signes d’un usage réel : les décisions modifient le budget (à Copenhague, le rapport alimente des propositions pour les négociations budgétaires), les projets sont évalués au regard des deux anneaux (Grenoble), et il existe des rapports réguliers chiffrés, pas une présentation ponctuelle.',
-          'Le rapport 2025 de Copenhague a identifié 37 domaines nécessitant des solutions, dont 18 liés aux limites planétaires, et il a été publié ouvertement.',
-          'Une question utile pour toute « ville donut » : quelle décision avez-vous prise autrement que vous l’auriez fait sans le donut ?',
-        ],
-        contested: [
-          'Il n’existe encore presque aucun audit indépendant des politiques donut ; la plupart des évaluations sont faites par les villes elles-mêmes ou leurs partenaires.',
-          'Le pilote de Copenhague couvrait 2023–2025. S’il se poursuit, et dans quelle mesure il a influencé les décisions, reste une question ouverte.',
-          'Des critiques (par exemple une étude de 2025 sur l’expérience des Cornouailles) estiment que, sans remettre en cause le système économique actuel, le donut risque de devenir une étiquette commode.',
-        ],
-        sources: ['copenhagenMinutes2025', 'copenhagen2025', 'grenoble', 'critiqueGrowth'],
-      },
-      {
-        id: 'rich',
-        objection:
-          'Les riches n’accepteront pas de payer. Le capital partira là où les impôts sont plus bas, et c’est la classe moyenne qui paiera la transition.',
-        shortAnswer:
-          'C’est la question politique centrale, et le donut ne la fait pas disparaître. Il rend visible qui pousse le plus contre le plafond et admet ouvertement que la transition fera des perdants.',
-        answer: [
-          'Selon Fanning et Raworth (2025), les 20 % de pays les plus riches, où vivent 15 % de la population, sont responsables de plus de 40 % du dépassement écologique. Les 40 % de pays les plus pauvres (42 % de la population) supportent plus de 60 % du manque mondial.',
-          'Le donut est un cadre, pas un code fiscal. Les outils en discussion varient : taxes carbone avec redistribution de l’argent aux gens, impôts sur les très grandes fortunes, fin des subventions aux énergies fossiles. Chacun a ses partisans et ses opposants.',
-          'L’ordre des mesures et la protection des plus vulnérables comptent : si la transition fait monter les prix, il faut d’abord protéger ceux qui sont dans le trou.',
-        ],
-        contested: [
-          'Il y aura des perdants : les entreprises et les détenteurs d’actifs liés aux énergies fossiles, les industries énergivores, les habitudes les plus gourmandes en ressources. Comment et qui indemniser reste un débat ouvert.',
-          'La fuite des capitaux et la concurrence fiscale sont des limites réelles pour n’importe quel pays ou ville isolé.',
-          'Existe-t-il une majorité politique pour de telles mesures ? Le donut ne répond pas à cette question.',
-        ],
-        sources: ['fanningRaworth2025', 'eciOxford2025', 'critiqueGrowth'],
-      },
-      {
-        id: 'authoritarian',
-        objection:
-          'Cela ne marche ni dans les régimes autoritaires ni dans les zones de guerre. Le donut exige un ordre mondial et un consensus qui n’existent pas.',
-        shortAnswer:
-          'Le donut n’a pas besoin d’un gouvernement mondial : il fonctionne par le bas, à travers des villes, des régions, des coalitions et des pays. Mais là où il n’y a pas de voix politique, une partie du plancher est hors d’atteinte par définition.',
-        answer: [
-          'La plupart des exemples sont locaux : la revue de 2025 porte sur des villes et des régions.',
-          'Le donut est aussi utilisé dans des conditions difficiles : à Lviv, l’approche a servi à analyser le district Nord dans le projet « Bureau des plans de reconstruction » ; Erevan l’a utilisé après la pandémie, en pleine situation de conflit gelé.',
-          'Les outils internationaux sont construits par des coalitions : plus de 50 pays ont soutenu la déclaration de lancement du TFFF, sans aucun traité mondial.',
-        ],
-        contested: [
-          'La paix, la justice et la voix politique font partie du plancher social. Un système autoritaire ne peut pas les garantir, et aucun cadre technique n’y changera rien.',
-          'Les limites mondiales exigent une coordination mondiale. L’action des villes et des coalitions peut rester insuffisante en ampleur.',
-          'Carnegie Europe (2022) se demande si les villes peuvent seulement changer l’économie quand les principaux leviers (impôts, commerce, énergie) relèvent des États.',
-        ],
-        sources: ['dealOverview2025', 'lviv', 'yerevan', 'tfffLaunch', 'carnegie2022'],
-      },
-      {
-        id: 'complex',
-        objection:
-          'L’analyse entrées-sorties est trop compliquée. Les gens ordinaires ne comprendront pas une matrice de Leontief, et les décisions seront de nouveau prises par des experts à huis clos.',
-        shortAnswer:
-          'Pour la conversation, un schéma simplifié ; pour la politique, des modèles complets. Ce site montre les deux niveaux, et vous pouvez manipuler vous-même les curseurs d’un petit modèle.',
-        answer: [
-          'Le cœur de la méthode tient en une phrase : fabriquer une chose en demande d’autres, et ainsi de suite le long de la chaîne. La méthode de Leontief (prix Nobel 1973) compte la chaîne entière.',
-          'Les vrais calculs utilisent des tableaux multirégionaux (EXIOBASE, Eora) : des milliers de couples secteur–pays et les échanges entre eux. C’est un travail de spécialistes, mais les résultats peuvent être présentés clairement.',
-          'La page « Qu’est-ce que le donut » présente les deux niveaux : un schéma « de quoi sont faites les choses » et un modèle pédagogique à trois secteurs avec la vraie formule.',
-        ],
-        contested: [
-          'Différentes bases de données donnent des empreintes carbone nettement différentes pour une même région : le résultat dépend du modèle choisi.',
-          'Les tableaux entrées-sorties paraissent avec plusieurs années de retard et captent mal les nouvelles technologies.',
-          'Simplifier fait toujours perdre quelque chose. L’important est que des données et des méthodes ouvertes se trouvent derrière l’image claire.',
-        ],
-        sources: ['leontiefNobel', 'eeioa', 'exiobase', 'mrioDifferences'],
-      },
-      {
-        id: 'noCountry',
-        objection:
-          'Aucun pays n’est aujourd’hui à l’intérieur du donut. Si même les pays les plus prospères n’y arrivent pas, l’objectif est inatteignable. Pourquoi s’en servir comme repère ?',
-        shortAnswer:
-          'C’est vrai : une étude de 2018 a montré qu’aucun des près de 150 pays étudiés ne couvre les besoins essentiels avec un usage durable des ressources. Mais c’est un argument pour mesurer, pas contre l’objectif.',
-        answer: [
-          'La même étude a montré que les besoins physiques (nutrition, assainissement, électricité, fin de l’extrême pauvreté) pourraient probablement être couverts pour tous sans franchir les limites planétaires.',
-          'Une boussole n’a pas à prouver que vous êtes arrivé. Elle indique la direction : Copenhague, Amsterdam et d’autres utilisent le donut comme un miroir, pas comme une médaille.',
-          'Sans mesure, on ne voit ni les progrès ni les reculs ; c’est pourquoi l’ONU propose le tableau de bord Beyond GDP aux côtés du PIB.',
-        ],
-        contested: [
-          'Les auteurs de l’étude écrivent qu’une « bonne vie pour tous » exigerait des changements radicaux des systèmes d’approvisionnement. À quelle vitesse, et à quel prix : c’est le débat principal.',
-          'Des objectifs plus qualitatifs, comme une forte satisfaction de vie, exigeraient, avec les liens actuels entre ressources et bien-être, de 2 à 6 fois le niveau durable d’usage des ressources.',
-        ],
-        sources: ['oneill2018', 'goodLifeLeeds', 'hlegReport'],
-      },
-    ],
-    form: {
-      title: 'Votre objection',
-      lead: 'Vous ne trouvez pas la vôtre ? Formulez-la. Les objections fortes rendent une idée plus honnête.',
-      label: 'Votre objection',
-      placeholder: 'Par exemple : « Et les pays dont l’économie repose sur le pétrole ? »',
-      submit: 'Enregistrer l’objection',
-      privacy: 'Il n’y a pas de serveur : le texte est enregistré uniquement dans ce navigateur. Nous ne le recevrons pas.',
-      thanks: 'Enregistrée dans ce navigateur. Merci de débattre honnêtement.',
-      empty: 'Écrivez au moins une phrase.',
-      saved: 'Objections enregistrées dans ce navigateur : {n}',
-    },
   },
   act: {
     title: 'Chacun peut être un trim tab',
@@ -881,13 +699,6 @@ const fr: Content = {
       'Un trim tab (volet compensateur) est un petit volet au bord du gouvernail d’un navire. Tourner directement l’immense gouvernail est difficile. Le trim tab pivote presque sans effort et crée un flux d’eau qui fait tourner le gouvernail, lequel fait tourner le navire entier.',
       'Buckminster Fuller disait que chacun peut agir ainsi : trouver le point où un petit effort change le cap. Sur sa tombe, on lit « Call me Trimtab » : « Appelez-moi trim tab ».',
     ],
-    trimDemo: {
-      button: 'Tourner le trim tab',
-      reset: 'Réinitialiser',
-      caption: 'Appuyez et regardez un petit mouvement faire tourner le navire.',
-      steps: ['Le trim tab pivote', 'Le flux d’eau fait tourner le grand gouvernail', 'Le gouvernail fait tourner le navire'],
-      label: 'Schéma : un navire, son grand gouvernail et le trim tab au bord du gouvernail',
-    },
     actionsTitle: 'Ce que vous pouvez faire',
     actionsLead: 'Choisissez qui vous êtes. Les actions sont adaptées à ce que vous pouvez faire, de celles d’un enfant à celles d’une dirigeante.',
     actions: {
@@ -971,7 +782,7 @@ const fr: Content = {
     },
     correctionsTitle: 'Ce que nous avons corrigé par rapport aux versions populaires',
     corrections: [
-      'Le plancher social, ce sont les 12 dimensions de Raworth : alimentation, santé, éducation, revenu et travail, paix et justice, voix politique, équité sociale, égalité femmes-hommes, logement, réseaux, énergie, eau. Le transport n’est pas une dimension distincte.',
+      'Le plancher social suit la version 2025 du donut (Fanning & Raworth, Nature) : alimentation, santé, éducation, revenu et travail, eau et assainissement, énergie, connectivité, logement, égalité, cohésion sociale, voix politique, paix et justice. Les présentations plus anciennes utilisent la liste de 2017 (avec « égalité femmes-hommes », « équité sociale » et « réseaux ») ; le transport fait partie de la connectivité, ce n’est pas une dimension à part.',
       'Le plafond écologique, ce sont 9 limites planétaires. Le plastique relève des « nouvelles entités » (pollution chimique), il ne constitue pas une limite à part.',
       'Nombre de villes : on cite souvent « plus de 60 », mais nous n’avons trouvé aucune source originale. Confirmé : 50 gouvernements locaux dans une revue évaluée par des pairs de 2025 et plus de 100 en discussion avec DEAL.',
       'Beyond GDP : 31 indicateurs répartis en trois dimensions (bien-être actuel ; équité et inclusion ; durabilité et résilience) reposant sur un socle commun de paix, de droits humains et de respect de la planète.',
