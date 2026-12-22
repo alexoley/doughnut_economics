@@ -6,6 +6,7 @@
  *
  *   node scripts/qa.mjs axe      axe (WCAG 2.0–2.2 A/AA rules) on every route, 11 languages, light + dark for en/uk/ru/ar
  *   node scripts/qa.mjs width    no horizontal scrolling at 320 px on every page
+ *   node scripts/qa.mjs header   320–2560 px, 11 languages: logo, name, links and buttons never overlap
  *   node scripts/qa.mjs nojs     JavaScript off: every page shows its h1 and main text
  *   node scripts/qa.mjs motion   reduced motion: no running animations, the world is still
  *   node scripts/qa.mjs keys     the games and interactives work with the keyboard alone
@@ -101,6 +102,53 @@ if (mode === 'width') {
     }
   const bad = report.results.filter((r) => r.scroll > 0);
   console.log(`${width} px: ${report.results.length} pages, ${bad.length} with horizontal scrolling`);
+  save();
+}
+
+if (mode === 'header') {
+  // The header row at desktop widths in every language: the logo, the name, the row of links
+  // and the buttons never overlap, the name is not cut short while the links are shown, and
+  // nothing scrolls sideways. Phones (the logo next to four buttons), both sides of the 360 px and
+  // 112rem (1792 px) switches, and common screens.
+  const widths = (process.env.WIDTHS ?? '320,340,359,360,375,414,431,768,1024,1280,1440,1536,1680,1791,1792,1844,1920,2560').split(',').map(Number);
+  for (const width of widths) {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    for (const lang of process.env.ONLY ? process.env.ONLY.split(',') : LANGS) {
+      const { page, errors } = await open(ctx, url(lang, 'what', '?graphics=light'));
+      await page.evaluate(() => document.fonts.ready);
+      const r = await page.evaluate(() => {
+        const h = document.querySelector('header');
+        const brand = h.querySelector('a');
+        const logo = brand.querySelector('svg');
+        const name = brand.querySelector('span');
+        const nav = h.querySelector('nav');
+        const buttons = nav.nextElementSibling;
+        const box = (el) => el.getBoundingClientRect();
+        // Direction-free: two boxes are apart when they share no horizontal stretch.
+        const apart = (a, b) => Math.max(a.left, b.left) >= Math.min(a.right, b.right);
+        const links = getComputedStyle(nav).display !== 'none';
+        const problems = [];
+        if (links) {
+          if (!apart(box(logo), box(nav))) problems.push('logo under the links');
+          if (!apart(box(name), box(nav))) problems.push('name under the links');
+          if (!apart(box(nav), box(buttons))) problems.push('links under the buttons');
+          if (name.scrollWidth > name.clientWidth + 1) problems.push('name cut short');
+        } else {
+          if (!apart(box(logo), box(buttons))) problems.push('logo under the buttons');
+          if (!apart(box(brand), box(buttons))) problems.push('name under the buttons');
+        }
+        if (document.documentElement.scrollWidth > document.documentElement.clientWidth) problems.push('sideways scrolling');
+        return { links, problems };
+      });
+      report.results.push({ width, lang, ...r, errors });
+      if (r.problems.length || errors.length) console.log(`${width} ${lang}: ${[...r.problems, ...errors].join(' | ')}`);
+      await page.close();
+    }
+    await ctx.close();
+  }
+  const bad = report.results.filter((r) => r.problems.length || r.errors.length);
+  const withLinks = [...new Set(report.results.filter((r) => r.links).map((r) => r.width))];
+  console.log(`header: ${report.results.length} checks (${widths.length} widths × ${report.results.length / widths.length} languages), ${bad.length} with problems; row of links shown at ${withLinks.join(', ') || 'no width'} px`);
   save();
 }
 

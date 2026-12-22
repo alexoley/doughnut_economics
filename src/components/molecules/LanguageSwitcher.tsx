@@ -22,7 +22,8 @@ export function LanguageSwitcher() {
       buttonLabel={`${t.ui.language}: ${LANG_NATIVE[lang]}`}
       buttonContent={
         <>
-          <Languages aria-hidden="true" className="h-5 w-5" />
+          {/* Below 360 px the code alone ("UA") leaves the logo room next to the four buttons. */}
+          <Languages aria-hidden="true" className="h-5 w-5 max-[359px]:hidden" />
           <span aria-hidden="true">{LANG_SHORT[lang]}</span>
         </>
       }

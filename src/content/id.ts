@@ -90,7 +90,7 @@ const id: Content = {
     graphicsOptions: { auto: 'Otomatis', light: 'Ringan (2D)', standard: 'Standar', max: 'Maksimum' },
     graphicsHint: 'Mode otomatis memilih tingkat yang cocok untuk perangkat Anda dan menurunkannya bila gambar tersendat. “Ringan” adalah versi 2D datar dari dunia yang sama.',
     graphicsActive: 'Sekarang: {level}',
-    graphicsFallback: '3D tidak tersedia di perangkat ini, jadi versi 2D yang ditampilkan.',
+    graphicsFallback: 'Peramban saat ini tidak mengizinkan situs ini menggambar 3D, jadi versi 2D yang ditampilkan. Ini terjadi jika akselerasi grafis peramban dimatikan atau mengalami gangguan; setelah peramban dimulai ulang, 3D sering kali kembali.',
     motion: 'Gerakan',
     motionOptions: { system: 'Ikuti pengaturan perangkat', reduce: 'Kurangi gerakan' },
     textSize: 'Ukuran teks',

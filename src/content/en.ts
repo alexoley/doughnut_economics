@@ -90,7 +90,7 @@ const en: Content = {
     graphicsOptions: { auto: 'Auto', light: 'Light (2D)', standard: 'Standard', max: 'Maximum' },
     graphicsHint: 'Auto picks a level for your device and lowers it if the picture stutters. Light is a flat 2D version of the same world.',
     graphicsActive: 'Now showing: {level}',
-    graphicsFallback: '3D is not available on this device, so the 2D version is shown.',
+    graphicsFallback: 'Your browser isn’t letting this site draw 3D right now, so the 2D version is shown. This happens when graphics acceleration is off in the browser or has failed; restarting the browser often brings 3D back.',
     motion: 'Motion',
     motionOptions: { system: 'Follow device setting', reduce: 'Less motion' },
     textSize: 'Text size',

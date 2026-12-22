@@ -90,7 +90,7 @@ const es: Content = {
     graphicsOptions: { auto: 'Automático', light: 'Ligero (2D)', standard: 'Estándar', max: 'Máximo' },
     graphicsHint: 'El modo automático elige un nivel para tu dispositivo y lo baja si la imagen se entrecorta. «Ligero» es una versión plana en 2D del mismo mundo.',
     graphicsActive: 'Ahora: {level}',
-    graphicsFallback: 'El 3D no está disponible en este dispositivo, así que se muestra la versión 2D.',
+    graphicsFallback: 'El navegador no deja que este sitio dibuje en 3D ahora mismo, así que se muestra la versión 2D. Pasa cuando la aceleración gráfica del navegador está desactivada o ha fallado; al reiniciar el navegador, el 3D suele volver.',
     motion: 'Movimiento',
     motionOptions: { system: 'Según el dispositivo', reduce: 'Menos movimiento' },
     textSize: 'Tamaño del texto',

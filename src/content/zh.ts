@@ -90,7 +90,7 @@ const zh: Content = {
     graphicsOptions: { auto: '自动', light: '轻量（2D）', standard: '标准', max: '最高' },
     graphicsHint: '“自动”会按你的设备选择档位，画面卡顿时自动降低。“轻量”是同一个世界的平面 2D 版本。',
     graphicsActive: '当前：{level}',
-    graphicsFallback: '此设备无法使用 3D，因此显示 2D 版本。',
+    graphicsFallback: '浏览器目前不允许本网站绘制 3D，因此显示 2D 版本。浏览器的图形加速被关闭或出错时会这样；重启浏览器后，3D 通常会恢复。',
     motion: '动效',
     motionOptions: { system: '跟随设备设置', reduce: '减少动效' },
     textSize: '字号',

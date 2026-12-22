@@ -133,6 +133,7 @@ scripts/            prerender.mjs, budgets.mjs, check-words.mjs, banned-words.mj
 * `npm run check:budgets` — бюджеты JS по каждой из 110 страниц.
 * `npm run qa -- axe` — axe (WCAG 2.0–2.2 A/AA) на каждой странице всех 11 языков, плюс тёмная тема для en/uk/ru/ar.
 * `npm run qa -- width` — нет горизонтальной прокрутки при ширине 320 px на всех 110 страницах. `WIDTH=640 ZOOM=2 npm run qa -- width` — то же для окна 1280 px при масштабе 200%.
+* `npm run qa -- header` — шапка на ширине 320–2560 px во всех 11 языках: логотип, название, ряд ссылок и кнопки не налезают друг на друга, название не обрезано, горизонтальной прокрутки нет. Ряд ссылок появляется с 112rem (1792 px при обычном размере текста), на более узких экранах вместо него меню.
 * `npm run qa -- nojs` — без JavaScript у каждой страницы видны h1 и основной текст.
 * `npm run qa -- motion` — при reduced motion: смена вида — мгновенная склейка, а не полёт (камера считается кадр за кадром); параллакса за мышью нет; частицы не летят; CSS-циклов нет. `MOTION=no-preference` — контрольный прогон: там всё это должно двигаться.
 * `npm run qa -- keys` — 15 сценариев одной клавиатурой: все игры и интерактивы, тур «60 секунд», «Зручність», поиск мест, находка, «Прочитати вголос»; у каждого проверяется видимое кольцо фокуса.
@@ -209,7 +210,7 @@ Every picture sits on real semantic HTML (prerendered at build time). The 3D can
 * `npm run build` writes 110 HTML pages plus 404, sitemap and robots.
 * `npm run preview` serves `dist/`.
 * `npm run check:words` and `npm run check:budgets` check the texts and the JS budgets.
-* `npm run qa -- axe|width|nojs|motion|keys|vitals|shots` runs browser checks on the built site. It needs `npm run preview` and an installed Chrome. `vitals` gives lab numbers (fresh Chrome per page, 4× CPU slowdown, slow 4G, CPU compositing), not Lighthouse scores.
+* `npm run qa -- axe|width|header|nojs|motion|keys|vitals|shots` runs browser checks on the built site. It needs `npm run preview` and an installed Chrome. `vitals` gives lab numbers (fresh Chrome per page, 4× CPU slowdown, slow 4G, CPU compositing), not Lighthouse scores.
 
 **Pages:**
 * `/`: hero and the 60-second tour.

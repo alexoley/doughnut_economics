@@ -90,7 +90,7 @@ const pt: Content = {
     graphicsOptions: { auto: 'Automático', light: 'Leve (2D)', standard: 'Padrão', max: 'Máximo' },
     graphicsHint: 'O modo automático escolhe um nível para o seu aparelho e o reduz se a imagem travar. “Leve” é uma versão plana em 2D do mesmo mundo.',
     graphicsActive: 'Agora: {level}',
-    graphicsFallback: 'O 3D não está disponível neste aparelho, então a versão 2D é exibida.',
+    graphicsFallback: 'O navegador não está deixando este site desenhar em 3D agora, então a versão 2D é exibida. Isso acontece quando a aceleração gráfica do navegador está desativada ou falhou; depois de reiniciar o navegador, o 3D costuma voltar.',
     motion: 'Movimento',
     motionOptions: { system: 'Conforme o aparelho', reduce: 'Menos movimento' },
     textSize: 'Tamanho do texto',
