@@ -367,5 +367,15 @@ export interface Content {
     emailInvalid: string;
     license: string;
     noTracking: string;
+    /** Share block: a QR code to this site's home page in the same language. */
+    qrTitle: string;
+    qrText: string;
+    /** Alt text of the code; {url} is the address it opens. */
+    qrAlt: string;
+    qrAddress: string;
+    qrDownload: string;
+    /** Credit line; {name} becomes a link to the author's site. */
+    madeBy: string;
+    author: string;
   };
 }

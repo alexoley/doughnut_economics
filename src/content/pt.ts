@@ -819,6 +819,13 @@ const pt: Content = {
     emailInvalid: 'Confira o endereço: ele precisa de um @ e de um domínio.',
     license: 'Textos: CC BY-SA 4.0. Código: MIT. Diagrama baseado no modelo de Kate Raworth e Christian Guthier.',
     noTracking: 'Sem rastreadores nem cookies.',
+    qrTitle: 'Compartilhe este site',
+    qrText: 'Aponte a câmera do celular para o código para abrir este site em português. Mostre-o em uma reunião ou imprima.',
+    qrAlt: 'Código QR para {url}',
+    qrAddress: 'Ou digite o endereço:',
+    qrDownload: 'Baixar o código:',
+    madeBy: 'Feito por {name}',
+    author: 'Oleksii Oleinyk',
   },
 };
 

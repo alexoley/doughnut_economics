@@ -819,6 +819,13 @@ const ru: Content = {
     emailInvalid: 'Проверьте адрес: в нём должны быть @ и домен.',
     license: 'Тексты — CC BY-SA 4.0. Код — MIT. Схема по модели Kate Raworth & Christian Guthier.',
     noTracking: 'Без трекеров и cookie.',
+    qrTitle: 'Поделиться сайтом',
+    qrText: 'Наведите камеру телефона на код, и сайт откроется на русском. Код можно показать на встрече или распечатать.',
+    qrAlt: 'QR-код с адресом {url}',
+    qrAddress: 'Или наберите адрес:',
+    qrDownload: 'Скачать код:',
+    madeBy: 'Автор сайта — {name}',
+    author: 'Олексій Олейник',
   },
 };
 

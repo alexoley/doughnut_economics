@@ -794,6 +794,13 @@ const zh: Content = {
     emailInvalid: '请检查地址：需要包含 @ 和域名。',
     license: '文字：CC BY-SA 4.0。代码：MIT。图示依据 Kate Raworth 与 Christian Guthier 的模型。',
     noTracking: '无追踪器，无 cookie。',
+    qrTitle: '分享本站',
+    qrText: '用手机相机扫描二维码，即可打开本站的中文版。可以在聚会上展示，也可以打印出来。',
+    qrAlt: '指向 {url} 的二维码',
+    qrAddress: '或输入网址：',
+    qrDownload: '下载二维码：',
+    madeBy: '由 {name} 制作',
+    author: 'Oleksii Oleinyk',
   },
 };
 

@@ -819,6 +819,13 @@ const id: Content = {
     emailInvalid: 'Periksa alamatnya: harus ada @ dan domain.',
     license: 'Teks: CC BY-SA 4.0. Kode: MIT. Diagram berdasarkan model Kate Raworth dan Christian Guthier.',
     noTracking: 'Tanpa pelacak dan cookie.',
+    qrTitle: 'Bagikan situs ini',
+    qrText: 'Arahkan kamera ponsel ke kode ini untuk membuka situs ini dalam bahasa Indonesia. Tunjukkan di pertemuan atau cetak.',
+    qrAlt: 'Kode QR untuk {url}',
+    qrAddress: 'Atau ketik alamatnya:',
+    qrDownload: 'Unduh kode:',
+    madeBy: 'Dibuat oleh {name}',
+    author: 'Oleksii Oleinyk',
   },
 };
 

@@ -13,6 +13,7 @@
     "typecheck": "tsc -p tsconfig.json",
     "build:embed": "tsc -p tsconfig.json && VITE_ROUTER=memory vite build",
     "og": "node scripts/og-images.mjs",
+    "qr": "node scripts/qr.mjs",
     "check:words": "node scripts/check-words.mjs",
     "check:budgets": "node scripts/budgets.mjs",
     "qa": "node scripts/qa.mjs"

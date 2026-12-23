@@ -13,13 +13,14 @@
 ```bash
 npm install
 npm run dev            # http://localhost:5173
-npm test               # Vitest: 113 тестов в 15 файлах
+npm test               # Vitest: 130 тестов в 17 файлах
 npm run build          # dist/: 110 готовых HTML (10 страниц × 11 языков) + 404.html + sitemap.xml + robots.txt
 npm run preview        # отдать dist/ на http://localhost:4173
 npm run check:words    # запрещённые слова («просто», «легко», «всего лишь», simply, easy, just…) в текстах сайта
 npm run check:budgets  # JS первого экрана ≤ 200 КБ gzip на каждой странице, весь JS ≤ 800 КБ gzip (после build)
 npm run qa -- <режим>  # проверки в браузере на собранном сайте, см. раздел 6
 npm run og             # перерисовать картинки превью (нужен Chrome)
+npm run qr             # перерисовать QR-коды в подвале (public/qr/<язык>.svg и .png)
 ```
 
 Node 22 (для `og` и `qa`; для сборки хватит Node 20+). `npm run qa` нужен запущенный `npm run preview` и установленный Google Chrome (`CHROME_PATH`, если он не в `/usr/bin/google-chrome`).
@@ -43,6 +44,7 @@ Node 22 (для `og` и `qa`; для сборки хватит Node 20+). `npm r
 * **Каждый h1** начинается с названия сайта (маленькой строкой над заголовком), поэтому ключевая фраза есть в заголовке каждой страницы.
 * **sitemap.xml** — 110 адресов, у каждого 12 `xhtml:link` с hreflang. **robots.txt** разрешает всё и указывает sitemap.
 * Полная таблица «адрес → title, description, og:image»: `docs/seo-pages.md`.
+* **QR-код в подвале** ведёт на главную того же языка: `https://doughnut-economics.vercel.app/` для английского, `…/uk/`, `…/ru/` и т. д. для остальных. Коды лежат в `public/qr/` (SVG на странице, PNG 888 px для слайдов и печати) и делаются своим кодировщиком без пакетов (`scripts/qr-encode.mjs`). Адрес задан в `scripts/qr-encode.mjs` и `src/data/qr.ts`: при смене домена поменяйте оба и запустите `npm run qr`, тест `src/content/qr.test.ts` следит, чтобы файлы совпадали с маршрутами сайта.
 
 **После публикации:**
 1. Google Search Console: добавьте домен, отправьте `https://ваш-домен/sitemap.xml`, затем «Проверка URL» → «Проверить страницу на сайте» → «Просмотреть проверенную страницу» → HTML.
@@ -91,7 +93,7 @@ src/
   data/             sources.ts (57 источников), conditions.ts, cities.ts, finds.ts, doughnut.ts, routes.ts
   lib/              leontief.ts (+тест), storage.ts, format.ts, motionFeatures.ts
   seo/, i18n/, hooks/, styles/index.css
-scripts/            prerender.mjs, budgets.mjs, check-words.mjs, banned-words.mjs, qa.mjs, og-images.mjs
+scripts/            prerender.mjs, budgets.mjs, check-words.mjs, banned-words.mjs, qa.mjs, og-images.mjs, qr.mjs + qr-encode.mjs
 ```
 
 ## 4. Почему эти библиотеки

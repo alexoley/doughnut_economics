@@ -819,6 +819,13 @@ const fr: Content = {
     emailInvalid: 'Vérifiez l’adresse : elle doit contenir un @ et un domaine.',
     license: 'Textes : CC BY-SA 4.0. Code : MIT. Schéma d’après le modèle de Kate Raworth et Christian Guthier.',
     noTracking: 'Sans traceurs ni cookies.',
+    qrTitle: 'Partager ce site',
+    qrText: 'Pointez l’appareil photo d’un téléphone vers le code pour ouvrir ce site en français. Montrez-le lors d’une réunion ou imprimez-le.',
+    qrAlt: 'Code QR vers {url}',
+    qrAddress: 'Ou tapez l’adresse :',
+    qrDownload: 'Télécharger le code :',
+    madeBy: 'Réalisé par {name}',
+    author: 'Oleksii Oleinyk',
   },
 };
 

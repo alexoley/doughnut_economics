@@ -794,6 +794,13 @@ const ar: Content = {
     emailInvalid: 'تحقق من العنوان: يجب أن يحتوي على @ ونطاق.',
     license: 'النصوص: CC BY-SA 4.0. الشيفرة: MIT. الرسم مبني على نموذج Kate Raworth وChristian Guthier.',
     noTracking: 'بلا متتبعات ولا ملفات تعريف ارتباط.',
+    qrTitle: 'شارك هذا الموقع',
+    qrText: 'وجّه كاميرا الهاتف نحو الرمز ليُفتح هذا الموقع بالعربية. يمكنك عرضه في اجتماع أو طباعته.',
+    qrAlt: 'رمز QR يفتح {url}',
+    qrAddress: 'أو اكتب العنوان:',
+    qrDownload: 'نزّل الرمز:',
+    madeBy: 'من إعداد {name}',
+    author: 'Oleksii Oleinyk',
   },
 };
 

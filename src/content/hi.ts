@@ -795,6 +795,13 @@ const hi: Content = {
     emailInvalid: 'पता जाँचें: उसमें @ और डोमेन होना चाहिए।',
     license: 'पाठ: CC BY-SA 4.0। कोड: MIT। चित्र Kate Raworth और Christian Guthier के मॉडल पर आधारित।',
     noTracking: 'कोई ट्रैकर और कुकी नहीं।',
+    qrTitle: 'यह साइट साझा करें',
+    qrText: 'फ़ोन का कैमरा कोड की ओर करें, यह साइट हिन्दी में खुल जाएगी। इसे किसी बैठक में दिखाएँ या छापकर लगाएँ।',
+    qrAlt: '{url} का QR कोड',
+    qrAddress: 'या पता टाइप करें:',
+    qrDownload: 'कोड डाउनलोड करें:',
+    madeBy: '{name} द्वारा निर्मित',
+    author: 'Oleksii Oleinyk',
   },
 };
 
