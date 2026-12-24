@@ -1,7 +1,7 @@
 import { act, render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { effectiveLevel, useWorld } from '../store/world';
-import { pageHasWebGL2, pickLevel, readHints, type DeviceHints } from './quality';
+import { FrameMonitor, pageHasWebGL2, pickLevel, readHints, type DeviceHints } from './quality';
 import { WorldStage } from './WorldStage';
 
 const laptop: DeviceHints = { webgl2: true, software: false, cores: 8, memory: 8, saveData: false, coarse: false, shortSide: 900 };
@@ -53,5 +53,55 @@ describe('graphics level and the fallback without WebGL', () => {
     expect(effectiveLevel(useWorld.getState())).toBe(1);
     expect(flat).toHaveClass('opacity-100');
     expect(flat).not.toHaveClass('opacity-0');
+  });
+});
+
+describe('FrameMonitor', () => {
+  /** Plays frames that are each `gap` ms apart (or follow a repeating pattern) and counts the calls. */
+  function run(steps: { gap: number | number[]; seconds: number }[], costly = true) {
+    const onSlow = vi.fn();
+    const isCostly = vi.fn(() => costly);
+    const monitor = new FrameMonitor(onSlow, isCostly);
+    let now = 1000;
+    monitor.frame(now);
+    for (const { gap, seconds } of steps) {
+      const pattern = Array.isArray(gap) ? gap : [gap];
+      const end = now + seconds * 1000;
+      for (let i = 0; now < end; i++) {
+        now += pattern[i % pattern.length];
+        monitor.frame(now);
+      }
+    }
+    return { slow: onSlow.mock.calls.length, asked: isCostly.mock.calls.length };
+  }
+
+  it('leaves smooth motion alone and steps down when frames stay slow', () => {
+    expect(run([{ gap: 16.7, seconds: 60 }]).slow).toBe(0);
+    expect(run([{ gap: 33.3, seconds: 60 }]).slow).toBe(0);
+    expect(run([{ gap: 60, seconds: 5 }])).toEqual({ slow: 1, asked: 0 });
+  });
+
+  it.each([260, 600, 1500])('steps down on the slowest devices too: one frame every %i ms', (gap) => {
+    expect(run([{ gap, seconds: 6 }]).slow).toBe(1);
+    // From level 3 to 2D takes two steps.
+    expect(run([{ gap, seconds: 20 }]).slow).toBeGreaterThanOrEqual(2);
+  });
+
+  it('steps down when very slow and merely slow frames alternate', () => {
+    expect(run([{ gap: [300, 100], seconds: 15 }]).slow).toBeGreaterThanOrEqual(1);
+    expect(run([{ gap: [300, 300, 100], seconds: 15 }]).slow).toBeGreaterThanOrEqual(1);
+  });
+
+  it('ignores a single long gap: a tab switch, even in the middle of a slow spell', () => {
+    expect(run([{ gap: 16.7, seconds: 5 }, { gap: 300_000, seconds: 1 }, { gap: 16.7, seconds: 10 }]).slow).toBe(0);
+    expect(run([{ gap: 60, seconds: 2 }, { gap: 300_000, seconds: 1 }, { gap: 16.7, seconds: 10 }]).slow).toBe(0);
+  });
+
+  it('keeps 3D when the browser only holds back a window out of sight, also right after it returns', () => {
+    const { slow, asked } = run([{ gap: 16.7, seconds: 5 }, { gap: 1000, seconds: 120 }, { gap: 16.7, seconds: 10 }], false);
+    expect(asked).toBeGreaterThan(0);
+    expect(slow).toBe(0);
+    // Back in view before the first check: the average still holds the gaps, so the frame cost decides.
+    expect(run([{ gap: 1000, seconds: 3 }, { gap: 16.7, seconds: 10 }], false).slow).toBe(0);
   });
 });

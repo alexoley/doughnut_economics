@@ -113,31 +113,50 @@ export function pickLevel(h: DeviceHints): GraphicsLevel {
   return 2;
 }
 
+/** A frame slower than this (28 a second) no longer looks smooth, in ms. */
+export const SLOW_FRAME = 1000 / 28;
+
+/** Longer than this between two frames is a gap rather than a slow frame, in ms. */
+const LONG_GAP = 250;
+
 /**
  * Frame-time watchdog. Calls `onSlow` when the average frame takes longer than
  * `budgetMs` for `windowMs` in a row; then waits `graceMs` before judging again.
- * Long gaps (tab switch, a GC pause, a page change) are ignored.
+ *
+ * One long gap on its own (tab switch, a GC pause, a page change) is ignored. Several in
+ * a row are either a device that cannot keep up, or a browser holding back a window that
+ * is out of sight (another workspace, a hidden panel) while still calling it visible.
+ * `isCostly` tells them apart: it reports whether drawing a frame really takes that long.
  */
 export class FrameMonitor {
   private avg = 16.7;
   private last = 0;
   private slowSince = 0;
   private quietUntil = 0;
+  /** Long gaps in a row, up to the latest frame. */
+  private gaps = 0;
+  /** The current average includes such gaps, so it says nothing about the device by itself. */
+  private doubtful = false;
 
   constructor(
     private onSlow: () => void,
-    private budgetMs = 1000 / 28,
+    private isCostly: () => boolean = () => true,
+    private budgetMs = SLOW_FRAME,
     private windowMs = 2500,
     private graceMs = 4000,
   ) {}
 
   frame(now: number): void {
-    const dt = this.last ? now - this.last : 16.7;
+    const gap = this.last ? now - this.last : 16.7;
     this.last = now;
-    if (dt > 250) {
-      this.slowSince = 0;
+    this.gaps = gap > LONG_GAP ? this.gaps + 1 : 0;
+    if (this.gaps === 1) {
+      // Not counted either way: a slow spell goes on after it, minus the gap itself.
+      if (this.slowSince) this.slowSince += gap;
       return;
     }
+    if (this.gaps > 1) this.doubtful = true;
+    const dt = Math.min(gap, 1000);
     this.avg += (dt - this.avg) * 0.08;
     if (now < this.quietUntil) return;
     if (this.avg > this.budgetMs) {
@@ -146,16 +165,20 @@ export class FrameMonitor {
         this.slowSince = 0;
         this.quietUntil = now + this.graceMs;
         this.avg = 16.7;
-        this.onSlow();
+        const deviceIsSlow = !this.doubtful || this.isCostly();
+        this.doubtful = false;
+        if (deviceIsSlow) this.onSlow();
       }
     } else {
       this.slowSince = 0;
+      this.doubtful = false;
     }
   }
 
   /** Call when rendering resumes after a pause, so the gap does not count. */
   reset(now = 0): void {
     this.last = 0;
+    this.gaps = 0;
     this.slowSince = 0;
     this.quietUntil = now + 1500;
   }

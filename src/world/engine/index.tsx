@@ -2,7 +2,7 @@ import { advance, createRoot, useFrame } from '@react-three/fiber';
 import { Component, type ReactNode } from 'react';
 import type * as THREE from 'three';
 import { useWorld, type GraphicsLevel } from '../../store/world';
-import { FrameMonitor } from '../quality';
+import { FrameMonitor, SLOW_FRAME } from '../quality';
 import { primaryStage, subscribeStages, type StageEntry } from '../stages';
 import { Controller } from './controller';
 
@@ -94,10 +94,22 @@ export async function createEngine(initialLevel: GraphicsLevel): Promise<Engine>
     canvas.animate?.([{ opacity: 0.2 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
   };
 
+  /** Draws one frame and waits for the GPU: true when that alone is too slow for smooth motion. */
+  const frameIsCostly = () => {
+    const ctx = gl.getContext();
+    const pixel = new Uint8Array(4);
+    // Reading a pixel back makes the browser finish everything drawn so far.
+    const finish = () => ctx.readPixels(0, 0, 1, 1, ctx.RGBA, ctx.UNSIGNED_BYTE, pixel);
+    finish();
+    const start = performance.now();
+    ctl.frame(start);
+    finish();
+    return performance.now() - start > SLOW_FRAME;
+  };
   const monitor = new FrameMonitor(() => {
     const s = useWorld.getState();
     if (s.graphicsChoice === 'auto') s.degrade();
-  });
+  }, frameIsCostly);
 
   /* ---------------- hosting: follow the most visible stage */
   let host: StageEntry | null = null;

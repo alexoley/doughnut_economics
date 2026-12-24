@@ -542,6 +542,7 @@ uniform float uTime;
 uniform float uSettled;
 varying float vSeed;
 varying float vMove;
+varying float vEdge;
 vec3 spinY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x - s * p.z, p.y, s * p.x + c * p.z); }
 float ease(float t) { return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0; }
 void main() {
@@ -560,6 +561,11 @@ void main() {
   // Finer points while holding a figure, so its outline stays crisp.
   gl_PointSize = uSize * (0.55 + aSeed * 0.9) * uPixel / -mv.z * mix(0.62, 1.0, uSettled);
   gl_Position = projectionMatrix * mv;
+  // The dust ring is wider than the frame. It thins out towards the canvas edge along a rounded
+  // outline, so the edge never shows as a square of cut-off dots. Figures keep every point.
+  vec2 q = gl_Position.xy / gl_Position.w;
+  q *= q;
+  vEdge = mix(1.0, 1.0 - smoothstep(0.68, 0.96, sqrt(sqrt(dot(q, q)))), uSettled);
 }`,
     fragmentShader: /* glsl */ `
 uniform float uNight;
@@ -568,9 +574,10 @@ uniform float uOpacity;
 uniform float uSettled;
 varying float vSeed;
 varying float vMove;
+varying float vEdge;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.18, d) * uOpacity * mix(1.0, mix(0.18, 0.4, uNight), uSettled);
+  float a = smoothstep(0.5, 0.18, d) * uOpacity * vEdge * mix(1.0, mix(0.18, 0.4, uNight), uSettled);
   if (a < 0.01) discard;
   vec3 day = mix(vec3(0.09, 0.48, 0.38), vec3(0.95, 0.58, 0.25), step(0.82, vSeed));
   vec3 night = mix(vec3(1.0, 0.85, 0.55), vec3(0.55, 0.95, 0.8), step(0.7, vSeed));
